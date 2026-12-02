@@ -3,7 +3,7 @@
 -- review.js reads the JSON config and the rv-block ids written here.
 
 local DEFAULT_SERVICE = "https://reviewer.nectric.com.au"   -- review index (/reviews)
-local DEFAULT_SIGNIN = "https://discusser.feverest.workers.dev" -- shared sign-in Worker
+local DEFAULT_SIGNIN = "https://opr.feverest.workers.dev" -- shared sign-in Worker
 local DEFAULT_CLIENT_ID = "Iv23liLNA0bBYs7JayJ2"                -- its GitHub App (OPR coordinator)
 local DEFAULT_CATEGORY = "General"
 
