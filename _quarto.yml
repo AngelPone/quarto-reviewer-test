@@ -1,0 +1,10 @@
+project:
+  type: default
+
+reviewer:
+  repo: mitchelloharawild/quarto-reviewer-test
+  category: Reviews
+  version: "0.1"
+
+filters:
+  - reviewer
