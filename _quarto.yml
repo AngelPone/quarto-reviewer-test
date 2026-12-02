@@ -3,7 +3,7 @@ project:
 
 reviewer:
   repo: mitchelloharawild/quarto-reviewer-test
-  category: Reviews
+  repo-id: 1481318755
   version: "0.1"
 
 filters:

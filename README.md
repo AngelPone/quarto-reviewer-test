@@ -3,5 +3,5 @@
 Test paper for [quarto-reviewer](https://github.com/mitchelloharawild/quarto-reviewer).
 
 ```sh
-quarto preview paper.qmd --port 8000
+quarto preview index.qmd --port 8000
 ```
