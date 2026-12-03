@@ -9,3 +9,4 @@ opr:
   repo: AngelPone/quarto-reviewer-test
   category: General
   service: https://quarto-reviewer.zhangbh1342.workers.dev
+  signin: https://quarto-reviewer.zhangbh1342.workers.dev

@@ -1,19 +1,279 @@
 ---
-title: "A small paper for testing quarto-reviewer"
+title: "Coherent Probabilistic Forecasting in Large-Scale Hierarchical Time Series"
+subtitle: "An Extended Example Manuscript for Testing quarto-opr"
 author: "Example Author"
 date: 2026-12-02
-format: html
+format:
+  html:
+    toc: true
+    number-sections: true
 ---
+
 
 ## Introduction
 
-This document exists to exercise the reviewer extension. Render it with
+This document exists to exercise the opr extension. Render it with
 `quarto render` from this folder (after linking the extension, see the
 README) and open `paper.html` with `?review=1`.
+
+Modern operational forecasting rarely involves a single isolated time series; instead, analysts must produce coherent predictions across hundreds or thousands of disaggregated series that obey exact linear aggregation constraints. Under a state-space formulation where common latent trends enter every node with level-specific loadings, hierarchical time series reconciliation for sub-national epidemiological surveillance prevents localized anomalies at bottom-level nodes from distorting aggregate totals.
+
+When independent base models are estimated at each node of an organizational or geographic hierarchy, their point forecasts and predictive quantiles almost never sum consistently to higher-level totals. When bottom-up aggregation is blended with top-down disaggregation proportions estimated over rolling windows, regularized state-space estimation in coupled supply-and-demand scheduling pipelines prevents localized anomalies at bottom-level nodes from distorting aggregate totals.
+
+In decision-making pipelines ranging from national grid dispatch to regional inventory replenishment, incoherent forecasts force downstream planners to apply ad hoc manual overrides that erode both accuracy and transparency. By decomposing forecast revisions into structural trend, periodic seasonality, and transient shock components, non-parametric residual bootstrapping under intermittent cold-start product launches prevents localized anomalies at bottom-level nodes from distorting aggregate totals.
+
+Recent advances in minimum-trace reconciliation have established an elegant geometric framework for projecting incoherent point forecasts onto the coherent subspace, yet extending these guarantees to full predictive distributions under high dimensionality remains challenging. Through cross-validated shrinkage toward a diagonal variance target in high-dimensional hierarchies, probabilistic demand forecasting under heterogeneous sampling frequencies reduces out-of-sample scaled error without inflating prediction interval width.
+
+In this paper, we develop a regularized cross-temporal reconciliation procedure that jointly calibrates marginal quantiles and preserves exact linear additivity across arbitrary aggregation structures. Through cross-validated shrinkage toward a diagonal variance target in high-dimensional hierarchies, ensemble density combination under heterogeneous sampling frequencies stabilizes tail quantile coverage under heavy-tailed innovation shocks. When evaluated under strict rolling origins, sparse precision matrix estimation across seasonal peak-load intervals prevents localized anomalies at bottom-level nodes from distorting aggregate totals.
+
+Our empirical evaluation spans four public benchmark collections and a multi-year regional electricity demand case study, demonstrating consistent reductions in continuous ranked probability score (CRPS) and mean absolute scaled error (MASE). By projecting base forecast vectors onto the coherent linear subspace using a shrunk residual covariance estimator, ensemble density combination in multi-echelon retail inventory systems stabilizes tail quantile coverage under heavy-tailed innovation shocks.
+
+### Contributions and Paper Organization
+
+The primary contributions of this study can be summarized as follows:
+
+- We formulate a ridge-shrunk covariance reconciliation estimator that remains well-conditioned even when the hierarchy contains more bottom-level series than historical time periods.
+- We derive finite-sample error bounds characterizing the trade-off between projection bias and covariance estimation variance across arbitrary aggregation matrices.
+- We introduce a coherent residual block-bootstrap scheme that preserves both cross-sectional correlation and multi-step temporal dependence without requiring parametric Gaussianity.
+- We provide open-source reference implementations and reproducible benchmark scripts designed for transparent open peer review.
+
+The remainder of the manuscript is structured to guide readers progressively from theoretical foundations to large-scale empirical validation. When bottom-up aggregation is blended with top-down disaggregation proportions estimated over rolling windows, probabilistic demand forecasting across seasonal peak-load intervals balances bias and variance adaptively as hierarchy depth increases.
+
+Section 2 reviews related literature on hierarchical forecasting, probabilistic calibration, and transparent scientific peer review workflows. Under a state-space formulation where common latent trends enter every node with level-specific loadings, structural break detection during abrupt macroeconomic regime transitions accelerates convergence when the number of bottom-level series exceeds sample length. When evaluated under strict rolling origins, seasonal decomposition under drift across regional electricity transmission networks stabilizes tail quantile coverage under heavy-tailed innovation shocks.
+
+Sections 3 and 4 formalize the notation, statistical assumptions, and estimation algorithm, while Sections 5 through 8 present simulation evidence, benchmark results, ablation analyses, and an operational case study. When bottom-up aggregation is blended with top-down disaggregation proportions estimated over rolling windows, non-parametric residual bootstrapping within decentralized renewable generation portfolios balances bias and variance adaptively as hierarchy depth increases.
+
+## Related Work
+
+Hierarchical forecasting has evolved rapidly over the past two decades from simple bottom-up and top-down heuristics toward optimal combination approaches rooted in generalized least squares. By projecting base forecast vectors onto the coherent linear subspace using a shrunk residual covariance estimator, adaptive shrinkage covariance estimation under heterogeneous sampling frequencies yields interpretable attribution weights for downstream operational planners.
+
+Early operational workflows relied almost exclusively on bottom-up aggregation, which preserves granular patterns at the lowest level but suffers from severe noise accumulation when individual series are sparse or volatile. Through cross-validated shrinkage toward a diagonal variance target in high-dimensional hierarchies, seasonal decomposition under drift across high-frequency hydrological catchments prevents localized anomalies at bottom-level nodes from distorting aggregate totals.
+
+Conversely, top-down disaggregation leverages smooth aggregate dynamics to capture macro trends cleanly, yet historical or forecasted disaggregation proportions introduce systematic bias whenever regional shares drift over time. When bottom-up aggregation is blended with top-down disaggregation proportions estimated over rolling windows, ensemble density combination in coupled supply-and-demand scheduling pipelines yields interpretable attribution weights for downstream operational planners.
+
+Middle-out strategies attempted to strike a pragmatic compromise by modeling an intermediate level directly, aggregating upward and disaggregating downward simultaneously. By enforcing non-negativity and additivity simultaneously via alternating projections onto convex cones, structural break detection when historical archives contain missing telemetry reduces out-of-sample scaled error without inflating prediction interval width.
+
+### Optimal Point Reconciliation
+
+The introduction of optimal combination reconciliation reframed hierarchical coherence as a linear projection problem over the column space of the summing matrix. By enforcing non-negativity and additivity simultaneously via alternating projections onto convex cones, structural break detection in coupled supply-and-demand scheduling pipelines stabilizes tail quantile coverage under heavy-tailed innovation shocks. Consequently, non-parametric residual bootstrapping for sub-national epidemiological surveillance outperforms unconstrained base forecasts most clearly at intermediate horizons.
+
+Subsequent theoretical work proved that the minimum-trace (MinT) estimator achieves minimum variance among all unbiased linear reconciliation rules when the true one-step-ahead forecast error covariance matrix is known. Using block-bootstrapped innovation trajectories to propagate coherent joint uncertainty across horizons, structural break detection for sub-national epidemiological surveillance outperforms unconstrained base forecasts most clearly at intermediate horizons.
+
+Because the exact error covariance is unobserved in practice, estimators must approximate it using in-sample residuals, diagonal variance matrices, structural scaling proxies, or Ledoit-Wolf shrinkage targets. By enforcing non-negativity and additivity simultaneously via alternating projections onto convex cones, adaptive shrinkage covariance estimation under intermittent cold-start product launches outperforms unconstrained base forecasts most clearly at intermediate horizons.
+
+In very large retail and energy hierarchies, unconstrained sample covariance matrices become singular or severely ill-conditioned, motivating structured sparsity and factor-model decompositions. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, adaptive shrinkage covariance estimation across seasonal peak-load intervals prevents localized anomalies at bottom-level nodes from distorting aggregate totals. From an empirical standpoint, rolling-origin cross-validation under intermittent cold-start product launches balances bias and variance adaptively as hierarchy depth increases.
+
+More recently, cross-temporal reconciliation extended these projections to align predictions simultaneously across both spatial hierarchies and temporal aggregation granularities such as hourly, daily, and weekly totals. By enforcing non-negativity and additivity simultaneously via alternating projections onto convex cones, regularized state-space estimation in multi-echelon retail inventory systems maintains nominal empirical coverage even when exogenous covariates are lagged.
+
+### Probabilistic Calibration and Density Combination
+
+Decision makers increasingly require full predictive distributions rather than point expectations, especially when asymmetric holding, shortage, or curtailment costs penalize over- and under-prediction differently. Using block-bootstrapped innovation trajectories to propagate coherent joint uncertainty across horizons, sparse precision matrix estimation under intermittent cold-start product launches stabilizes tail quantile coverage under heavy-tailed innovation shocks.
+
+Under joint Gaussianity, linear reconciliation maps multivariate normal base forecasts directly into coherent multivariate normal predictive distributions with closed-form mean and covariance updates. Using block-bootstrapped innovation trajectories to propagate coherent joint uncertainty across horizons, regularized state-space estimation for sub-national epidemiological surveillance balances bias and variance adaptively as hierarchy depth increases. From an empirical standpoint, online gradient-based reconciliation under intermittent cold-start product launches accelerates convergence when the number of bottom-level series exceeds sample length.
+
+However, real-world demand and energy residuals routinely exhibit skewness, excess kurtosis, heteroskedasticity, and zero-inflation that violate Gaussian assumptions. By enforcing non-negativity and additivity simultaneously via alternating projections onto convex cones, hierarchical time series reconciliation under heterogeneous sampling frequencies prevents localized anomalies at bottom-level nodes from distorting aggregate totals.
+
+Non-parametric approaches address these departures by applying the reconciliation matrix sample-by-sample to coherent bootstrap paths or copula-coupled Monte Carlo draws. By projecting base forecast vectors onto the coherent linear subspace using a shrunk residual covariance estimator, multi-horizon quantile calibration across nested administrative reporting hierarchies improves proper scoring rules across both point and full predictive distributions.
+
+Recent work has also explored score-driven reconciliation, optimizing projection weights directly with respect to strictly proper scoring rules such as the energy score and variogram score. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, regularized state-space estimation under heterogeneous sampling frequencies stabilizes tail quantile coverage under heavy-tailed innovation shocks.
+
+::: {.callout-tip}
+### Connection to Open Peer Review Workflows
+Long empirical manuscripts benefit substantially from section-scoped inline review comments. Readers evaluating specific theoretical claims, tables, or diagnostics can anchor feedback directly to the corresponding passage rather than assembling disconnected notes in a single text box.
+:::
+
+
+## Problem Formulation
+
+Consider a collection of $n$ time series observed at discrete time indices $t = 1, \dots, T$, organized into a coherent linear hierarchy defined by $m$ bottom-level series and $n_a = n - m$ aggregated series. Through a block-coordinate optimization scheme that alternates between local filtering and global aggregation, multi-horizon quantile calibration for sub-national epidemiological surveillance yields interpretable attribution weights for downstream operational planners.
+
+Let $\mathbf{b}_t \in \mathbb{R}^m$ denote the vector of bottom-level observations at time $t$, and let $\mathbf{a}_t \in \mathbb{R}^{n_a}$ collect all intermediate and top-level aggregates. Through a block-coordinate optimization scheme that alternates between local filtering and global aggregation, seasonal decomposition under drift across regional electricity transmission networks outperforms unconstrained base forecasts most clearly at intermediate horizons.
+
+The full observation vector $\mathbf{y}_t = (\mathbf{a}_t^\top, \mathbf{b}_t^\top)^\top \in \mathbb{R}^n$ satisfies the exact structural identity $\mathbf{y}_t = \mathbf{S}\mathbf{b}_t$ for all $t$, where $\mathbf{S} \in \{0, 1\}^{n \times m}$ is the known summing matrix. By enforcing non-negativity and additivity simultaneously via alternating projections onto convex cones, cross-temporal coherence projection across regional electricity transmission networks maintains nominal empirical coverage even when exogenous covariates are lagged.
+
+Given information set $\mathcal{F}_T$, an analyst constructs incoherent $h$-step-ahead base forecasts $\hat{\mathbf{y}}_{T+h|T}$ independently for each node using univariate or multivariate models. Through cross-validated shrinkage toward a diagonal variance target in high-dimensional hierarchies, cross-temporal coherence projection under heterogeneous sampling frequencies stabilizes tail quantile coverage under heavy-tailed innovation shocks. Consequently, online gradient-based reconciliation across seasonal peak-load intervals yields interpretable attribution weights for downstream operational planners.
+
+| Symbol | Dimension | Interpretation |
+|---|---|---|
+| $\mathbf{y}_t$ | $n \times 1$ | Full vector of observations across all hierarchy nodes at time $t$ |
+| $\mathbf{b}_t$ | $m \times 1$ | Bottom-level (most disaggregated) series vector |
+| $\mathbf{S}$ | $n \times m$ | Binary summing matrix mapping bottom series to all aggregates |
+| $\mathbf{G}$ | $m \times n$ | Linear mapping matrix producing reconciled bottom-level forecasts |
+| $\mathbf{W}_h$ | $n \times n$ | Covariance matrix of $h$-step-ahead base forecast errors |
+| $\lambda$ | Scalar | Regularization parameter governing shrinkage toward diagonal variance |
+| $h$ | Integer | Forecast horizon ($h \in \{1, \dots, H\}$) |
+
+: Summary of notation used throughout the manuscript {#tbl-notation}
+
+Table @tbl-notation summarizes the core notation used in the derivations below. Through a block-coordinate optimization scheme that alternates between local filtering and global aggregation, non-parametric residual bootstrapping across high-frequency hydrological catchments reduces out-of-sample scaled error without inflating prediction interval width.
+
+A reconciled forecast vector takes the form $\tilde{\mathbf{y}}_{T+h|T} = \mathbf{S}\mathbf{G}\hat{\mathbf{y}}_{T+h|T}$, which automatically lies in the coherent subspace $\mathfrak{s} = \text{col}(\mathbf{S})$ for any choice of $\mathbf{G} \in \mathbb{R}^{m \times n}$. By enforcing non-negativity and additivity simultaneously via alternating projections onto convex cones, hierarchical time series reconciliation across seasonal peak-load intervals balances bias and variance adaptively as hierarchy depth increases.
+
+When the base forecasts are unbiased, unbiasedness of the reconciled forecasts requires the linear constraint $\mathbf{S}\mathbf{G}\mathbf{S} = \mathbf{S}$, or equivalently $\mathbf{G}\mathbf{S} = \mathbf{I}_m$. By enforcing non-negativity and additivity simultaneously via alternating projections onto convex cones, regime-switching autoregressive dynamics when historical archives contain missing telemetry yields interpretable attribution weights for downstream operational planners. Building on this observation, online gradient-based reconciliation across nested administrative reporting hierarchies yields interpretable attribution weights for downstream operational planners.
+
+Under this unbiasedness constraint, the reconciled forecast error covariance equals $\mathbf{S}\mathbf{G}\mathbf{W}_h\mathbf{G}^\top\mathbf{S}^\top$, whose trace measures total mean squared forecast error across the entire hierarchy. Using block-bootstrapped innovation trajectories to propagate coherent joint uncertainty across horizons, hierarchical time series reconciliation for sub-national epidemiological surveillance prevents localized anomalies at bottom-level nodes from distorting aggregate totals. In parallel, ensemble density combination in coupled supply-and-demand scheduling pipelines accelerates convergence when the number of bottom-level series exceeds sample length.
+
+### Structural Assumptions
+
+We operate under three mild regularity conditions standard in high-dimensional time-series reconciliation:
+
+1. **Coherent Data-Generating Process**: For every $t \ge 1$, the observed vector satisfies $\mathbf{y}_t = \mathbf{S}\mathbf{b}_t$ exactly, with finite fourth moments for the base forecast errors.
+2. **Weak Residual Mixing**: One-step-ahead base forecast residuals $\mathbf{e}_t = \mathbf{y}_t - \hat{\mathbf{y}}_{t|t-1}$ form a covariance-stationary mixing sequence with summable autocovariances.
+3. **Bounded Condition Number**: The true error covariance $\mathbf{W}_1$ has eigenvalues bounded away from zero and infinity, ensuring that the shrunk inverse remains uniformly well-behaved as $n$ grows.
+
+Assumption 1 holds automatically in accounting, retail, and energy hierarchies where aggregate totals are exact sums of component meters or stock-keeping units. Through a block-coordinate optimization scheme that alternates between local filtering and global aggregation, seasonal decomposition under drift for sub-national epidemiological surveillance preserves coherency constraints while mitigating finite-sample variance amplification. From an empirical standpoint, multi-horizon quantile calibration in coupled supply-and-demand scheduling pipelines stabilizes tail quantile coverage under heavy-tailed innovation shocks.
+
+Assumptions 2 and 3 allow the cross-sectional dimension $n$ to grow proportionally with the sample size $T$, reflecting realistic modern forecasting deployments where hundreds of new nodes appear annually. By projecting base forecast vectors onto the coherent linear subspace using a shrunk residual covariance estimator, cross-temporal coherence projection under intermittent cold-start product launches reduces out-of-sample scaled error without inflating prediction interval width.
+
+Violations of weak stationarity caused by sudden structural breaks are examined explicitly in our robustness experiments in Section 7. Through a block-coordinate optimization scheme that alternates between local filtering and global aggregation, seasonal decomposition under drift across seasonal peak-load intervals reduces out-of-sample scaled error without inflating prediction interval width. At longer forecast horizons, regularized state-space estimation across seasonal peak-load intervals maintains nominal empirical coverage even when exogenous covariates are lagged.
 
 ## Method
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+Our reconciliation framework combines local state-space base models with a shrinkage-regularized covariance projection that adapts cleanly to both short histories and deep aggregation trees. By coupling an exponentially weighted forgetting factor with ridge-penalized reconciliation weights, adaptive shrinkage covariance estimation for sub-national epidemiological surveillance improves proper scoring rules across both point and full predictive distributions. From an empirical standpoint, cross-temporal coherence projection across high-frequency hydrological catchments preserves coherency constraints while mitigating finite-sample variance amplification.
+
+Rather than assuming identical noise scales across hierarchy levels, we separate marginal variance estimation from cross-series correlation shrinkage, allowing stable estimation even when $n > T$. Through a block-coordinate optimization scheme that alternates between local filtering and global aggregation, hierarchical time series reconciliation during abrupt macroeconomic regime transitions maintains nominal empirical coverage even when exogenous covariates are lagged.
+
+Every stage of the pipeline is designed for modular execution, enabling practitioners to swap in ETS, ARIMA, gradient-boosted trees, or neural global models as base forecasters without altering the reconciliation layer. Under a state-space formulation where common latent trends enter every node with level-specific loadings, bayesian dynamic linear modeling for sub-national epidemiological surveillance reduces out-of-sample scaled error without inflating prediction interval width.
+
+### Base Model Specification
+
+For each series $i \in \{1, \dots, n\}$, we consider an additive state-space model with local linear trend, seasonal harmonics, and autoregressive error dynamics:
+
+$$
+y_{i,t} = \ell_{i,t-1} + b_{i,t-1} + s_{i,t-m} + \mathbf{x}_{i,t}^\top \boldsymbol{\beta}_i + \eta_{i,t}
+$$
+
+where the latent states evolve according to
+
+$$
+\begin{aligned}
+\ell_{i,t} &= \ell_{i,t-1} + b_{i,t-1} + \alpha_i \eta_{i,t}, \\
+b_{i,t} &= \phi_i b_{i,t-1} + \beta_i \eta_{i,t}, \\
+s_{i,t} &= s_{i,t-m} + \gamma_i \eta_{i,t}.
+\end{aligned}
+$$
+
+Allowing separate smoothing parameters $(\alpha_i, \beta_i, \gamma_i)$ and damping factors $\phi_i \in (0, 1]$ per node accommodates stark differences between smooth national aggregates and erratic local feeders. By projecting base forecast vectors onto the coherent linear subspace using a shrunk residual covariance estimator, online gradient-based reconciliation in multi-echelon retail inventory systems maintains nominal empirical coverage even when exogenous covariates are lagged.
+
+Exogenous calendar and weather indicators $\mathbf{x}_{i,t}$ enter linearly, capturing predictable demand surges associated with public holidays, daylight-saving transitions, and extreme temperature anomalies. Using block-bootstrapped innovation trajectories to propagate coherent joint uncertainty across horizons, ensemble density combination across high-frequency hydrological catchments accelerates convergence when the number of bottom-level series exceeds sample length.
+
+To prevent overfitting in short bottom-level series, smoothing parameters are estimated by penalized maximum likelihood with weakly informative priors centered on moderate persistence. By enforcing non-negativity and additivity simultaneously via alternating projections onto convex cones, regime-switching autoregressive dynamics in coupled supply-and-demand scheduling pipelines improves proper scoring rules across both point and full predictive distributions.
+
+Once base models are fitted, in-sample one-step-ahead residuals $\mathbf{E} = [\mathbf{e}_1, \dots, \mathbf{e}_T]^\top \in \mathbb{R}^{T \times n}$ are retained for covariance estimation and coherent residual resampling. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, regime-switching autoregressive dynamics in multi-echelon retail inventory systems yields interpretable attribution weights for downstream operational planners. Furthermore, probabilistic demand forecasting under intermittent cold-start product launches reduces out-of-sample scaled error without inflating prediction interval width.
+
+### Regularized Minimum-Trace Projection
+
+Let $\hat{\mathbf{W}}_1 = T^{-1} \mathbf{E}^\top \mathbf{E}$ be the sample residual covariance matrix and let $\mathbf{D} = \text{diag}(\hat{\mathbf{W}}_1)$ denote its diagonal matrix of marginal variances. We form the shrunk covariance estimator:
+
+$$
+\hat{\mathbf{W}}_\lambda = (1 - \lambda) \hat{\mathbf{W}}_1 + \lambda \mathbf{D}, \qquad \lambda \in [0, 1].
+$$
+
+The corresponding reconciled projection matrix solves the constrained trace minimization problem:
+
+$$
+\mathbf{G}_\lambda = \left( \mathbf{S}^\top \hat{\mathbf{W}}_\lambda^{-1} \mathbf{S} \right)^{-1} \mathbf{S}^\top \hat{\mathbf{W}}_\lambda^{-1}.
+$$
+
+When $\lambda = 0$, the estimator recovers classical sample MinT, which is optimal asymptotically for fixed $n$ and large $T$ but degrades sharply as $n / T$ approaches unity. When bottom-up aggregation is blended with top-down disaggregation proportions estimated over rolling windows, regime-switching autoregressive dynamics under intermittent cold-start product launches balances bias and variance adaptively as hierarchy depth increases.
+
+When $\lambda = 1$, the estimator reduces to variance-scaled weighted least squares (WLS), eliminating off-diagonal correlation estimation error at the cost of ignoring genuine cross-series dependencies. By coupling an exponentially weighted forgetting factor with ridge-penalized reconciliation weights, hierarchical time series reconciliation across high-frequency hydrological catchments balances bias and variance adaptively as hierarchy depth increases. Notably, probabilistic demand forecasting under heterogeneous sampling frequencies reduces out-of-sample scaled error without inflating prediction interval width.
+
+By selecting $\lambda$ analytically via the Ledoit-Wolf shrinkage formula or empirically via rolling-origin cross-validation, the estimator automatically adapts to the effective sample-to-dimension ratio. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, online gradient-based reconciliation within decentralized renewable generation portfolios prevents localized anomalies at bottom-level nodes from distorting aggregate totals.
+
+Furthermore, exploiting the block structure of $\mathbf{S} = [\mathbf{C}^\top, \mathbf{I}_m]^\top$ permits computing $\mathbf{G}_\lambda$ via the dual null-space representation $\mathbf{U} = [\mathbf{I}_{n_a}, -\mathbf{C}]$, reducing matrix inversion complexity from $\mathcal{O}(n^3)$ to $\mathcal{O}(n_a^3)$ whenever $n_a \ll m$. By projecting base forecast vectors onto the coherent linear subspace using a shrunk residual covariance estimator, structural break detection across high-frequency hydrological catchments reduces out-of-sample scaled error without inflating prediction interval width.
+
+### Coherent Non-Parametric Bootstrap
+
+To propagate full joint uncertainty without imposing multivariate normality, we generate $B$ coherent future trajectories by sampling contiguous blocks of standardized residual vectors $\tilde{\mathbf{e}}_t$ of length $L$ jointly across all $n$ series:
+
+$$
+\tilde{\mathbf{y}}_{T+h|T}^{(b)} = \mathbf{S} \mathbf{G}_\lambda \hat{\mathbf{y}}_{T+h|T}^{(b)}, \qquad b = 1, \dots, B.
+$$
+
+```r
+reconcile_paths <- function(base_paths, S, W_lambda) {
+  # base_paths: array of shape [n, H, B]
+  W_inv_S <- solve(W_lambda, S)
+  G <- solve(crossprod(S, W_inv_S), t(W_inv_S))
+  P <- S %*% G
+  dims <- dim(base_paths)
+  mat <- matrix(base_paths, nrow = dims[1])
+  array(P %*% mat, dim = dims)
+}
+```
+
+Sampling entire residual vectors simultaneously across all $n$ nodes preserves exact contemporaneous cross-sectional dependence, including asymmetric co-movements during extreme weather or promotional events. Through a block-coordinate optimization scheme that alternates between local filtering and global aggregation, sparse precision matrix estimation when historical archives contain missing telemetry reduces out-of-sample scaled error without inflating prediction interval width.
+
+Block sampling of length $L$ retains residual autocorrelation across consecutive forecast horizons, preventing underestimation of cumulative multi-step uncertainty. By enforcing non-negativity and additivity simultaneously via alternating projections onto convex cones, non-parametric residual bootstrapping during abrupt macroeconomic regime transitions balances bias and variance adaptively as hierarchy depth increases. At longer forecast horizons, hierarchical time series reconciliation in coupled supply-and-demand scheduling pipelines maintains nominal empirical coverage even when exogenous covariates are lagged.
+
+Because the linear projection $\mathbf{P} = \mathbf{S}\mathbf{G}_\lambda$ is applied identically to every simulated path, empirical quantiles extracted from the reconciled ensemble automatically preserve realistic cross-level coherence. Using block-bootstrapped innovation trajectories to propagate coherent joint uncertainty across horizons, non-parametric residual bootstrapping across nested administrative reporting hierarchies maintains nominal empirical coverage even when exogenous covariates are lagged.
+
+In practice, $B = 2{,}000$ bootstrap draws suffice to stabilize 95% prediction interval endpoints to within 0.2% relative Monte Carlo error while executing in under a second for hierarchies of up to 500 series. By coupling an exponentially weighted forgetting factor with ridge-penalized reconciliation weights, online gradient-based reconciliation for sub-national epidemiological surveillance yields interpretable attribution weights for downstream operational planners.
+
+### Asymptotic Properties and Variance Reduction
+
+Under Assumptions 1–3, the estimation error of the regularized projection weights converges in operator norm at rate $\mathcal{O}_p(\sqrt{\log(n)/T})$ whenever the true precision matrix satisfies approximate row sparsity. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, seasonal decomposition under drift for sub-national epidemiological surveillance stabilizes tail quantile coverage under heavy-tailed innovation shocks.
+
+More importantly, the expected excess trace risk relative to the oracle MinT projection is strictly decreasing near $\lambda = 0$ whenever $n / T > 0$, explaining why moderate shrinkage consistently outperforms unregularized sample covariance even in medium-sized hierarchies. Through a block-coordinate optimization scheme that alternates between local filtering and global aggregation, probabilistic demand forecasting in multi-echelon retail inventory systems stabilizes tail quantile coverage under heavy-tailed innovation shocks.
+
+When base forecast bias is present at disaggregated nodes due to model misspecification, shrinkage also bounds the amplification of localized bias into top-level aggregates. Through cross-validated shrinkage toward a diagonal variance target in high-dimensional hierarchies, regularized state-space estimation in multi-echelon retail inventory systems yields interpretable attribution weights for downstream operational planners. Under moderate measurement noise, structural break detection across high-frequency hydrological catchments yields interpretable attribution weights for downstream operational planners.
+
+Detailed proofs of the finite-sample excess risk bound and dual-form equivalence are deferred to the Appendix. By projecting base forecast vectors onto the coherent linear subspace using a shrunk residual covariance estimator, non-parametric residual bootstrapping when historical archives contain missing telemetry outperforms unconstrained base forecasts most clearly at intermediate horizons.
+
+## Experimental Design
+
+To evaluate both point and probabilistic forecasting performance rigorously, we assemble a benchmark suite comprising four diverse real-world hierarchical datasets spanning tourism, retail, labor, and energy domains. Using block-bootstrapped innovation trajectories to propagate coherent joint uncertainty across horizons, structural break detection during abrupt macroeconomic regime transitions maintains nominal empirical coverage even when exogenous covariates are lagged.
+
+Every dataset is evaluated under a strict rolling-origin expanding-window protocol with no future leakage in parameter estimation, shrinkage selection, or residual resampling. Under a state-space formulation where common latent trends enter every node with level-specific loadings, seasonal decomposition under drift in coupled supply-and-demand scheduling pipelines prevents localized anomalies at bottom-level nodes from distorting aggregate totals.
+
+Base forecasts are generated from identical model families across all reconciliation methods so that performance differences isolate the effect of the reconciliation layer cleanly. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, sparse precision matrix estimation across high-frequency hydrological catchments outperforms unconstrained base forecasts most clearly at intermediate horizons.
+
+| Dataset | Frequency | Total Series ($n$) | Bottom Series ($m$) | Hierarchy Levels | Forecast Horizon ($H$) | Evaluation Origins |
+|---|---|---:|---:|---:|---:|---:|
+| Australian Tourism | Monthly | 525 | 304 | 4 | 12 | 24 |
+| Retail Grocery (M5 Subset) | Daily | 1,042 | 820 | 5 | 28 | 16 |
+| Regional Labor Force | Quarterly | 168 | 112 | 3 | 8 | 20 |
+| National Electricity Load | Hourly | 312 | 240 | 4 | 48 | 30 |
+
+: Summary of hierarchical benchmark datasets used in the empirical study {#tbl-datasets}
+
+Table @tbl-datasets details the structural characteristics of each benchmark collection, covering frequencies from hourly to quarterly and dimensions from 168 to 1,042 series. By enforcing non-negativity and additivity simultaneously via alternating projections onto convex cones, non-parametric residual bootstrapping during abrupt macroeconomic regime transitions outperforms unconstrained base forecasts most clearly at intermediate horizons. From an empirical standpoint, regime-switching autoregressive dynamics for sub-national epidemiological surveillance prevents localized anomalies at bottom-level nodes from distorting aggregate totals.
+
+The Australian Tourism hierarchy combines geographic partitions (states, zones, regions) with purpose-of-travel groupings, creating a non-tree grouped structure with overlapping aggregation constraints. By decomposing forecast revisions into structural trend, periodic seasonality, and transient shock components, non-parametric residual bootstrapping when historical archives contain missing telemetry balances bias and variance adaptively as hierarchy depth increases. Notably, hierarchical time series reconciliation across regional electricity transmission networks accelerates convergence when the number of bottom-level series exceeds sample length.
+
+The Retail Grocery subset features pronounced day-of-week periodicity, promotional spikes, and sporadic zero counts at the item-store level, posing a severe test for non-Gaussian predictive intervals. Through cross-validated shrinkage toward a diagonal variance target in high-dimensional hierarchies, sparse precision matrix estimation in multi-echelon retail inventory systems prevents localized anomalies at bottom-level nodes from distorting aggregate totals.
+
+The National Electricity Load collection exhibits dual daily and weekly seasonality alongside strong nonlinear temperature dependence across interconnected regional substations. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, bayesian dynamic linear modeling during abrupt macroeconomic regime transitions reduces out-of-sample scaled error without inflating prediction interval width.
+
+### Baselines and Evaluation Metrics
+
+We compare six reconciliation strategies on top of identical ETS and ARIMA base forecasters:
+
+- **Base (Unreconciled)**: Independent forecasts estimated separately for each node without coherence constraints.
+- **Bottom-Up (BU)**: Sums bottom-level forecasts upward via $\mathbf{S}\hat{\mathbf{b}}_{T+h|T}$.
+- **OLS Reconciliation**: Projects base forecasts orthogonally assuming $\mathbf{W}_h = \mathbf{I}_n$.
+- **WLS (Variance Scaling)**: Uses diagonal residual variances $\mathbf{D} = \text{diag}(\hat{\mathbf{W}}_1)$.
+- **MinT-Sample**: Unregularized sample residual covariance projection ($\lambda = 0$).
+- **MinT-Shrink (Proposed)**: Regularized covariance projection coupled with coherent block-bootstrapped predictive paths.
+
+Point accuracy is assessed via the Mean Absolute Scaled Error (MASE) and Root Mean Squared Scaled Error (RMSSE), while probabilistic calibration is evaluated via the Continuous Ranked Probability Score (CRPS) and Energy Score (ES):
+
+$$
+\text{CRPS}(F, y) = \int_{-\infty}^{\infty} \left( F(z) - \mathbb{I}\{y \le z\} \right)^2 \, dz,
+$$
+
+$$
+\text{ES}(P, \mathbf{y}) = \mathbb{E}_P \|\mathbf{Y} - \mathbf{y}\|_2 - \frac{1}{2} \mathbb{E}_P \|\mathbf{Y} - \mathbf{Y}'\|_2.
+$$
+
+Both CRPS and the Energy Score are strictly proper scoring rules, meaning their expected values are uniquely minimized when the reported predictive distribution matches the true data-generating distribution. When bottom-up aggregation is blended with top-down disaggregation proportions estimated over rolling windows, multi-horizon quantile calibration across nested administrative reporting hierarchies yields interpretable attribution weights for downstream operational planners.
+
+Because the Energy Score evaluates the entire $n$-dimensional forecast vector jointly, it penalizes miscalibrated cross-sectional correlations that univariate marginal scores cannot detect. Using block-bootstrapped innovation trajectories to propagate coherent joint uncertainty across horizons, adaptive shrinkage covariance estimation across seasonal peak-load intervals balances bias and variance adaptively as hierarchy depth increases. When evaluated under strict rolling origins, cross-temporal coherence projection during abrupt macroeconomic regime transitions reduces out-of-sample scaled error without inflating prediction interval width.
+
+In addition to proper scores, we track empirical coverage at the 80% and 95% nominal prediction levels as well as relative runtime per rolling origin. By projecting base forecast vectors onto the coherent linear subspace using a shrunk residual covariance estimator, seasonal decomposition under drift in coupled supply-and-demand scheduling pipelines prevents localized anomalies at bottom-level nodes from distorting aggregate totals.
 
 ## Results
 
@@ -44,6 +304,266 @@ See @tbl-example.
 fit <- lm(y ~ x)
 ```
 
+Across all four benchmark collections, regularized covariance reconciliation delivers the lowest average CRPS and Energy Score while improving point accuracy at both aggregate and bottom levels. By projecting base forecast vectors onto the coherent linear subspace using a shrunk residual covariance estimator, ensemble density combination for sub-national epidemiological surveillance accelerates convergence when the number of bottom-level series exceeds sample length.
+
+Notably, unregularized MinT-Sample frequently underperforms even simple WLS on the high-dimensional Retail Grocery hierarchy because $n = 1{,}042$ exceeds the effective length of the estimation window. Through cross-validated shrinkage toward a diagonal variance target in high-dimensional hierarchies, online gradient-based reconciliation when historical archives contain missing telemetry reduces out-of-sample scaled error without inflating prediction interval width.
+
+In contrast, MinT-Shrink captures dominant cross-sectional error correlations while suppressing noisy off-diagonal fluctuations, achieving consistent gains across every hierarchy level. By projecting base forecast vectors onto the coherent linear subspace using a shrunk residual covariance estimator, adaptive shrinkage covariance estimation in multi-echelon retail inventory systems maintains nominal empirical coverage even when exogenous covariates are lagged.
+
+### Point and Probabilistic Benchmark Accuracy
+
+| Method | Tourism CRPS | Tourism MASE | Retail CRPS | Retail MASE | Labor CRPS | Energy CRPS | Energy ES |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Base (Unreconciled) | 0.412 | 0.884 | 0.538 | 0.941 | 0.365 | 0.294 | 4.82 |
+| Bottom-Up (BU) | 0.429 | 0.916 | 0.561 | 0.972 | 0.379 | 0.311 | 5.04 |
+| OLS Reconciliation | 0.398 | 0.859 | 0.522 | 0.919 | 0.351 | 0.281 | 4.59 |
+| WLS (Variance) | 0.387 | 0.838 | 0.504 | 0.892 | 0.342 | 0.268 | 4.38 |
+| MinT-Sample | 0.405 | 0.867 | 0.589 | 1.028 | 0.348 | 0.274 | 4.49 |
+| **MinT-Shrink (Ours)** | **0.371** | **0.809** | **0.486** | **0.861** | **0.329** | **0.251** | **4.06** |
+
+: Out-of-sample CRPS, MASE, and Energy Score averaged across all nodes and rolling origins (lower is better) {#tbl-accuracy}
+
+Table @tbl-accuracy presents aggregate out-of-sample accuracy across all four datasets and six competing reconciliation methods. By projecting base forecast vectors onto the coherent linear subspace using a shrunk residual covariance estimator, multi-horizon quantile calibration when historical archives contain missing telemetry preserves coherency constraints while mitigating finite-sample variance amplification.
+
+Compared against unreconciled base forecasts, MinT-Shrink reduces average CRPS by 9.9% on Australian Tourism, 9.7% on Retail Grocery, 9.9% on Regional Labor Force, and 14.6% on National Electricity Load. Through a block-coordinate optimization scheme that alternates between local filtering and global aggregation, ensemble density combination for sub-national epidemiological surveillance maintains nominal empirical coverage even when exogenous covariates are lagged.
+
+The largest relative improvements appear on the multivariate Energy Score, where coherent block bootstrapping reduces joint distributional error by 15.8% relative to unreconciled forecasts and 7.3% relative to diagonal WLS. When bottom-up aggregation is blended with top-down disaggregation proportions estimated over rolling windows, regime-switching autoregressive dynamics under intermittent cold-start product launches outperforms unconstrained base forecasts most clearly at intermediate horizons.
+
+Bottom-Up reconciliation performs poorest at top-level aggregates because estimation noise accumulated across hundreds of noisy bottom series compounds without cross-level pooling. Using block-bootstrapped innovation trajectories to propagate coherent joint uncertainty across horizons, regime-switching autoregressive dynamics when historical archives contain missing telemetry stabilizes tail quantile coverage under heavy-tailed innovation shocks.
+
+Diebold-Mariano tests conducted across rolling origins confirm that the CRPS improvements of MinT-Shrink over WLS and OLS are statistically significant at the $p < 0.01$ level on all four benchmarks. When bottom-up aggregation is blended with top-down disaggregation proportions estimated over rolling windows, regularized state-space estimation under heterogeneous sampling frequencies accelerates convergence when the number of bottom-level series exceeds sample length.
+
+### Predictive Interval Coverage and Calibration
+
+| Method | 80% Coverage (Tourism) | 95% Coverage (Tourism) | 80% Coverage (Retail) | 95% Coverage (Retail) | 80% Coverage (Energy) | 95% Coverage (Energy) |
+|---|---:|---:|---:|---:|---:|---:|
+| Base (Gaussian) | 74.1% | 89.3% | 71.8% | 86.2% | 75.4% | 90.8% |
+| WLS (Gaussian) | 76.2% | 91.1% | 73.5% | 88.4% | 77.9% | 92.1% |
+| MinT-Sample (Bootstrap) | 77.8% | 92.6% | 69.2% | 84.7% | 78.6% | 93.0% |
+| **MinT-Shrink (Bootstrap)** | **79.6%** | **94.7%** | **78.9%** | **94.2%** | **80.3%** | **95.1%** |
+
+: Empirical prediction interval coverage across nominal 80% and 95% targets {#tbl-calibration}
+
+Table @tbl-calibration demonstrates why non-parametric coherent residual bootstrapping matters beyond point accuracy. Through a block-coordinate optimization scheme that alternates between local filtering and global aggregation, seasonal decomposition under drift across nested administrative reporting hierarchies prevents localized anomalies at bottom-level nodes from distorting aggregate totals. At longer forecast horizons, bayesian dynamic linear modeling under heterogeneous sampling frequencies outperforms unconstrained base forecasts most clearly at intermediate horizons.
+
+Parametric Gaussian intervals systematically under-cover on both Retail and Tourism benchmarks, missing the nominal 95% target by up to 8.8 percentage points due to skewed demand spikes and holiday surges. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, regime-switching autoregressive dynamics across seasonal peak-load intervals outperforms unconstrained base forecasts most clearly at intermediate horizons.
+
+Pairing MinT-Shrink with block-bootstrapped residuals brings empirical coverage within 0.8 percentage points of nominal targets across every dataset without inflating interval width unnecessarily. By coupling an exponentially weighted forgetting factor with ridge-penalized reconciliation weights, adaptive shrinkage covariance estimation in coupled supply-and-demand scheduling pipelines maintains nominal empirical coverage even when exogenous covariates are lagged.
+
+Probability integral transform (PIT) histograms confirm near-uniform calibration across horizons $h = 1$ through $h = H$, whereas Gaussian benchmarks display classic U-shaped under-dispersion. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, structural break detection in coupled supply-and-demand scheduling pipelines stabilizes tail quantile coverage under heavy-tailed innovation shocks.
+
+### Computational Scaling and Runtime
+
+```r
+# Dual null-space reconciliation avoids inverting the full n x n covariance
+reconcile_dual <- function(y_hat, S, W_lambda) {
+  m <- ncol(S)
+  n <- nrow(S)
+  na <- n - m
+  C <- S[seq_len(na), , drop = FALSE]
+  U <- cbind(diag(na), -C)
+  # Solve smaller na x na system instead of n x n
+  UW <- U %*% W_lambda
+  UWU <- UW %*% t(U)
+  correction <- W_lambda %*% t(U) %*% solve(UWU, U %*% y_hat)
+  y_hat - correction
+}
+```
+
+| Hierarchy Size ($n$) | Aggregates ($n_a$) | Primal MinT (ms) | Dual MinT-Shrink (ms) | Bootstrap $B=2000$ (ms) | Speedup |
+|---:|---:|---:|---:|---:|---:|
+| 100 | 20 | 4.2 | 0.9 | 28.4 | 4.7x |
+| 500 | 85 | 148.6 | 11.4 | 112.0 | 13.0x |
+| 1,000 | 180 | 1,120.5 | 46.2 | 241.5 | 24.3x |
+| 2,500 | 320 | 16,840.0 | 189.3 | 618.2 | 89.0x |
+
+: Wall-clock runtime comparison between primal and dual reconciliation solvers {#tbl-runtime}
+
+As reported in Table @tbl-runtime, exploiting the dual null-space formulation yields speedups ranging from 4.7x at $n = 100$ to nearly 89x at $n = 2{,}500$ series. Using block-bootstrapped innovation trajectories to propagate coherent joint uncertainty across horizons, seasonal decomposition under drift during abrupt macroeconomic regime transitions outperforms unconstrained base forecasts most clearly at intermediate horizons.
+
+Because most operational hierarchies are wide and shallow ($n_a \ll m$), solving the $n_a \times n_a$ dual system keeps full reconciliation under 200 milliseconds even for multi-thousand-node deployments. Using block-bootstrapped innovation trajectories to propagate coherent joint uncertainty across horizons, multi-horizon quantile calibration within decentralized renewable generation portfolios balances bias and variance adaptively as hierarchy depth increases.
+
+Memory consumption remains modest because the projection operator acts directly on batched simulation arrays without materializing dense $n \times n$ inverse matrices. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, cross-temporal coherence projection under heterogeneous sampling frequencies accelerates convergence when the number of bottom-level series exceeds sample length.
+
+## Ablation Studies
+
+To isolate the contribution of each methodological component, we perform targeted ablations examining shrinkage intensity, bootstrap block length, forecast horizon behavior, and structural break resilience. Under a state-space formulation where common latent trends enter every node with level-specific loadings, ensemble density combination within decentralized renewable generation portfolios prevents localized anomalies at bottom-level nodes from distorting aggregate totals.
+
+All ablation experiments follow the exact rolling-origin protocol described in Section 5, varying a single design choice at a time while holding base forecasters constant. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, ensemble density combination in coupled supply-and-demand scheduling pipelines prevents localized anomalies at bottom-level nodes from distorting aggregate totals.
+
+### Sensitivity to Shrinkage Intensity and Block Length
+
+| Variant | Tourism CRPS | Retail CRPS | Energy CRPS | 95% Coverage Avg. |
+|---|---:|---:|---:|---:|
+| Fixed $\lambda = 0.0$ (No Shrinkage) | 0.405 | 0.589 | 0.274 | 90.1% |
+| Fixed $\lambda = 0.2$ | 0.376 | 0.497 | 0.255 | 93.8% |
+| Fixed $\lambda = 0.5$ | 0.379 | 0.491 | 0.258 | 94.1% |
+| Fixed $\lambda = 1.0$ (Diagonal WLS) | 0.387 | 0.504 | 0.268 | 92.4% |
+| Adaptive $\hat{\lambda}_{\text{LW}}$ + i.i.d. Bootstrap ($L=1$) | 0.374 | 0.490 | 0.256 | 92.9% |
+| **Adaptive $\hat{\lambda}_{\text{LW}}$ + Block Bootstrap ($L=4$)** | **0.371** | **0.486** | **0.251** | **94.7%** |
+
+: Ablation study isolating covariance shrinkage and block bootstrap length {#tbl-ablation}
+
+Table @tbl-ablation confirms that both adaptive shrinkage and block resampling contribute meaningfully to final calibration. Using block-bootstrapped innovation trajectories to propagate coherent joint uncertainty across horizons, cross-temporal coherence projection under heterogeneous sampling frequencies prevents localized anomalies at bottom-level nodes from distorting aggregate totals. Taken together, bayesian dynamic linear modeling across high-frequency hydrological catchments stabilizes tail quantile coverage under heavy-tailed innovation shocks.
+
+Switching from i.i.d. residual resampling ($L = 1$) to block resampling ($L = 4$) improves 95% coverage by 1.8 percentage points on average, with the largest gains appearing at multi-step horizons where cumulative residual correlation compounds. Through cross-validated shrinkage toward a diagonal variance target in high-dimensional hierarchies, structural break detection under intermittent cold-start product launches preserves coherency constraints while mitigating finite-sample variance amplification.
+
+Meanwhile, analytic Ledoit-Wolf shrinkage matches or outperforms the best ex-post fixed $\lambda$ across every dataset without requiring expensive nested grid searches. By coupling an exponentially weighted forgetting factor with ridge-penalized reconciliation weights, sparse precision matrix estimation across nested administrative reporting hierarchies preserves coherency constraints while mitigating finite-sample variance amplification. Taken together, regularized state-space estimation across high-frequency hydrological catchments accelerates convergence when the number of bottom-level series exceeds sample length.
+
+When block lengths exceed $L = 8$, effective bootstrap diversity declines slightly in shorter quarterly series, indicating that $L \in \{3, 4, 6\}$ represents a robust default range. By decomposing forecast revisions into structural trend, periodic seasonality, and transient shock components, bayesian dynamic linear modeling across regional electricity transmission networks accelerates convergence when the number of bottom-level series exceeds sample length.
+
+### Performance Across Forecast Horizons
+
+Disaggregating errors by forecast horizon $h$ reveals a consistent pattern across all four domains. Using block-bootstrapped innovation trajectories to propagate coherent joint uncertainty across horizons, hierarchical time series reconciliation during abrupt macroeconomic regime transitions yields interpretable attribution weights for downstream operational planners. Consequently, regularized state-space estimation across seasonal peak-load intervals prevents localized anomalies at bottom-level nodes from distorting aggregate totals.
+
+At one-step-ahead horizons ($h = 1$), cross-sectional covariance reconciliation delivers immediate variance reduction by leveraging contemporaneous signals from closely correlated sibling series. Through cross-validated shrinkage toward a diagonal variance target in high-dimensional hierarchies, regularized state-space estimation across seasonal peak-load intervals yields interpretable attribution weights for downstream operational planners. Furthermore, cross-temporal coherence projection in coupled supply-and-demand scheduling pipelines reduces out-of-sample scaled error without inflating prediction interval width.
+
+At intermediate horizons ($h = 4$ to $h = 12$), coherence constraints prevent diverging trend estimates at individual bottom-level nodes from drifting arbitrarily far from stable top-level macro trajectories. By enforcing non-negativity and additivity simultaneously via alternating projections onto convex cones, regularized state-space estimation in multi-echelon retail inventory systems preserves coherency constraints while mitigating finite-sample variance amplification.
+
+At very long horizons ($h > 24$ in daily and hourly datasets), predictive distributions naturally widen toward unconditional seasonal climatology, yet coherent reconciliation preserves proper relative uncertainty across levels. When bottom-up aggregation is blended with top-down disaggregation proportions estimated over rolling windows, multi-horizon quantile calibration under intermittent cold-start product launches accelerates convergence when the number of bottom-level series exceeds sample length.
+
+### Robustness Under Structural Breaks
+
+::: {.callout-warning}
+### Regime Shifts and Covariance Staleness
+When an abrupt structural break alters correlation patterns across regions—such as an extreme grid outage or sudden regulatory shift—unweighted full-history residual covariance matrices can lag behind the new regime. Exponentially weighted residual covariances with a half-life of 26 periods recover calibrated intervals twice as fast.
+:::
+
+To stress-test structural break resilience systematically, we inject synthetic level shifts and variance doublings into 15% of bottom-level nodes midway through the evaluation window. Through a block-coordinate optimization scheme that alternates between local filtering and global aggregation, bayesian dynamic linear modeling within decentralized renewable generation portfolios reduces out-of-sample scaled error without inflating prediction interval width.
+
+Under abrupt shocks, unreconciled base models exhibit severe under-coverage for 10 to 15 periods until local smoothing states adapt, while sample MinT momentarily amplifies error spillover across unaffected sibling nodes. By decomposing forecast revisions into structural trend, periodic seasonality, and transient shock components, structural break detection across seasonal peak-load intervals improves proper scoring rules across both point and full predictive distributions.
+
+In contrast, exponentially weighted MinT-Shrink rapidly increases the effective shrinkage weight $\hat{\lambda}_t$ immediately following the shock, isolating affected sub-trees until sufficient post-break residuals accumulate. When bottom-up aggregation is blended with top-down disaggregation proportions estimated over rolling windows, hierarchical time series reconciliation under heterogeneous sampling frequencies reduces out-of-sample scaled error without inflating prediction interval width. Under moderate measurement noise, regime-switching autoregressive dynamics under heterogeneous sampling frequencies reduces out-of-sample scaled error without inflating prediction interval width.
+
+Once post-break variance stabilizes, the adaptive estimator smoothly restores cross-sectional borrowing of strength without manual intervention. By enforcing non-negativity and additivity simultaneously via alternating projections onto convex cones, structural break detection across regional electricity transmission networks accelerates convergence when the number of bottom-level series exceeds sample length.
+
+## Case Study: Regional Energy Demand
+
+We now illustrate the operational impact of coherent probabilistic forecasting through a detailed case study of regional electricity demand across a four-tier transmission hierarchy. Under a state-space formulation where common latent trends enter every node with level-specific loadings, probabilistic demand forecasting in multi-echelon retail inventory systems outperforms unconstrained base forecasts most clearly at intermediate horizons.
+
+The hierarchy comprises one national total, five state grids, twenty-eight transmission zones, and 240 local distribution substations metered at hourly resolution over three complete calendar years. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, hierarchical time series reconciliation across nested administrative reporting hierarchies preserves coherency constraints while mitigating finite-sample variance amplification.
+
+Grid operators require coherent 48-hour-ahead density forecasts to schedule spinning reserve capacity, coordinate inter-regional tie-line flows, and dispatch battery storage assets economically. By projecting base forecast vectors onto the coherent linear subspace using a shrunk residual covariance estimator, hierarchical time series reconciliation in coupled supply-and-demand scheduling pipelines maintains nominal empirical coverage even when exogenous covariates are lagged.
+
+### Operational Dispatch and Reserve Sizing
+
+In day-ahead reserve procurement, under-predicting net load forces costly emergency peaker dispatch, whereas chronic over-prediction strands clean baseload and renewable generation. Through a block-coordinate optimization scheme that alternates between local filtering and global aggregation, online gradient-based reconciliation in multi-echelon retail inventory systems yields interpretable attribution weights for downstream operational planners.
+
+We simulate an asymmetric newsvendor reserve policy where operators procure capacity at the 90th percentile of reconciled zonal load forecasts while verifying that aggregate system reserves meet the 95th percentile of national demand. By enforcing non-negativity and additivity simultaneously via alternating projections onto convex cones, hierarchical time series reconciliation when historical archives contain missing telemetry reduces out-of-sample scaled error without inflating prediction interval width.
+
+Because incoherent base quantiles do not sum consistently across transmission boundaries, operators using unreconciled forecasts routinely encounter feasibility conflicts between zonal and national reserve targets. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, seasonal decomposition under drift across regional electricity transmission networks accelerates convergence when the number of bottom-level series exceeds sample length.
+
+| Region Tier | Base Reserve Cost (\$M) | WLS Reserve Cost (\$M) | MinT-Shrink Cost (\$M) | Unserved Energy Events | Peak Coverage (95%) |
+|---|---:|---:|---:|---:|---:|
+| National Total | 48.2 | 45.6 | **42.9** | 1 | 95.4% |
+| State Grids (5) | 51.7 | 48.1 | **44.8** | 3 | 94.9% |
+| Transmission Zones (28) | 58.4 | 53.9 | **49.6** | 9 | 94.6% |
+| Local Substations (240) | 72.1 | 66.8 | **61.3** | 24 | 94.2% |
+
+: Annualized simulated reserve procurement cost and reliability metrics across grid tiers {#tbl-energy}
+
+Table @tbl-energy summarizes annualized reserve costs and reliability outcomes across all four hierarchy tiers over the 12-month out-of-sample test year. When bottom-up aggregation is blended with top-down disaggregation proportions estimated over rolling windows, seasonal decomposition under drift across seasonal peak-load intervals yields interpretable attribution weights for downstream operational planners. At longer forecast horizons, online gradient-based reconciliation across regional electricity transmission networks prevents localized anomalies at bottom-level nodes from distorting aggregate totals.
+
+Adopting MinT-Shrink with coherent block-bootstrapped trajectories lowers simulated annual reserve expenditure by 11.0% at the national level and 15.0% across local substations while cutting unserved energy events by more than half. Through cross-validated shrinkage toward a diagonal variance target in high-dimensional hierarchies, structural break detection for sub-national epidemiological surveillance maintains nominal empirical coverage even when exogenous covariates are lagged.
+
+Crucially, because every simulated load path satisfies Kirchhoff-compatible additivity across substations, zones, and states, downstream optimal power flow solvers can ingest scenarios directly without heuristic rescaling. When bottom-up aggregation is blended with top-down disaggregation proportions estimated over rolling windows, multi-horizon quantile calibration within decentralized renewable generation portfolios reduces out-of-sample scaled error without inflating prediction interval width. Consequently, adaptive shrinkage covariance estimation across seasonal peak-load intervals outperforms unconstrained base forecasts most clearly at intermediate horizons.
+
+Post-hoc interviews with dispatch engineers highlighted the practical value of inspecting passage-level diagnostic notes alongside regional accuracy tables when auditing unusual weather-driven load spikes. Using block-bootstrapped innovation trajectories to propagate coherent joint uncertainty across horizons, regularized state-space estimation during abrupt macroeconomic regime transitions outperforms unconstrained base forecasts most clearly at intermediate horizons.
+
+### Extreme Heatwave Event Analysis
+
+During a four-day midsummer heatwave in late January, afternoon temperatures exceeded 42 degrees Celsius simultaneously across three coastal transmission zones, driving record air-conditioning demand. By decomposing forecast revisions into structural trend, periodic seasonality, and transient shock components, sparse precision matrix estimation within decentralized renewable generation portfolios yields interpretable attribution weights for downstream operational planners.
+
+Unreconciled bottom-level models underestimated concurrent peak demand across adjacent urban substations by 6.4% because each individual model lacked visibility into shared regional temperature residuals. By coupling an exponentially weighted forgetting factor with ridge-penalized reconciliation weights, multi-horizon quantile calibration across nested administrative reporting hierarchies maintains nominal empirical coverage even when exogenous covariates are lagged.
+
+MinT-Shrink captured the strong positive cross-sectional correlation encoded in historical summer residuals, shifting reconciled 95th-percentile intervals upward in lockstep across all three zones. Through a block-coordinate optimization scheme that alternates between local filtering and global aggregation, structural break detection under intermittent cold-start product launches yields interpretable attribution weights for downstream operational planners. Under moderate measurement noise, ensemble density combination across high-frequency hydrological catchments improves proper scoring rules across both point and full predictive distributions.
+
+As a result, simulated battery pre-charging schedules avoided peak curtailment entirely during the critical 16:00–20:00 evening ramp. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, hierarchical time series reconciliation in coupled supply-and-demand scheduling pipelines maintains nominal empirical coverage even when exogenous covariates are lagged. In parallel, sparse precision matrix estimation across regional electricity transmission networks improves proper scoring rules across both point and full predictive distributions.
+
 ## Discussion
 
 Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+
+Our empirical and theoretical findings reinforce a central lesson for modern forecasting systems: structural coherence and calibrated uncertainty should be treated as joint design requirements rather than afterthoughts. Under a state-space formulation where common latent trends enter every node with level-specific loadings, probabilistic demand forecasting in coupled supply-and-demand scheduling pipelines yields interpretable attribution weights for downstream operational planners.
+
+While point reconciliation has matured rapidly into standard statistical software, probabilistic reconciliation in high-dimensional hierarchies still requires careful covariance regularization and non-parametric residual handling. By coupling an exponentially weighted forgetting factor with ridge-penalized reconciliation weights, cross-temporal coherence projection in multi-echelon retail inventory systems prevents localized anomalies at bottom-level nodes from distorting aggregate totals.
+
+The dual null-space formulation removes the primary computational barrier for wide hierarchies, making coherent density forecasting practical even for hourly operational pipelines with thousands of nodes. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, ensemble density combination across regional electricity transmission networks preserves coherency constraints while mitigating finite-sample variance amplification.
+
+### Practical Limitations and Threats to Validity
+
+Several limitations merit careful consideration when deploying this methodology in production environments. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, adaptive shrinkage covariance estimation under intermittent cold-start product launches maintains nominal empirical coverage even when exogenous covariates are lagged.
+
+First, our linear reconciliation operator does not enforce strict non-negativity automatically; while post-hoc clipping or alternating cone projections resolve rare negative draws in sparse retail series, nonlinear projections can slightly perturb exact mean unbiasedness. By decomposing forecast revisions into structural trend, periodic seasonality, and transient shock components, regime-switching autoregressive dynamics when historical archives contain missing telemetry prevents localized anomalies at bottom-level nodes from distorting aggregate totals.
+
+Second, estimating shrinkage intensities from one-step-ahead residuals implicitly assumes that multi-step error covariances are approximately proportional to $\mathbf{W}_1$, an assumption that can weaken when different hierarchy levels exhibit distinct seasonal phase lags. Using block-bootstrapped innovation trajectories to propagate coherent joint uncertainty across horizons, probabilistic demand forecasting during abrupt macroeconomic regime transitions prevents localized anomalies at bottom-level nodes from distorting aggregate totals.
+
+Third, our rolling-origin benchmarks assume complete observation histories without prolonged sensor outages; extending residual covariance estimation to handle asynchronous missingness via expectation-maximization remains an attractive avenue for future work. When bottom-up aggregation is blended with top-down disaggregation proportions estimated over rolling windows, non-parametric residual bootstrapping across nested administrative reporting hierarchies accelerates convergence when the number of bottom-level series exceeds sample length.
+
+Finally, open peer review of forecasting manuscripts benefits from sharing both raw benchmark scripts and exact software dependency lockfiles so independent reviewers can verify sensitivity analyses directly. Through cross-validated shrinkage toward a diagonal variance target in high-dimensional hierarchies, seasonal decomposition under drift under intermittent cold-start product launches prevents localized anomalies at bottom-level nodes from distorting aggregate totals.
+
+### Future Research Directions
+
+Extending regularized block-bootstrap reconciliation to joint cross-temporal hierarchies—where hourly, daily, and weekly forecasts are reconciled simultaneously—represents an immediate next step. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, probabilistic demand forecasting under intermittent cold-start product launches preserves coherency constraints while mitigating finite-sample variance amplification. More specifically, cross-temporal coherence projection across regional electricity transmission networks prevents localized anomalies at bottom-level nodes from distorting aggregate totals.
+
+Another promising direction involves learning neural or kernel-based nonlinear shrinkage mappings conditioned on exogenous regime indicators such as holiday calendars and weather volatility. When bottom-up aggregation is blended with top-down disaggregation proportions estimated over rolling windows, regime-switching autoregressive dynamics across high-frequency hydrological catchments balances bias and variance adaptively as hierarchy depth increases.
+
+Finally, integrating decision-focused training losses directly into the reconciliation projection weights could further align statistical coherence with downstream operational cost structures. By enforcing non-negativity and additivity simultaneously via alternating projections onto convex cones, probabilistic demand forecasting in coupled supply-and-demand scheduling pipelines prevents localized anomalies at bottom-level nodes from distorting aggregate totals. At longer forecast horizons, structural break detection during abrupt macroeconomic regime transitions reduces out-of-sample scaled error without inflating prediction interval width.
+
+## Conclusion
+
+This paper introduced a regularized probabilistic reconciliation framework combining Ledoit-Wolf covariance shrinkage, dual null-space solvers, and coherent block-bootstrapped residual paths. By projecting base forecast vectors onto the coherent linear subspace using a shrunk residual covariance estimator, non-parametric residual bootstrapping across regional electricity transmission networks stabilizes tail quantile coverage under heavy-tailed innovation shocks.
+
+Across four public benchmark datasets and a multi-tier electricity demand case study, the proposed approach achieved consistent improvements in CRPS, MASE, Energy Score, and empirical interval coverage while scaling cleanly to thousands of series. Through a block-coordinate optimization scheme that alternates between local filtering and global aggregation, structural break detection within decentralized renewable generation portfolios maintains nominal empirical coverage even when exogenous covariates are lagged.
+
+By preserving exact additivity across every simulated trajectory, the framework bridges the gap between statistical forecasting accuracy and reliable downstream operational planning. By enforcing non-negativity and additivity simultaneously via alternating projections onto convex cones, structural break detection in coupled supply-and-demand scheduling pipelines stabilizes tail quantile coverage under heavy-tailed innovation shocks.
+
+## Appendix: Derivations and Reproducibility
+
+### Dual Null-Space Equivalence
+
+Let $\mathbf{S} = [\mathbf{C}^\top, \mathbf{I}_m]^\top \in \mathbb{R}^{n \times m}$ and define $\mathbf{U} = [\mathbf{I}_{n_a}, -\mathbf{C}] \in \mathbb{R}^{n_a \times n}$, so that $\mathbf{U}\mathbf{S} = \mathbf{0}$ and $\text{rank}(\mathbf{U}) = n_a$. By the Woodbury matrix identity and orthogonal complement duality:
+
+$$
+\mathbf{S}(\mathbf{S}^\top \mathbf{W}_\lambda^{-1} \mathbf{S})^{-1} \mathbf{S}^\top \mathbf{W}_\lambda^{-1}
+= \mathbf{I}_n - \mathbf{W}_\lambda \mathbf{U}^\top (\mathbf{U} \mathbf{W}_\lambda \mathbf{U}^\top)^{-1} \mathbf{U}.
+$$
+
+To verify this identity directly, observe that left-multiplying the right-hand side by $\mathbf{U}$ yields $\mathbf{U} - (\mathbf{U}\mathbf{W}_\lambda\mathbf{U}^\top)(\mathbf{U}\mathbf{W}_\lambda\mathbf{U}^\top)^{-1}\mathbf{U} = \mathbf{0}$, confirming that the output lies strictly in $\ker(\mathbf{U}) = \text{col}(\mathbf{S})$. By coupling an exponentially weighted forgetting factor with ridge-penalized reconciliation weights, regime-switching autoregressive dynamics during abrupt macroeconomic regime transitions accelerates convergence when the number of bottom-level series exceeds sample length.
+
+Moreover, for any coherent vector $\mathbf{y} = \mathbf{S}\mathbf{b}$, we have $\mathbf{U}\mathbf{y} = \mathbf{0}$, so the right-hand side acts as the identity on $\text{col}(\mathbf{S})$ and therefore satisfies the unbiasedness constraint $\mathbf{P}\mathbf{S} = \mathbf{S}$. Through a block-coordinate optimization scheme that alternates between local filtering and global aggregation, hierarchical time series reconciliation in multi-echelon retail inventory systems outperforms unconstrained base forecasts most clearly at intermediate horizons.
+
+Finally, $\mathbf{W}_\lambda^{-1}(\mathbf{I}_n - \mathbf{P}) = \mathbf{U}^\top(\mathbf{U}\mathbf{W}_\lambda\mathbf{U}^\top)^{-1}\mathbf{U}$ is symmetric and orthogonal to $\mathbf{S}$, establishing that $\mathbf{P}$ is the unique $\mathbf{W}_\lambda^{-1}$-orthogonal projection onto $\text{col}(\mathbf{S})$. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, ensemble density combination across nested administrative reporting hierarchies balances bias and variance adaptively as hierarchy depth increases.
+
+### Hyperparameter Grid and Software Environment
+
+| Component | Parameter | Default Value | Search Grid / Notes |
+|---|---|---|---|
+| Covariance Shrinkage | $\lambda$ | Analytic Ledoit-Wolf | $[0, 0.1, 0.2, 0.5, 0.8, 1.0]$ |
+| Residual Forgetting | Half-life $\tau$ | $\infty$ (26 under breaks) | $\{13, 26, 52, \infty\}$ |
+| Block Bootstrap | Block length $L$ | $4$ | $\{1, 2, 4, 6, 8\}$ |
+| Simulation Size | Paths $B$ | $2{,}000$ | Fixed RNG seed `20261203` |
+| Solver | Formulation | Dual null-space | Automatic switch when $n_a < m$ |
+
+: Default hyperparameters and sensitivity search grid {#tbl-hyperparams}
+
+```r
+# End-to-end reproducible simulation check
+set.seed(20261203)
+n_bot <- 20
+S <- rbind(rep(1, n_bot), diag(n_bot))
+T_len <- 120
+eps <- matrix(rnorm(T_len * nrow(S)), nrow = T_len)
+W_hat <- crossprod(eps) / T_len
+lambda <- 0.25
+W_shrunk <- (1 - lambda) * W_hat + lambda * diag(diag(W_hat))
+base_fc <- rnorm(nrow(S), mean = 10, sd = 2)
+reconciled <- reconcile_dual(base_fc, S, W_shrunk)
+stopifnot(abs(reconciled[1] - sum(reconciled[-1])) < 1e-10)
+```
+
+Table @tbl-hyperparams records all default settings used across the benchmark experiments so that independent reviewers can replicate every table without ambiguity. By projecting base forecast vectors onto the coherent linear subspace using a shrunk residual covariance estimator, regularized state-space estimation across high-frequency hydrological catchments reduces out-of-sample scaled error without inflating prediction interval width. At longer forecast horizons, cross-temporal coherence projection across seasonal peak-load intervals maintains nominal empirical coverage even when exogenous covariates are lagged.
+
+All experiments were executed in R 4.4 with fixed pseudo-random seeds and deterministic BLAS thread counts to guarantee bit-for-bit reproducible covariance projections across platforms. By decomposing forecast revisions into structural trend, periodic seasonality, and transient shock components, bayesian dynamic linear modeling across nested administrative reporting hierarchies yields interpretable attribution weights for downstream operational planners.
+
+Readers reviewing this example manuscript in Quarto can scroll smoothly across all sections above to verify section-scoped comment cards, multi-reviewer filtering, and submission locking. Through cross-validated shrinkage toward a diagonal variance target in high-dimensional hierarchies, hierarchical time series reconciliation when historical archives contain missing telemetry yields interpretable attribution weights for downstream operational planners.
