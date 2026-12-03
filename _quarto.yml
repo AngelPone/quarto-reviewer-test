@@ -1,10 +1,11 @@
 project:
   type: default
 
-reviewer:
-  repo: AngelPone/quarto-reviewer-test
-  repo-id: 1481318755
-  version: "0.1"
 
 filters:
-  - reviewer
+  - opr
+
+opr:
+  repo: AngelPone/quarto-reviewer-test
+  category: General
+  service: https://quarto-reviewer.zhangbh1342.workers.dev
