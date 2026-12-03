@@ -2,7 +2,7 @@ project:
   type: default
 
 reviewer:
-  repo: mitchelloharawild/quarto-reviewer-test
+  repo: AngelPone/quarto-reviewer-test
   repo-id: 1481318755
   version: "0.1"
 
