@@ -9,7 +9,7 @@
 <meta name="author" content="Example Author">
 <meta name="dcterms.date" content="2026-12-02">
 
-<title>A small paper for testing quarto-reviewer</title>
+<title>Coherent Probabilistic Forecasting in Large-Scale Hierarchical Time Series</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -80,7 +80,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="index_files/libs/bootstrap/bootstrap-7a1ba01e1618e08d8f307002997fc2d6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="index_files/libs/quarto-contrib/quarto-opr-0.1.0/review.js"></script>
 <link href="index_files/libs/quarto-contrib/quarto-opr-0.1.0/review.css" rel="stylesheet">
-<script type="application/json" id="opr-config">{"category":"General","clientId":"Iv23liLNA0bBYs7JayJ2","open":true,"paper":{"commit":"54f7968d1d2140b243348d5b088500f9f7f6968b","date":"December 2, 2026","file":"index.qmd","title":"A small paper for testing quarto-reviewer"},"repo":"AngelPone/quarto-reviewer-test","repoId":1481364313,"service":"https://quarto-reviewer.zhangbh1342.workers.dev","signin":"https://opr.feverest.workers.dev"}</script>
+<script type="application/json" id="opr-config">{"category":"General","clientId":"Iv23liLNA0bBYs7JayJ2","open":true,"paper":{"commit":"54f7968d1d2140b243348d5b088500f9f7f6968b","date":"December 2, 2026","file":"index.qmd","title":"Coherent Probabilistic Forecasting in Large-Scale Hierarchical Time Series"},"repo":"AngelPone/quarto-reviewer-test","repoId":1481364313,"service":"https://quarto-reviewer.zhangbh1342.workers.dev","signin":"https://opr.feverest.workers.dev"}</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -114,15 +114,75 @@ window.Quarto = {
 
 </head>
 
-<body class="fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
-
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">1</span> <span id="rv-d98be3" class="rv-block rv-heading" data-rv-label="Introduction">Introduction</span></a>
+  <ul class="collapse">
+  <li><a href="#contributions-and-paper-organization" id="toc-contributions-and-paper-organization" class="nav-link" data-scroll-target="#contributions-and-paper-organization"><span class="header-section-number">1.1</span> <span id="rv-624bd8" class="rv-block rv-heading" data-rv-label="Contributions and Paper Organization">Contributions and Paper Organization</span></a></li>
+  </ul></li>
+  <li><a href="#related-work" id="toc-related-work" class="nav-link" data-scroll-target="#related-work"><span class="header-section-number">2</span> <span id="rv-1669b9" class="rv-block rv-heading" data-rv-label="Related Work">Related Work</span></a>
+  <ul class="collapse">
+  <li><a href="#optimal-point-reconciliation" id="toc-optimal-point-reconciliation" class="nav-link" data-scroll-target="#optimal-point-reconciliation"><span class="header-section-number">2.1</span> <span id="rv-3f1822" class="rv-block rv-heading" data-rv-label="Optimal Point Reconciliation">Optimal Point Reconciliation</span></a></li>
+  <li><a href="#probabilistic-calibration-and-density-combination" id="toc-probabilistic-calibration-and-density-combination" class="nav-link" data-scroll-target="#probabilistic-calibration-and-density-combination"><span class="header-section-number">2.2</span> <span id="rv-b08509" class="rv-block rv-heading" data-rv-label="Probabilistic Calibration and Density Combination">Probabilistic Calibration and Density Combination</span></a></li>
+  </ul></li>
+  <li><a href="#problem-formulation" id="toc-problem-formulation" class="nav-link" data-scroll-target="#problem-formulation"><span class="header-section-number">3</span> <span id="rv-ebd124" class="rv-block rv-heading" data-rv-label="Problem Formulation">Problem Formulation</span></a>
+  <ul class="collapse">
+  <li><a href="#structural-assumptions" id="toc-structural-assumptions" class="nav-link" data-scroll-target="#structural-assumptions"><span class="header-section-number">3.1</span> <span id="rv-012732" class="rv-block rv-heading" data-rv-label="Structural Assumptions">Structural Assumptions</span></a></li>
+  </ul></li>
+  <li><a href="#method" id="toc-method" class="nav-link" data-scroll-target="#method"><span class="header-section-number">4</span> <span id="rv-0aa192" class="rv-block rv-heading" data-rv-label="Method">Method</span></a>
+  <ul class="collapse">
+  <li><a href="#base-model-specification" id="toc-base-model-specification" class="nav-link" data-scroll-target="#base-model-specification"><span class="header-section-number">4.1</span> <span id="rv-0469bf" class="rv-block rv-heading" data-rv-label="Base Model Specification">Base Model Specification</span></a></li>
+  <li><a href="#regularized-minimum-trace-projection" id="toc-regularized-minimum-trace-projection" class="nav-link" data-scroll-target="#regularized-minimum-trace-projection"><span class="header-section-number">4.2</span> <span id="rv-619730" class="rv-block rv-heading" data-rv-label="Regularized Minimum-Trace Projection">Regularized Minimum-Trace Projection</span></a></li>
+  <li><a href="#coherent-non-parametric-bootstrap" id="toc-coherent-non-parametric-bootstrap" class="nav-link" data-scroll-target="#coherent-non-parametric-bootstrap"><span class="header-section-number">4.3</span> <span id="rv-fd378c" class="rv-block rv-heading" data-rv-label="Coherent Non-Parametric Bootstrap">Coherent Non-Parametric Bootstrap</span></a></li>
+  <li><a href="#asymptotic-properties-and-variance-reduction" id="toc-asymptotic-properties-and-variance-reduction" class="nav-link" data-scroll-target="#asymptotic-properties-and-variance-reduction"><span class="header-section-number">4.4</span> <span id="rv-e27e46" class="rv-block rv-heading" data-rv-label="Asymptotic Properties and Variance Reduction">Asymptotic Properties and Variance Reduction</span></a></li>
+  </ul></li>
+  <li><a href="#experimental-design" id="toc-experimental-design" class="nav-link" data-scroll-target="#experimental-design"><span class="header-section-number">5</span> <span id="rv-c500e7" class="rv-block rv-heading" data-rv-label="Experimental Design">Experimental Design</span></a>
+  <ul class="collapse">
+  <li><a href="#baselines-and-evaluation-metrics" id="toc-baselines-and-evaluation-metrics" class="nav-link" data-scroll-target="#baselines-and-evaluation-metrics"><span class="header-section-number">5.1</span> <span id="rv-985caf" class="rv-block rv-heading" data-rv-label="Baselines and Evaluation Metrics">Baselines and Evaluation Metrics</span></a></li>
+  </ul></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results"><span class="header-section-number">6</span> <span id="rv-fd0dbc" class="rv-block rv-heading" data-rv-label="Results">Results</span></a>
+  <ul class="collapse">
+  <li><a href="#point-and-probabilistic-benchmark-accuracy" id="toc-point-and-probabilistic-benchmark-accuracy" class="nav-link" data-scroll-target="#point-and-probabilistic-benchmark-accuracy"><span class="header-section-number">6.1</span> <span id="rv-c7ff84" class="rv-block rv-heading" data-rv-label="Point and Probabilistic Benchmark Accuracy">Point and Probabilistic Benchmark Accuracy</span></a></li>
+  <li><a href="#predictive-interval-coverage-and-calibration" id="toc-predictive-interval-coverage-and-calibration" class="nav-link" data-scroll-target="#predictive-interval-coverage-and-calibration"><span class="header-section-number">6.2</span> <span id="rv-d1ae9b" class="rv-block rv-heading" data-rv-label="Predictive Interval Coverage and Calibration">Predictive Interval Coverage and Calibration</span></a></li>
+  <li><a href="#computational-scaling-and-runtime" id="toc-computational-scaling-and-runtime" class="nav-link" data-scroll-target="#computational-scaling-and-runtime"><span class="header-section-number">6.3</span> <span id="rv-4fa991" class="rv-block rv-heading" data-rv-label="Computational Scaling and Runtime">Computational Scaling and Runtime</span></a></li>
+  </ul></li>
+  <li><a href="#ablation-studies" id="toc-ablation-studies" class="nav-link" data-scroll-target="#ablation-studies"><span class="header-section-number">7</span> <span id="rv-239512" class="rv-block rv-heading" data-rv-label="Ablation Studies">Ablation Studies</span></a>
+  <ul class="collapse">
+  <li><a href="#sensitivity-to-shrinkage-intensity-and-block-length" id="toc-sensitivity-to-shrinkage-intensity-and-block-length" class="nav-link" data-scroll-target="#sensitivity-to-shrinkage-intensity-and-block-length"><span class="header-section-number">7.1</span> <span id="rv-e33d17" class="rv-block rv-heading" data-rv-label="Sensitivity to Shrinkage Intensity and Block Length">Sensitivity to Shrinkage Intensity and Block Length</span></a></li>
+  <li><a href="#performance-across-forecast-horizons" id="toc-performance-across-forecast-horizons" class="nav-link" data-scroll-target="#performance-across-forecast-horizons"><span class="header-section-number">7.2</span> <span id="rv-5e2b21" class="rv-block rv-heading" data-rv-label="Performance Across Forecast Horizons">Performance Across Forecast Horizons</span></a></li>
+  <li><a href="#robustness-under-structural-breaks" id="toc-robustness-under-structural-breaks" class="nav-link" data-scroll-target="#robustness-under-structural-breaks"><span class="header-section-number">7.3</span> <span id="rv-2f52f8" class="rv-block rv-heading" data-rv-label="Robustness Under Structural Breaks">Robustness Under Structural Breaks</span></a></li>
+  </ul></li>
+  <li><a href="#case-study-regional-energy-demand" id="toc-case-study-regional-energy-demand" class="nav-link" data-scroll-target="#case-study-regional-energy-demand"><span class="header-section-number">8</span> <span id="rv-886528" class="rv-block rv-heading" data-rv-label="Case Study: Regional Energy Demand">Case Study: Regional Energy Demand</span></a>
+  <ul class="collapse">
+  <li><a href="#operational-dispatch-and-reserve-sizing" id="toc-operational-dispatch-and-reserve-sizing" class="nav-link" data-scroll-target="#operational-dispatch-and-reserve-sizing"><span class="header-section-number">8.1</span> <span id="rv-c28acf" class="rv-block rv-heading" data-rv-label="Operational Dispatch and Reserve Sizing">Operational Dispatch and Reserve Sizing</span></a></li>
+  <li><a href="#extreme-heatwave-event-analysis" id="toc-extreme-heatwave-event-analysis" class="nav-link" data-scroll-target="#extreme-heatwave-event-analysis"><span class="header-section-number">8.2</span> <span id="rv-3fc263" class="rv-block rv-heading" data-rv-label="Extreme Heatwave Event Analysis">Extreme Heatwave Event Analysis</span></a></li>
+  </ul></li>
+  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion"><span class="header-section-number">9</span> <span id="rv-13952c" class="rv-block rv-heading" data-rv-label="Discussion">Discussion</span></a>
+  <ul class="collapse">
+  <li><a href="#practical-limitations-and-threats-to-validity" id="toc-practical-limitations-and-threats-to-validity" class="nav-link" data-scroll-target="#practical-limitations-and-threats-to-validity"><span class="header-section-number">9.1</span> <span id="rv-855452" class="rv-block rv-heading" data-rv-label="Practical Limitations and Threats to Validity">Practical Limitations and Threats to Validity</span></a></li>
+  <li><a href="#future-research-directions" id="toc-future-research-directions" class="nav-link" data-scroll-target="#future-research-directions"><span class="header-section-number">9.2</span> <span id="rv-cb9290" class="rv-block rv-heading" data-rv-label="Future Research Directions">Future Research Directions</span></a></li>
+  </ul></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion"><span class="header-section-number">10</span> <span id="rv-491c8e" class="rv-block rv-heading" data-rv-label="Conclusion">Conclusion</span></a></li>
+  <li><a href="#appendix-derivations-and-reproducibility" id="toc-appendix-derivations-and-reproducibility" class="nav-link" data-scroll-target="#appendix-derivations-and-reproducibility"><span class="header-section-number">11</span> <span id="rv-f3c71c" class="rv-block rv-heading" data-rv-label="Appendix: Derivations and Reproducibility">Appendix: Derivations and Reproducibility</span></a>
+  <ul class="collapse">
+  <li><a href="#dual-null-space-equivalence" id="toc-dual-null-space-equivalence" class="nav-link" data-scroll-target="#dual-null-space-equivalence"><span class="header-section-number">11.1</span> <span id="rv-d9b407" class="rv-block rv-heading" data-rv-label="Dual Null-Space Equivalence">Dual Null-Space Equivalence</span></a></li>
+  <li><a href="#hyperparameter-grid-and-software-environment" id="toc-hyperparameter-grid-and-software-environment" class="nav-link" data-scroll-target="#hyperparameter-grid-and-software-environment"><span class="header-section-number">11.2</span> <span id="rv-5e0a7d" class="rv-block rv-heading" data-rv-label="Hyperparameter Grid and Software Environment">Hyperparameter Grid and Software Environment</span></a></li>
+  </ul></li>
+  </ul>
+</nav>
+</div>
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">A small paper for testing quarto-reviewer</h1>
+<h1 class="title">Coherent Probabilistic Forecasting in Large-Scale Hierarchical Time Series</h1>
+<p class="subtitle lead">An Extended Example Manuscript for Testing quarto-opr</p>
 </div>
 
 
@@ -152,20 +212,493 @@ window.Quarto = {
 
 
 <section class="rv-banner" data-state="open" aria-label="Peer review"><div class="rv-banner-main"><div class="rv-banner-head"><svg class="rv-banner-icon" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"></path><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"></path><path d="m9 15 2 2 4-4"></path></svg><span class="rv-banner-title">Open peer review</span><span class="rv-banner-state" data-state="open">Open for review</span><a class="rv-original" href="https://github.com/AngelPone/quarto-reviewer-test/discussions/categories/general">Reviews on GitHub</a></div><p class="rv-banner-people">This paper is open to public review. Reviews are posted as GitHub Discussions in AngelPone/quarto-reviewer-test.</p></div><div class="rv-banner-cta"><div class="rv-banner-cta-text"><strong>Review this paper</strong><span>Sign in with GitHub to write a review. Your review is posted publicly under your GitHub account.</span></div><a class="rv-review-toggle rv-banner-button" href="?review=1"><svg width="18" height="18" viewbox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg><span class="rv-toggle-text">Write a review</span></a></div></section>
-<section id="introduction" class="level2">
-<h2 class="anchored" data-anchor-id="introduction"><span id="rv-d98be3" class="rv-block rv-heading" data-rv-label="Introduction">Introduction</span></h2>
-<div id="rv-49adfb" class="rv-block" data-rv-label="Introduction · para 1">
-<p>This document exists to exercise the reviewer extension. Render it with <code>quarto render</code> from this folder (after linking the extension, see the README) and open <code>paper.html</code> with <code>?review=1</code>.</p>
+<section id="introduction" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">1</span> <span id="rv-d98be3" class="rv-block rv-heading" data-rv-label="Introduction">Introduction</span></h2>
+<div id="rv-ec9ed0" class="rv-block" data-rv-label="Introduction · para 1">
+<p>This document exists to exercise the opr extension. Render it with <code>quarto render</code> from this folder (after linking the extension, see the README) and open <code>paper.html</code> with <code>?review=1</code>.</p>
+</div>
+<div id="rv-30e2d9" class="rv-block" data-rv-label="Introduction · para 2">
+<p>Modern operational forecasting rarely involves a single isolated time series; instead, analysts must produce coherent predictions across hundreds or thousands of disaggregated series that obey exact linear aggregation constraints. Under a state-space formulation where common latent trends enter every node with level-specific loadings, hierarchical time series reconciliation for sub-national epidemiological surveillance prevents localized anomalies at bottom-level nodes from distorting aggregate totals.</p>
+</div>
+<div id="rv-6a333e" class="rv-block" data-rv-label="Introduction · para 3">
+<p>When independent base models are estimated at each node of an organizational or geographic hierarchy, their point forecasts and predictive quantiles almost never sum consistently to higher-level totals. When bottom-up aggregation is blended with top-down disaggregation proportions estimated over rolling windows, regularized state-space estimation in coupled supply-and-demand scheduling pipelines prevents localized anomalies at bottom-level nodes from distorting aggregate totals.</p>
+</div>
+<div id="rv-044595" class="rv-block" data-rv-label="Introduction · para 4">
+<p>In decision-making pipelines ranging from national grid dispatch to regional inventory replenishment, incoherent forecasts force downstream planners to apply ad hoc manual overrides that erode both accuracy and transparency. By decomposing forecast revisions into structural trend, periodic seasonality, and transient shock components, non-parametric residual bootstrapping under intermittent cold-start product launches prevents localized anomalies at bottom-level nodes from distorting aggregate totals.</p>
+</div>
+<div id="rv-4b919e" class="rv-block" data-rv-label="Introduction · para 5">
+<p>Recent advances in minimum-trace reconciliation have established an elegant geometric framework for projecting incoherent point forecasts onto the coherent subspace, yet extending these guarantees to full predictive distributions under high dimensionality remains challenging. Through cross-validated shrinkage toward a diagonal variance target in high-dimensional hierarchies, probabilistic demand forecasting under heterogeneous sampling frequencies reduces out-of-sample scaled error without inflating prediction interval width.</p>
+</div>
+<div id="rv-d4a21f" class="rv-block" data-rv-label="Introduction · para 6">
+<p>In this paper, we develop a regularized cross-temporal reconciliation procedure that jointly calibrates marginal quantiles and preserves exact linear additivity across arbitrary aggregation structures. Through cross-validated shrinkage toward a diagonal variance target in high-dimensional hierarchies, ensemble density combination under heterogeneous sampling frequencies stabilizes tail quantile coverage under heavy-tailed innovation shocks. When evaluated under strict rolling origins, sparse precision matrix estimation across seasonal peak-load intervals prevents localized anomalies at bottom-level nodes from distorting aggregate totals.</p>
+</div>
+<div id="rv-234765" class="rv-block" data-rv-label="Introduction · para 7">
+<p>Our empirical evaluation spans four public benchmark collections and a multi-year regional electricity demand case study, demonstrating consistent reductions in continuous ranked probability score (CRPS) and mean absolute scaled error (MASE). By projecting base forecast vectors onto the coherent linear subspace using a shrunk residual covariance estimator, ensemble density combination in multi-echelon retail inventory systems stabilizes tail quantile coverage under heavy-tailed innovation shocks.</p>
+</div>
+<section id="contributions-and-paper-organization" class="level3" data-number="1.1">
+<h3 data-number="1.1" class="anchored" data-anchor-id="contributions-and-paper-organization"><span class="header-section-number">1.1</span> <span id="rv-624bd8" class="rv-block rv-heading" data-rv-label="Contributions and Paper Organization">Contributions and Paper Organization</span></h3>
+<div id="rv-8ca4a3" class="rv-block" data-rv-label="Contributions and Paper Organization · para 1">
+<p>The primary contributions of this study can be summarized as follows:</p>
+</div>
+<div id="rv-54c151" class="rv-block" data-rv-label="Contributions and Paper Organization · para 2">
+<ul>
+<li>We formulate a ridge-shrunk covariance reconciliation estimator that remains well-conditioned even when the hierarchy contains more bottom-level series than historical time periods.</li>
+<li>We derive finite-sample error bounds characterizing the trade-off between projection bias and covariance estimation variance across arbitrary aggregation matrices.</li>
+<li>We introduce a coherent residual block-bootstrap scheme that preserves both cross-sectional correlation and multi-step temporal dependence without requiring parametric Gaussianity.</li>
+<li>We provide open-source reference implementations and reproducible benchmark scripts designed for transparent open peer review.</li>
+</ul>
+</div>
+<div id="rv-b97284" class="rv-block" data-rv-label="Contributions and Paper Organization · para 3">
+<p>The remainder of the manuscript is structured to guide readers progressively from theoretical foundations to large-scale empirical validation. When bottom-up aggregation is blended with top-down disaggregation proportions estimated over rolling windows, probabilistic demand forecasting across seasonal peak-load intervals balances bias and variance adaptively as hierarchy depth increases.</p>
+</div>
+<div id="rv-1ab40f" class="rv-block" data-rv-label="Contributions and Paper Organization · para 4">
+<p>Section 2 reviews related literature on hierarchical forecasting, probabilistic calibration, and transparent scientific peer review workflows. Under a state-space formulation where common latent trends enter every node with level-specific loadings, structural break detection during abrupt macroeconomic regime transitions accelerates convergence when the number of bottom-level series exceeds sample length. When evaluated under strict rolling origins, seasonal decomposition under drift across regional electricity transmission networks stabilizes tail quantile coverage under heavy-tailed innovation shocks.</p>
+</div>
+<div id="rv-60b5cf" class="rv-block" data-rv-label="Contributions and Paper Organization · para 5">
+<p>Sections 3 and 4 formalize the notation, statistical assumptions, and estimation algorithm, while Sections 5 through 8 present simulation evidence, benchmark results, ablation analyses, and an operational case study. When bottom-up aggregation is blended with top-down disaggregation proportions estimated over rolling windows, non-parametric residual bootstrapping within decentralized renewable generation portfolios balances bias and variance adaptively as hierarchy depth increases.</p>
 </div>
 </section>
-<section id="method" class="level2">
-<h2 class="anchored" data-anchor-id="method"><span id="rv-0aa192" class="rv-block rv-heading" data-rv-label="Method">Method</span></h2>
+</section>
+<section id="related-work" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="related-work"><span class="header-section-number">2</span> <span id="rv-1669b9" class="rv-block rv-heading" data-rv-label="Related Work">Related Work</span></h2>
+<div id="rv-d38fbc" class="rv-block" data-rv-label="Related Work · para 1">
+<p>Hierarchical forecasting has evolved rapidly over the past two decades from simple bottom-up and top-down heuristics toward optimal combination approaches rooted in generalized least squares. By projecting base forecast vectors onto the coherent linear subspace using a shrunk residual covariance estimator, adaptive shrinkage covariance estimation under heterogeneous sampling frequencies yields interpretable attribution weights for downstream operational planners.</p>
+</div>
+<div id="rv-845029" class="rv-block" data-rv-label="Related Work · para 2">
+<p>Early operational workflows relied almost exclusively on bottom-up aggregation, which preserves granular patterns at the lowest level but suffers from severe noise accumulation when individual series are sparse or volatile. Through cross-validated shrinkage toward a diagonal variance target in high-dimensional hierarchies, seasonal decomposition under drift across high-frequency hydrological catchments prevents localized anomalies at bottom-level nodes from distorting aggregate totals.</p>
+</div>
+<div id="rv-a629db" class="rv-block" data-rv-label="Related Work · para 3">
+<p>Conversely, top-down disaggregation leverages smooth aggregate dynamics to capture macro trends cleanly, yet historical or forecasted disaggregation proportions introduce systematic bias whenever regional shares drift over time. When bottom-up aggregation is blended with top-down disaggregation proportions estimated over rolling windows, ensemble density combination in coupled supply-and-demand scheduling pipelines yields interpretable attribution weights for downstream operational planners.</p>
+</div>
+<div id="rv-7795cb" class="rv-block" data-rv-label="Related Work · para 4">
+<p>Middle-out strategies attempted to strike a pragmatic compromise by modeling an intermediate level directly, aggregating upward and disaggregating downward simultaneously. By enforcing non-negativity and additivity simultaneously via alternating projections onto convex cones, structural break detection when historical archives contain missing telemetry reduces out-of-sample scaled error without inflating prediction interval width.</p>
+</div>
+<section id="optimal-point-reconciliation" class="level3" data-number="2.1">
+<h3 data-number="2.1" class="anchored" data-anchor-id="optimal-point-reconciliation"><span class="header-section-number">2.1</span> <span id="rv-3f1822" class="rv-block rv-heading" data-rv-label="Optimal Point Reconciliation">Optimal Point Reconciliation</span></h3>
+<div id="rv-d02af6" class="rv-block" data-rv-label="Optimal Point Reconciliation · para 1">
+<p>The introduction of optimal combination reconciliation reframed hierarchical coherence as a linear projection problem over the column space of the summing matrix. By enforcing non-negativity and additivity simultaneously via alternating projections onto convex cones, structural break detection in coupled supply-and-demand scheduling pipelines stabilizes tail quantile coverage under heavy-tailed innovation shocks. Consequently, non-parametric residual bootstrapping for sub-national epidemiological surveillance outperforms unconstrained base forecasts most clearly at intermediate horizons.</p>
+</div>
+<div id="rv-16904c" class="rv-block" data-rv-label="Optimal Point Reconciliation · para 2">
+<p>Subsequent theoretical work proved that the minimum-trace (MinT) estimator achieves minimum variance among all unbiased linear reconciliation rules when the true one-step-ahead forecast error covariance matrix is known. Using block-bootstrapped innovation trajectories to propagate coherent joint uncertainty across horizons, structural break detection for sub-national epidemiological surveillance outperforms unconstrained base forecasts most clearly at intermediate horizons.</p>
+</div>
+<div id="rv-7f0d03" class="rv-block" data-rv-label="Optimal Point Reconciliation · para 3">
+<p>Because the exact error covariance is unobserved in practice, estimators must approximate it using in-sample residuals, diagonal variance matrices, structural scaling proxies, or Ledoit-Wolf shrinkage targets. By enforcing non-negativity and additivity simultaneously via alternating projections onto convex cones, adaptive shrinkage covariance estimation under intermittent cold-start product launches outperforms unconstrained base forecasts most clearly at intermediate horizons.</p>
+</div>
+<div id="rv-05e761" class="rv-block" data-rv-label="Optimal Point Reconciliation · para 4">
+<p>In very large retail and energy hierarchies, unconstrained sample covariance matrices become singular or severely ill-conditioned, motivating structured sparsity and factor-model decompositions. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, adaptive shrinkage covariance estimation across seasonal peak-load intervals prevents localized anomalies at bottom-level nodes from distorting aggregate totals. From an empirical standpoint, rolling-origin cross-validation under intermittent cold-start product launches balances bias and variance adaptively as hierarchy depth increases.</p>
+</div>
+<div id="rv-697562" class="rv-block" data-rv-label="Optimal Point Reconciliation · para 5">
+<p>More recently, cross-temporal reconciliation extended these projections to align predictions simultaneously across both spatial hierarchies and temporal aggregation granularities such as hourly, daily, and weekly totals. By enforcing non-negativity and additivity simultaneously via alternating projections onto convex cones, regularized state-space estimation in multi-echelon retail inventory systems maintains nominal empirical coverage even when exogenous covariates are lagged.</p>
+</div>
+</section>
+<section id="probabilistic-calibration-and-density-combination" class="level3" data-number="2.2">
+<h3 data-number="2.2" class="anchored" data-anchor-id="probabilistic-calibration-and-density-combination"><span class="header-section-number">2.2</span> <span id="rv-b08509" class="rv-block rv-heading" data-rv-label="Probabilistic Calibration and Density Combination">Probabilistic Calibration and Density Combination</span></h3>
+<div id="rv-8f3ee7" class="rv-block" data-rv-label="Probabilistic Calibration and Density Combination · para 1">
+<p>Decision makers increasingly require full predictive distributions rather than point expectations, especially when asymmetric holding, shortage, or curtailment costs penalize over- and under-prediction differently. Using block-bootstrapped innovation trajectories to propagate coherent joint uncertainty across horizons, sparse precision matrix estimation under intermittent cold-start product launches stabilizes tail quantile coverage under heavy-tailed innovation shocks.</p>
+</div>
+<div id="rv-b3a677" class="rv-block" data-rv-label="Probabilistic Calibration and Density Combination · para 2">
+<p>Under joint Gaussianity, linear reconciliation maps multivariate normal base forecasts directly into coherent multivariate normal predictive distributions with closed-form mean and covariance updates. Using block-bootstrapped innovation trajectories to propagate coherent joint uncertainty across horizons, regularized state-space estimation for sub-national epidemiological surveillance balances bias and variance adaptively as hierarchy depth increases. From an empirical standpoint, online gradient-based reconciliation under intermittent cold-start product launches accelerates convergence when the number of bottom-level series exceeds sample length.</p>
+</div>
+<div id="rv-6d9915" class="rv-block" data-rv-label="Probabilistic Calibration and Density Combination · para 3">
+<p>However, real-world demand and energy residuals routinely exhibit skewness, excess kurtosis, heteroskedasticity, and zero-inflation that violate Gaussian assumptions. By enforcing non-negativity and additivity simultaneously via alternating projections onto convex cones, hierarchical time series reconciliation under heterogeneous sampling frequencies prevents localized anomalies at bottom-level nodes from distorting aggregate totals.</p>
+</div>
+<div id="rv-19994c" class="rv-block" data-rv-label="Probabilistic Calibration and Density Combination · para 4">
+<p>Non-parametric approaches address these departures by applying the reconciliation matrix sample-by-sample to coherent bootstrap paths or copula-coupled Monte Carlo draws. By projecting base forecast vectors onto the coherent linear subspace using a shrunk residual covariance estimator, multi-horizon quantile calibration across nested administrative reporting hierarchies improves proper scoring rules across both point and full predictive distributions.</p>
+</div>
+<div id="rv-59b971" class="rv-block" data-rv-label="Probabilistic Calibration and Density Combination · para 5">
+<p>Recent work has also explored score-driven reconciliation, optimizing projection weights directly with respect to strictly proper scoring rules such as the energy score and variogram score. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, regularized state-space estimation under heterogeneous sampling frequencies stabilizes tail quantile coverage under heavy-tailed innovation shocks.</p>
+</div>
+<div id="rv-5ba902" class="rv-block" data-rv-label="Probabilistic Calibration and Density Combination · para 6">
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Connection to Open Peer Review Workflows
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Long empirical manuscripts benefit substantially from section-scoped inline review comments. Readers evaluating specific theoretical claims, tables, or diagnostics can anchor feedback directly to the corresponding passage rather than assembling disconnected notes in a single text box.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="problem-formulation" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="problem-formulation"><span class="header-section-number">3</span> <span id="rv-ebd124" class="rv-block rv-heading" data-rv-label="Problem Formulation">Problem Formulation</span></h2>
+<div id="rv-b577db" class="rv-block" data-rv-label="Problem Formulation · para 1">
+<p>Consider a collection of <span class="math inline">\(n\)</span> time series observed at discrete time indices <span class="math inline">\(t = 1, \dots, T\)</span>, organized into a coherent linear hierarchy defined by <span class="math inline">\(m\)</span> bottom-level series and <span class="math inline">\(n_a = n - m\)</span> aggregated series. Through a block-coordinate optimization scheme that alternates between local filtering and global aggregation, multi-horizon quantile calibration for sub-national epidemiological surveillance yields interpretable attribution weights for downstream operational planners.</p>
+</div>
+<div id="rv-d50e00" class="rv-block" data-rv-label="Problem Formulation · para 2">
+<p>Let <span class="math inline">\(\mathbf{b}_t \in \mathbb{R}^m\)</span> denote the vector of bottom-level observations at time <span class="math inline">\(t\)</span>, and let <span class="math inline">\(\mathbf{a}_t \in \mathbb{R}^{n_a}\)</span> collect all intermediate and top-level aggregates. Through a block-coordinate optimization scheme that alternates between local filtering and global aggregation, seasonal decomposition under drift across regional electricity transmission networks outperforms unconstrained base forecasts most clearly at intermediate horizons.</p>
+</div>
+<div id="rv-a307d8" class="rv-block" data-rv-label="Problem Formulation · para 3">
+<p>The full observation vector <span class="math inline">\(\mathbf{y}_t = (\mathbf{a}_t^\top, \mathbf{b}_t^\top)^\top \in \mathbb{R}^n\)</span> satisfies the exact structural identity <span class="math inline">\(\mathbf{y}_t = \mathbf{S}\mathbf{b}_t\)</span> for all <span class="math inline">\(t\)</span>, where <span class="math inline">\(\mathbf{S} \in \{0, 1\}^{n \times m}\)</span> is the known summing matrix. By enforcing non-negativity and additivity simultaneously via alternating projections onto convex cones, cross-temporal coherence projection across regional electricity transmission networks maintains nominal empirical coverage even when exogenous covariates are lagged.</p>
+</div>
+<div id="rv-08776b" class="rv-block" data-rv-label="Problem Formulation · para 4">
+<p>Given information set <span class="math inline">\(\mathcal{F}_T\)</span>, an analyst constructs incoherent <span class="math inline">\(h\)</span>-step-ahead base forecasts <span class="math inline">\(\hat{\mathbf{y}}_{T+h|T}\)</span> independently for each node using univariate or multivariate models. Through cross-validated shrinkage toward a diagonal variance target in high-dimensional hierarchies, cross-temporal coherence projection under heterogeneous sampling frequencies stabilizes tail quantile coverage under heavy-tailed innovation shocks. Consequently, online gradient-based reconciliation across seasonal peak-load intervals yields interpretable attribution weights for downstream operational planners.</p>
+</div>
+<div id="rv-3a18db" class="rv-block" data-rv-label="Problem Formulation · para 5">
+<div id="tbl-notation" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-notation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Summary of notation used throughout the manuscript
+</figcaption>
+<div aria-describedby="tbl-notation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symbol</th>
+<th>Dimension</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\mathbf{y}_t\)</span></td>
+<td><span class="math inline">\(n \times 1\)</span></td>
+<td>Full vector of observations across all hierarchy nodes at time <span class="math inline">\(t\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathbf{b}_t\)</span></td>
+<td><span class="math inline">\(m \times 1\)</span></td>
+<td>Bottom-level (most disaggregated) series vector</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathbf{S}\)</span></td>
+<td><span class="math inline">\(n \times m\)</span></td>
+<td>Binary summing matrix mapping bottom series to all aggregates</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathbf{G}\)</span></td>
+<td><span class="math inline">\(m \times n\)</span></td>
+<td>Linear mapping matrix producing reconciled bottom-level forecasts</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathbf{W}_h\)</span></td>
+<td><span class="math inline">\(n \times n\)</span></td>
+<td>Covariance matrix of <span class="math inline">\(h\)</span>-step-ahead base forecast errors</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\lambda\)</span></td>
+<td>Scalar</td>
+<td>Regularization parameter governing shrinkage toward diagonal variance</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(h\)</span></td>
+<td>Integer</td>
+<td>Forecast horizon (<span class="math inline">\(h \in \{1, \dots, H\}\)</span>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</div>
+<div id="rv-f4b191" class="rv-block" data-rv-label="Problem Formulation · para 6">
+<p>Table <a href="#tbl-notation" class="quarto-xref">Table&nbsp;1</a> summarizes the core notation used in the derivations below. Through a block-coordinate optimization scheme that alternates between local filtering and global aggregation, non-parametric residual bootstrapping across high-frequency hydrological catchments reduces out-of-sample scaled error without inflating prediction interval width.</p>
+</div>
+<div id="rv-ab723b" class="rv-block" data-rv-label="Problem Formulation · para 7">
+<p>A reconciled forecast vector takes the form <span class="math inline">\(\tilde{\mathbf{y}}_{T+h|T} = \mathbf{S}\mathbf{G}\hat{\mathbf{y}}_{T+h|T}\)</span>, which automatically lies in the coherent subspace <span class="math inline">\(\mathfrak{s} = \text{col}(\mathbf{S})\)</span> for any choice of <span class="math inline">\(\mathbf{G} \in \mathbb{R}^{m \times n}\)</span>. By enforcing non-negativity and additivity simultaneously via alternating projections onto convex cones, hierarchical time series reconciliation across seasonal peak-load intervals balances bias and variance adaptively as hierarchy depth increases.</p>
+</div>
+<div id="rv-818b6d" class="rv-block" data-rv-label="Problem Formulation · para 8">
+<p>When the base forecasts are unbiased, unbiasedness of the reconciled forecasts requires the linear constraint <span class="math inline">\(\mathbf{S}\mathbf{G}\mathbf{S} = \mathbf{S}\)</span>, or equivalently <span class="math inline">\(\mathbf{G}\mathbf{S} = \mathbf{I}_m\)</span>. By enforcing non-negativity and additivity simultaneously via alternating projections onto convex cones, regime-switching autoregressive dynamics when historical archives contain missing telemetry yields interpretable attribution weights for downstream operational planners. Building on this observation, online gradient-based reconciliation across nested administrative reporting hierarchies yields interpretable attribution weights for downstream operational planners.</p>
+</div>
+<div id="rv-0bc1e7" class="rv-block" data-rv-label="Problem Formulation · para 9">
+<p>Under this unbiasedness constraint, the reconciled forecast error covariance equals <span class="math inline">\(\mathbf{S}\mathbf{G}\mathbf{W}_h\mathbf{G}^\top\mathbf{S}^\top\)</span>, whose trace measures total mean squared forecast error across the entire hierarchy. Using block-bootstrapped innovation trajectories to propagate coherent joint uncertainty across horizons, hierarchical time series reconciliation for sub-national epidemiological surveillance prevents localized anomalies at bottom-level nodes from distorting aggregate totals. In parallel, ensemble density combination in coupled supply-and-demand scheduling pipelines accelerates convergence when the number of bottom-level series exceeds sample length.</p>
+</div>
+<section id="structural-assumptions" class="level3" data-number="3.1">
+<h3 data-number="3.1" class="anchored" data-anchor-id="structural-assumptions"><span class="header-section-number">3.1</span> <span id="rv-012732" class="rv-block rv-heading" data-rv-label="Structural Assumptions">Structural Assumptions</span></h3>
+<div id="rv-85073a" class="rv-block" data-rv-label="Structural Assumptions · para 1">
+<p>We operate under three mild regularity conditions standard in high-dimensional time-series reconciliation:</p>
+</div>
+<div id="rv-a9fc48" class="rv-block" data-rv-label="Structural Assumptions · para 2">
+<ol type="1">
+<li><strong>Coherent Data-Generating Process</strong>: For every <span class="math inline">\(t \ge 1\)</span>, the observed vector satisfies <span class="math inline">\(\mathbf{y}_t = \mathbf{S}\mathbf{b}_t\)</span> exactly, with finite fourth moments for the base forecast errors.</li>
+<li><strong>Weak Residual Mixing</strong>: One-step-ahead base forecast residuals <span class="math inline">\(\mathbf{e}_t = \mathbf{y}_t - \hat{\mathbf{y}}_{t|t-1}\)</span> form a covariance-stationary mixing sequence with summable autocovariances.</li>
+<li><strong>Bounded Condition Number</strong>: The true error covariance <span class="math inline">\(\mathbf{W}_1\)</span> has eigenvalues bounded away from zero and infinity, ensuring that the shrunk inverse remains uniformly well-behaved as <span class="math inline">\(n\)</span> grows.</li>
+</ol>
+</div>
+<div id="rv-6098f1" class="rv-block" data-rv-label="Structural Assumptions · para 3">
+<p>Assumption 1 holds automatically in accounting, retail, and energy hierarchies where aggregate totals are exact sums of component meters or stock-keeping units. Through a block-coordinate optimization scheme that alternates between local filtering and global aggregation, seasonal decomposition under drift for sub-national epidemiological surveillance preserves coherency constraints while mitigating finite-sample variance amplification. From an empirical standpoint, multi-horizon quantile calibration in coupled supply-and-demand scheduling pipelines stabilizes tail quantile coverage under heavy-tailed innovation shocks.</p>
+</div>
+<div id="rv-2077d4" class="rv-block" data-rv-label="Structural Assumptions · para 4">
+<p>Assumptions 2 and 3 allow the cross-sectional dimension <span class="math inline">\(n\)</span> to grow proportionally with the sample size <span class="math inline">\(T\)</span>, reflecting realistic modern forecasting deployments where hundreds of new nodes appear annually. By projecting base forecast vectors onto the coherent linear subspace using a shrunk residual covariance estimator, cross-temporal coherence projection under intermittent cold-start product launches reduces out-of-sample scaled error without inflating prediction interval width.</p>
+</div>
+<div id="rv-e1dee0" class="rv-block" data-rv-label="Structural Assumptions · para 5">
+<p>Violations of weak stationarity caused by sudden structural breaks are examined explicitly in our robustness experiments in Section 7. Through a block-coordinate optimization scheme that alternates between local filtering and global aggregation, seasonal decomposition under drift across seasonal peak-load intervals reduces out-of-sample scaled error without inflating prediction interval width. At longer forecast horizons, regularized state-space estimation across seasonal peak-load intervals maintains nominal empirical coverage even when exogenous covariates are lagged.</p>
+</div>
+</section>
+</section>
+<section id="method" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="method"><span class="header-section-number">4</span> <span id="rv-0aa192" class="rv-block rv-heading" data-rv-label="Method">Method</span></h2>
 <div id="rv-e7505b" class="rv-block" data-rv-label="Method · para 1">
 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
 </div>
+<div id="rv-000004" class="rv-block" data-rv-label="Method · para 2">
+<p>Our reconciliation framework combines local state-space base models with a shrinkage-regularized covariance projection that adapts cleanly to both short histories and deep aggregation trees. By coupling an exponentially weighted forgetting factor with ridge-penalized reconciliation weights, adaptive shrinkage covariance estimation for sub-national epidemiological surveillance improves proper scoring rules across both point and full predictive distributions. From an empirical standpoint, cross-temporal coherence projection across high-frequency hydrological catchments preserves coherency constraints while mitigating finite-sample variance amplification.</p>
+</div>
+<div id="rv-ba1d5d" class="rv-block" data-rv-label="Method · para 3">
+<p>Rather than assuming identical noise scales across hierarchy levels, we separate marginal variance estimation from cross-series correlation shrinkage, allowing stable estimation even when <span class="math inline">\(n &gt; T\)</span>. Through a block-coordinate optimization scheme that alternates between local filtering and global aggregation, hierarchical time series reconciliation during abrupt macroeconomic regime transitions maintains nominal empirical coverage even when exogenous covariates are lagged.</p>
+</div>
+<div id="rv-817259" class="rv-block" data-rv-label="Method · para 4">
+<p>Every stage of the pipeline is designed for modular execution, enabling practitioners to swap in ETS, ARIMA, gradient-boosted trees, or neural global models as base forecasters without altering the reconciliation layer. Under a state-space formulation where common latent trends enter every node with level-specific loadings, bayesian dynamic linear modeling for sub-national epidemiological surveillance reduces out-of-sample scaled error without inflating prediction interval width.</p>
+</div>
+<section id="base-model-specification" class="level3" data-number="4.1">
+<h3 data-number="4.1" class="anchored" data-anchor-id="base-model-specification"><span class="header-section-number">4.1</span> <span id="rv-0469bf" class="rv-block rv-heading" data-rv-label="Base Model Specification">Base Model Specification</span></h3>
+<div id="rv-a06f8e" class="rv-block" data-rv-label="Base Model Specification · para 1">
+<p>For each series <span class="math inline">\(i \in \{1, \dots, n\}\)</span>, we consider an additive state-space model with local linear trend, seasonal harmonics, and autoregressive error dynamics:</p>
+</div>
+<div id="rv-338d5d" class="rv-block" data-rv-label="Base Model Specification · para 2">
+<p><span class="math display">\[
+y_{i,t} = \ell_{i,t-1} + b_{i,t-1} + s_{i,t-m} + \mathbf{x}_{i,t}^\top \boldsymbol{\beta}_i + \eta_{i,t}
+\]</span></p>
+</div>
+<div id="rv-a54b78" class="rv-block" data-rv-label="Base Model Specification · para 3">
+<p>where the latent states evolve according to</p>
+</div>
+<div id="rv-43bf35" class="rv-block" data-rv-label="Base Model Specification · para 4">
+<p><span class="math display">\[
+\begin{aligned}
+\ell_{i,t} &amp;= \ell_{i,t-1} + b_{i,t-1} + \alpha_i \eta_{i,t}, \\
+b_{i,t} &amp;= \phi_i b_{i,t-1} + \beta_i \eta_{i,t}, \\
+s_{i,t} &amp;= s_{i,t-m} + \gamma_i \eta_{i,t}.
+\end{aligned}
+\]</span></p>
+</div>
+<div id="rv-ccc910" class="rv-block" data-rv-label="Base Model Specification · para 5">
+<p>Allowing separate smoothing parameters <span class="math inline">\((\alpha_i, \beta_i, \gamma_i)\)</span> and damping factors <span class="math inline">\(\phi_i \in (0, 1]\)</span> per node accommodates stark differences between smooth national aggregates and erratic local feeders. By projecting base forecast vectors onto the coherent linear subspace using a shrunk residual covariance estimator, online gradient-based reconciliation in multi-echelon retail inventory systems maintains nominal empirical coverage even when exogenous covariates are lagged.</p>
+</div>
+<div id="rv-3083b7" class="rv-block" data-rv-label="Base Model Specification · para 6">
+<p>Exogenous calendar and weather indicators <span class="math inline">\(\mathbf{x}_{i,t}\)</span> enter linearly, capturing predictable demand surges associated with public holidays, daylight-saving transitions, and extreme temperature anomalies. Using block-bootstrapped innovation trajectories to propagate coherent joint uncertainty across horizons, ensemble density combination across high-frequency hydrological catchments accelerates convergence when the number of bottom-level series exceeds sample length.</p>
+</div>
+<div id="rv-c937e0" class="rv-block" data-rv-label="Base Model Specification · para 7">
+<p>To prevent overfitting in short bottom-level series, smoothing parameters are estimated by penalized maximum likelihood with weakly informative priors centered on moderate persistence. By enforcing non-negativity and additivity simultaneously via alternating projections onto convex cones, regime-switching autoregressive dynamics in coupled supply-and-demand scheduling pipelines improves proper scoring rules across both point and full predictive distributions.</p>
+</div>
+<div id="rv-a5b254" class="rv-block" data-rv-label="Base Model Specification · para 8">
+<p>Once base models are fitted, in-sample one-step-ahead residuals <span class="math inline">\(\mathbf{E} = [\mathbf{e}_1, \dots, \mathbf{e}_T]^\top \in \mathbb{R}^{T \times n}\)</span> are retained for covariance estimation and coherent residual resampling. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, regime-switching autoregressive dynamics in multi-echelon retail inventory systems yields interpretable attribution weights for downstream operational planners. Furthermore, probabilistic demand forecasting under intermittent cold-start product launches reduces out-of-sample scaled error without inflating prediction interval width.</p>
+</div>
 </section>
-<section id="results" class="level2">
-<h2 class="anchored" data-anchor-id="results"><span id="rv-fd0dbc" class="rv-block rv-heading" data-rv-label="Results">Results</span></h2>
+<section id="regularized-minimum-trace-projection" class="level3" data-number="4.2">
+<h3 data-number="4.2" class="anchored" data-anchor-id="regularized-minimum-trace-projection"><span class="header-section-number">4.2</span> <span id="rv-619730" class="rv-block rv-heading" data-rv-label="Regularized Minimum-Trace Projection">Regularized Minimum-Trace Projection</span></h3>
+<div id="rv-e733af" class="rv-block" data-rv-label="Regularized Minimum-Trace Projection · para 1">
+<p>Let <span class="math inline">\(\hat{\mathbf{W}}_1 = T^{-1} \mathbf{E}^\top \mathbf{E}\)</span> be the sample residual covariance matrix and let <span class="math inline">\(\mathbf{D} = \text{diag}(\hat{\mathbf{W}}_1)\)</span> denote its diagonal matrix of marginal variances. We form the shrunk covariance estimator:</p>
+</div>
+<div id="rv-095f86" class="rv-block" data-rv-label="Regularized Minimum-Trace Projection · para 2">
+<p><span class="math display">\[
+\hat{\mathbf{W}}_\lambda = (1 - \lambda) \hat{\mathbf{W}}_1 + \lambda \mathbf{D}, \qquad \lambda \in [0, 1].
+\]</span></p>
+</div>
+<div id="rv-5a61cd" class="rv-block" data-rv-label="Regularized Minimum-Trace Projection · para 3">
+<p>The corresponding reconciled projection matrix solves the constrained trace minimization problem:</p>
+</div>
+<div id="rv-3ae200" class="rv-block" data-rv-label="Regularized Minimum-Trace Projection · para 4">
+<p><span class="math display">\[
+\mathbf{G}_\lambda = \left( \mathbf{S}^\top \hat{\mathbf{W}}_\lambda^{-1} \mathbf{S} \right)^{-1} \mathbf{S}^\top \hat{\mathbf{W}}_\lambda^{-1}.
+\]</span></p>
+</div>
+<div id="rv-76212f" class="rv-block" data-rv-label="Regularized Minimum-Trace Projection · para 5">
+<p>When <span class="math inline">\(\lambda = 0\)</span>, the estimator recovers classical sample MinT, which is optimal asymptotically for fixed <span class="math inline">\(n\)</span> and large <span class="math inline">\(T\)</span> but degrades sharply as <span class="math inline">\(n / T\)</span> approaches unity. When bottom-up aggregation is blended with top-down disaggregation proportions estimated over rolling windows, regime-switching autoregressive dynamics under intermittent cold-start product launches balances bias and variance adaptively as hierarchy depth increases.</p>
+</div>
+<div id="rv-ff0834" class="rv-block" data-rv-label="Regularized Minimum-Trace Projection · para 6">
+<p>When <span class="math inline">\(\lambda = 1\)</span>, the estimator reduces to variance-scaled weighted least squares (WLS), eliminating off-diagonal correlation estimation error at the cost of ignoring genuine cross-series dependencies. By coupling an exponentially weighted forgetting factor with ridge-penalized reconciliation weights, hierarchical time series reconciliation across high-frequency hydrological catchments balances bias and variance adaptively as hierarchy depth increases. Notably, probabilistic demand forecasting under heterogeneous sampling frequencies reduces out-of-sample scaled error without inflating prediction interval width.</p>
+</div>
+<div id="rv-4381f1" class="rv-block" data-rv-label="Regularized Minimum-Trace Projection · para 7">
+<p>By selecting <span class="math inline">\(\lambda\)</span> analytically via the Ledoit-Wolf shrinkage formula or empirically via rolling-origin cross-validation, the estimator automatically adapts to the effective sample-to-dimension ratio. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, online gradient-based reconciliation within decentralized renewable generation portfolios prevents localized anomalies at bottom-level nodes from distorting aggregate totals.</p>
+</div>
+<div id="rv-d0ab52" class="rv-block" data-rv-label="Regularized Minimum-Trace Projection · para 8">
+<p>Furthermore, exploiting the block structure of <span class="math inline">\(\mathbf{S} = [\mathbf{C}^\top, \mathbf{I}_m]^\top\)</span> permits computing <span class="math inline">\(\mathbf{G}_\lambda\)</span> via the dual null-space representation <span class="math inline">\(\mathbf{U} = [\mathbf{I}_{n_a}, -\mathbf{C}]\)</span>, reducing matrix inversion complexity from <span class="math inline">\(\mathcal{O}(n^3)\)</span> to <span class="math inline">\(\mathcal{O}(n_a^3)\)</span> whenever <span class="math inline">\(n_a \ll m\)</span>. By projecting base forecast vectors onto the coherent linear subspace using a shrunk residual covariance estimator, structural break detection across high-frequency hydrological catchments reduces out-of-sample scaled error without inflating prediction interval width.</p>
+</div>
+</section>
+<section id="coherent-non-parametric-bootstrap" class="level3" data-number="4.3">
+<h3 data-number="4.3" class="anchored" data-anchor-id="coherent-non-parametric-bootstrap"><span class="header-section-number">4.3</span> <span id="rv-fd378c" class="rv-block rv-heading" data-rv-label="Coherent Non-Parametric Bootstrap">Coherent Non-Parametric Bootstrap</span></h3>
+<div id="rv-ba9597" class="rv-block" data-rv-label="Coherent Non-Parametric Bootstrap · para 1">
+<p>To propagate full joint uncertainty without imposing multivariate normality, we generate <span class="math inline">\(B\)</span> coherent future trajectories by sampling contiguous blocks of standardized residual vectors <span class="math inline">\(\tilde{\mathbf{e}}_t\)</span> of length <span class="math inline">\(L\)</span> jointly across all <span class="math inline">\(n\)</span> series:</p>
+</div>
+<div id="rv-aad5b2" class="rv-block" data-rv-label="Coherent Non-Parametric Bootstrap · para 2">
+<p><span class="math display">\[
+\tilde{\mathbf{y}}_{T+h|T}^{(b)} = \mathbf{S} \mathbf{G}_\lambda \hat{\mathbf{y}}_{T+h|T}^{(b)}, \qquad b = 1, \dots, B.
+\]</span></p>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>reconcile_paths <span class="ot">&lt;-</span> <span class="cf">function</span>(base_paths, S, W_lambda) {</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="co"># base_paths: array of shape [n, H, B]</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  W_inv_S <span class="ot">&lt;-</span> <span class="fu">solve</span>(W_lambda, S)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  G <span class="ot">&lt;-</span> <span class="fu">solve</span>(<span class="fu">crossprod</span>(S, W_inv_S), <span class="fu">t</span>(W_inv_S))</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  P <span class="ot">&lt;-</span> S <span class="sc">%*%</span> G</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  dims <span class="ot">&lt;-</span> <span class="fu">dim</span>(base_paths)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  mat <span class="ot">&lt;-</span> <span class="fu">matrix</span>(base_paths, <span class="at">nrow =</span> dims[<span class="dv">1</span>])</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">array</span>(P <span class="sc">%*%</span> mat, <span class="at">dim =</span> dims)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="rv-d8e852" class="rv-block" data-rv-label="Coherent Non-Parametric Bootstrap · para 3">
+<p>Sampling entire residual vectors simultaneously across all <span class="math inline">\(n\)</span> nodes preserves exact contemporaneous cross-sectional dependence, including asymmetric co-movements during extreme weather or promotional events. Through a block-coordinate optimization scheme that alternates between local filtering and global aggregation, sparse precision matrix estimation when historical archives contain missing telemetry reduces out-of-sample scaled error without inflating prediction interval width.</p>
+</div>
+<div id="rv-8d4a5a" class="rv-block" data-rv-label="Coherent Non-Parametric Bootstrap · para 4">
+<p>Block sampling of length <span class="math inline">\(L\)</span> retains residual autocorrelation across consecutive forecast horizons, preventing underestimation of cumulative multi-step uncertainty. By enforcing non-negativity and additivity simultaneously via alternating projections onto convex cones, non-parametric residual bootstrapping during abrupt macroeconomic regime transitions balances bias and variance adaptively as hierarchy depth increases. At longer forecast horizons, hierarchical time series reconciliation in coupled supply-and-demand scheduling pipelines maintains nominal empirical coverage even when exogenous covariates are lagged.</p>
+</div>
+<div id="rv-085507" class="rv-block" data-rv-label="Coherent Non-Parametric Bootstrap · para 5">
+<p>Because the linear projection <span class="math inline">\(\mathbf{P} = \mathbf{S}\mathbf{G}_\lambda\)</span> is applied identically to every simulated path, empirical quantiles extracted from the reconciled ensemble automatically preserve realistic cross-level coherence. Using block-bootstrapped innovation trajectories to propagate coherent joint uncertainty across horizons, non-parametric residual bootstrapping across nested administrative reporting hierarchies maintains nominal empirical coverage even when exogenous covariates are lagged.</p>
+</div>
+<div id="rv-0c6b45" class="rv-block" data-rv-label="Coherent Non-Parametric Bootstrap · para 6">
+<p>In practice, <span class="math inline">\(B = 2{,}000\)</span> bootstrap draws suffice to stabilize 95% prediction interval endpoints to within 0.2% relative Monte Carlo error while executing in under a second for hierarchies of up to 500 series. By coupling an exponentially weighted forgetting factor with ridge-penalized reconciliation weights, online gradient-based reconciliation for sub-national epidemiological surveillance yields interpretable attribution weights for downstream operational planners.</p>
+</div>
+</section>
+<section id="asymptotic-properties-and-variance-reduction" class="level3" data-number="4.4">
+<h3 data-number="4.4" class="anchored" data-anchor-id="asymptotic-properties-and-variance-reduction"><span class="header-section-number">4.4</span> <span id="rv-e27e46" class="rv-block rv-heading" data-rv-label="Asymptotic Properties and Variance Reduction">Asymptotic Properties and Variance Reduction</span></h3>
+<div id="rv-280c22" class="rv-block" data-rv-label="Asymptotic Properties and Variance Reduction · para 1">
+<p>Under Assumptions 1–3, the estimation error of the regularized projection weights converges in operator norm at rate <span class="math inline">\(\mathcal{O}_p(\sqrt{\log(n)/T})\)</span> whenever the true precision matrix satisfies approximate row sparsity. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, seasonal decomposition under drift for sub-national epidemiological surveillance stabilizes tail quantile coverage under heavy-tailed innovation shocks.</p>
+</div>
+<div id="rv-01fa74" class="rv-block" data-rv-label="Asymptotic Properties and Variance Reduction · para 2">
+<p>More importantly, the expected excess trace risk relative to the oracle MinT projection is strictly decreasing near <span class="math inline">\(\lambda = 0\)</span> whenever <span class="math inline">\(n / T &gt; 0\)</span>, explaining why moderate shrinkage consistently outperforms unregularized sample covariance even in medium-sized hierarchies. Through a block-coordinate optimization scheme that alternates between local filtering and global aggregation, probabilistic demand forecasting in multi-echelon retail inventory systems stabilizes tail quantile coverage under heavy-tailed innovation shocks.</p>
+</div>
+<div id="rv-fb0648" class="rv-block" data-rv-label="Asymptotic Properties and Variance Reduction · para 3">
+<p>When base forecast bias is present at disaggregated nodes due to model misspecification, shrinkage also bounds the amplification of localized bias into top-level aggregates. Through cross-validated shrinkage toward a diagonal variance target in high-dimensional hierarchies, regularized state-space estimation in multi-echelon retail inventory systems yields interpretable attribution weights for downstream operational planners. Under moderate measurement noise, structural break detection across high-frequency hydrological catchments yields interpretable attribution weights for downstream operational planners.</p>
+</div>
+<div id="rv-f25736" class="rv-block" data-rv-label="Asymptotic Properties and Variance Reduction · para 4">
+<p>Detailed proofs of the finite-sample excess risk bound and dual-form equivalence are deferred to the Appendix. By projecting base forecast vectors onto the coherent linear subspace using a shrunk residual covariance estimator, non-parametric residual bootstrapping when historical archives contain missing telemetry outperforms unconstrained base forecasts most clearly at intermediate horizons.</p>
+</div>
+</section>
+</section>
+<section id="experimental-design" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="experimental-design"><span class="header-section-number">5</span> <span id="rv-c500e7" class="rv-block rv-heading" data-rv-label="Experimental Design">Experimental Design</span></h2>
+<div id="rv-254a4c" class="rv-block" data-rv-label="Experimental Design · para 1">
+<p>To evaluate both point and probabilistic forecasting performance rigorously, we assemble a benchmark suite comprising four diverse real-world hierarchical datasets spanning tourism, retail, labor, and energy domains. Using block-bootstrapped innovation trajectories to propagate coherent joint uncertainty across horizons, structural break detection during abrupt macroeconomic regime transitions maintains nominal empirical coverage even when exogenous covariates are lagged.</p>
+</div>
+<div id="rv-43f577" class="rv-block" data-rv-label="Experimental Design · para 2">
+<p>Every dataset is evaluated under a strict rolling-origin expanding-window protocol with no future leakage in parameter estimation, shrinkage selection, or residual resampling. Under a state-space formulation where common latent trends enter every node with level-specific loadings, seasonal decomposition under drift in coupled supply-and-demand scheduling pipelines prevents localized anomalies at bottom-level nodes from distorting aggregate totals.</p>
+</div>
+<div id="rv-b6154b" class="rv-block" data-rv-label="Experimental Design · para 3">
+<p>Base forecasts are generated from identical model families across all reconciliation methods so that performance differences isolate the effect of the reconciliation layer cleanly. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, sparse precision matrix estimation across high-frequency hydrological catchments outperforms unconstrained base forecasts most clearly at intermediate horizons.</p>
+</div>
+<div id="rv-29d59e" class="rv-block" data-rv-label="Experimental Design · para 4">
+<div id="tbl-datasets" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-datasets-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Summary of hierarchical benchmark datasets used in the empirical study
+</figcaption>
+<div aria-describedby="tbl-datasets-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dataset</th>
+<th>Frequency</th>
+<th style="text-align: right;">Total Series (<span class="math inline">\(n\)</span>)</th>
+<th style="text-align: right;">Bottom Series (<span class="math inline">\(m\)</span>)</th>
+<th style="text-align: right;">Hierarchy Levels</th>
+<th style="text-align: right;">Forecast Horizon (<span class="math inline">\(H\)</span>)</th>
+<th style="text-align: right;">Evaluation Origins</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Australian Tourism</td>
+<td>Monthly</td>
+<td style="text-align: right;">525</td>
+<td style="text-align: right;">304</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr class="even">
+<td>Retail Grocery (M5 Subset)</td>
+<td>Daily</td>
+<td style="text-align: right;">1,042</td>
+<td style="text-align: right;">820</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="odd">
+<td>Regional Labor Force</td>
+<td>Quarterly</td>
+<td style="text-align: right;">168</td>
+<td style="text-align: right;">112</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td>National Electricity Load</td>
+<td>Hourly</td>
+<td style="text-align: right;">312</td>
+<td style="text-align: right;">240</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">30</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</div>
+<div id="rv-30f20a" class="rv-block" data-rv-label="Experimental Design · para 5">
+<p>Table <a href="#tbl-datasets" class="quarto-xref">Table&nbsp;2</a> details the structural characteristics of each benchmark collection, covering frequencies from hourly to quarterly and dimensions from 168 to 1,042 series. By enforcing non-negativity and additivity simultaneously via alternating projections onto convex cones, non-parametric residual bootstrapping during abrupt macroeconomic regime transitions outperforms unconstrained base forecasts most clearly at intermediate horizons. From an empirical standpoint, regime-switching autoregressive dynamics for sub-national epidemiological surveillance prevents localized anomalies at bottom-level nodes from distorting aggregate totals.</p>
+</div>
+<div id="rv-1b8001" class="rv-block" data-rv-label="Experimental Design · para 6">
+<p>The Australian Tourism hierarchy combines geographic partitions (states, zones, regions) with purpose-of-travel groupings, creating a non-tree grouped structure with overlapping aggregation constraints. By decomposing forecast revisions into structural trend, periodic seasonality, and transient shock components, non-parametric residual bootstrapping when historical archives contain missing telemetry balances bias and variance adaptively as hierarchy depth increases. Notably, hierarchical time series reconciliation across regional electricity transmission networks accelerates convergence when the number of bottom-level series exceeds sample length.</p>
+</div>
+<div id="rv-edc83c" class="rv-block" data-rv-label="Experimental Design · para 7">
+<p>The Retail Grocery subset features pronounced day-of-week periodicity, promotional spikes, and sporadic zero counts at the item-store level, posing a severe test for non-Gaussian predictive intervals. Through cross-validated shrinkage toward a diagonal variance target in high-dimensional hierarchies, sparse precision matrix estimation in multi-echelon retail inventory systems prevents localized anomalies at bottom-level nodes from distorting aggregate totals.</p>
+</div>
+<div id="rv-a36df1" class="rv-block" data-rv-label="Experimental Design · para 8">
+<p>The National Electricity Load collection exhibits dual daily and weekly seasonality alongside strong nonlinear temperature dependence across interconnected regional substations. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, bayesian dynamic linear modeling during abrupt macroeconomic regime transitions reduces out-of-sample scaled error without inflating prediction interval width.</p>
+</div>
+<section id="baselines-and-evaluation-metrics" class="level3" data-number="5.1">
+<h3 data-number="5.1" class="anchored" data-anchor-id="baselines-and-evaluation-metrics"><span class="header-section-number">5.1</span> <span id="rv-985caf" class="rv-block rv-heading" data-rv-label="Baselines and Evaluation Metrics">Baselines and Evaluation Metrics</span></h3>
+<div id="rv-a659d4" class="rv-block" data-rv-label="Baselines and Evaluation Metrics · para 1">
+<p>We compare six reconciliation strategies on top of identical ETS and ARIMA base forecasters:</p>
+</div>
+<div id="rv-12aeeb" class="rv-block" data-rv-label="Baselines and Evaluation Metrics · para 2">
+<ul>
+<li><strong>Base (Unreconciled)</strong>: Independent forecasts estimated separately for each node without coherence constraints.</li>
+<li><strong>Bottom-Up (BU)</strong>: Sums bottom-level forecasts upward via <span class="math inline">\(\mathbf{S}\hat{\mathbf{b}}_{T+h|T}\)</span>.</li>
+<li><strong>OLS Reconciliation</strong>: Projects base forecasts orthogonally assuming <span class="math inline">\(\mathbf{W}_h = \mathbf{I}_n\)</span>.</li>
+<li><strong>WLS (Variance Scaling)</strong>: Uses diagonal residual variances <span class="math inline">\(\mathbf{D} = \text{diag}(\hat{\mathbf{W}}_1)\)</span>.</li>
+<li><strong>MinT-Sample</strong>: Unregularized sample residual covariance projection (<span class="math inline">\(\lambda = 0\)</span>).</li>
+<li><strong>MinT-Shrink (Proposed)</strong>: Regularized covariance projection coupled with coherent block-bootstrapped predictive paths.</li>
+</ul>
+</div>
+<div id="rv-ad92f7" class="rv-block" data-rv-label="Baselines and Evaluation Metrics · para 3">
+<p>Point accuracy is assessed via the Mean Absolute Scaled Error (MASE) and Root Mean Squared Scaled Error (RMSSE), while probabilistic calibration is evaluated via the Continuous Ranked Probability Score (CRPS) and Energy Score (ES):</p>
+</div>
+<div id="rv-d2c35c" class="rv-block" data-rv-label="Baselines and Evaluation Metrics · para 4">
+<p><span class="math display">\[
+\text{CRPS}(F, y) = \int_{-\infty}^{\infty} \left( F(z) - \mathbb{I}\{y \le z\} \right)^2 \, dz,
+\]</span></p>
+</div>
+<div id="rv-a47a80" class="rv-block" data-rv-label="Baselines and Evaluation Metrics · para 5">
+<p><span class="math display">\[
+\text{ES}(P, \mathbf{y}) = \mathbb{E}_P \|\mathbf{Y} - \mathbf{y}\|_2 - \frac{1}{2} \mathbb{E}_P \|\mathbf{Y} - \mathbf{Y}'\|_2.
+\]</span></p>
+</div>
+<div id="rv-951267" class="rv-block" data-rv-label="Baselines and Evaluation Metrics · para 6">
+<p>Both CRPS and the Energy Score are strictly proper scoring rules, meaning their expected values are uniquely minimized when the reported predictive distribution matches the true data-generating distribution. When bottom-up aggregation is blended with top-down disaggregation proportions estimated over rolling windows, multi-horizon quantile calibration across nested administrative reporting hierarchies yields interpretable attribution weights for downstream operational planners.</p>
+</div>
+<div id="rv-6529b0" class="rv-block" data-rv-label="Baselines and Evaluation Metrics · para 7">
+<p>Because the Energy Score evaluates the entire <span class="math inline">\(n\)</span>-dimensional forecast vector jointly, it penalizes miscalibrated cross-sectional correlations that univariate marginal scores cannot detect. Using block-bootstrapped innovation trajectories to propagate coherent joint uncertainty across horizons, adaptive shrinkage covariance estimation across seasonal peak-load intervals balances bias and variance adaptively as hierarchy depth increases. When evaluated under strict rolling origins, cross-temporal coherence projection during abrupt macroeconomic regime transitions reduces out-of-sample scaled error without inflating prediction interval width.</p>
+</div>
+<div id="rv-659a4d" class="rv-block" data-rv-label="Baselines and Evaluation Metrics · para 8">
+<p>In addition to proper scores, we track empirical coverage at the 80% and 95% nominal prediction levels as well as relative runtime per rolling origin. By projecting base forecast vectors onto the coherent linear subspace using a shrunk residual covariance estimator, seasonal decomposition under drift in coupled supply-and-demand scheduling pipelines prevents localized anomalies at bottom-level nodes from distorting aggregate totals.</p>
+</div>
+</section>
+</section>
+<section id="results" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="results"><span class="header-section-number">6</span> <span id="rv-fd0dbc" class="rv-block rv-heading" data-rv-label="Results">Results</span></h2>
 <div id="rv-19811d" class="rv-block" data-rv-label="Results · para 1">
 <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
 </div>
@@ -202,7 +735,7 @@ Note
 <div id="tbl-example" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: A cross-referenced table
+Table&nbsp;3: A cross-referenced table
 </figcaption>
 <div aria-describedby="tbl-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -224,15 +757,731 @@ Table&nbsp;1: A cross-referenced table
 </div>
 </div>
 <div id="rv-324b14" class="rv-block" data-rv-label="Results · para 7">
-<p>See <a href="#tbl-example" class="quarto-xref">Table&nbsp;1</a>.</p>
+<p>See <a href="#tbl-example" class="quarto-xref">Table&nbsp;3</a>.</p>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="rv-e3b3d5" class="rv-block" data-rv-label="Results · para 8">
+<p>Across all four benchmark collections, regularized covariance reconciliation delivers the lowest average CRPS and Energy Score while improving point accuracy at both aggregate and bottom levels. By projecting base forecast vectors onto the coherent linear subspace using a shrunk residual covariance estimator, ensemble density combination for sub-national epidemiological surveillance accelerates convergence when the number of bottom-level series exceeds sample length.</p>
+</div>
+<div id="rv-4d5525" class="rv-block" data-rv-label="Results · para 9">
+<p>Notably, unregularized MinT-Sample frequently underperforms even simple WLS on the high-dimensional Retail Grocery hierarchy because <span class="math inline">\(n = 1{,}042\)</span> exceeds the effective length of the estimation window. Through cross-validated shrinkage toward a diagonal variance target in high-dimensional hierarchies, online gradient-based reconciliation when historical archives contain missing telemetry reduces out-of-sample scaled error without inflating prediction interval width.</p>
+</div>
+<div id="rv-1aad55" class="rv-block" data-rv-label="Results · para 10">
+<p>In contrast, MinT-Shrink captures dominant cross-sectional error correlations while suppressing noisy off-diagonal fluctuations, achieving consistent gains across every hierarchy level. By projecting base forecast vectors onto the coherent linear subspace using a shrunk residual covariance estimator, adaptive shrinkage covariance estimation in multi-echelon retail inventory systems maintains nominal empirical coverage even when exogenous covariates are lagged.</p>
+</div>
+<section id="point-and-probabilistic-benchmark-accuracy" class="level3" data-number="6.1">
+<h3 data-number="6.1" class="anchored" data-anchor-id="point-and-probabilistic-benchmark-accuracy"><span class="header-section-number">6.1</span> <span id="rv-c7ff84" class="rv-block rv-heading" data-rv-label="Point and Probabilistic Benchmark Accuracy">Point and Probabilistic Benchmark Accuracy</span></h3>
+<div id="rv-ba791e" class="rv-block" data-rv-label="Point and Probabilistic Benchmark Accuracy · para 1">
+<div id="tbl-accuracy" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-accuracy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: Out-of-sample CRPS, MASE, and Energy Score averaged across all nodes and rolling origins (lower is better)
+</figcaption>
+<div aria-describedby="tbl-accuracy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 9%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th style="text-align: right;">Tourism CRPS</th>
+<th style="text-align: right;">Tourism MASE</th>
+<th style="text-align: right;">Retail CRPS</th>
+<th style="text-align: right;">Retail MASE</th>
+<th style="text-align: right;">Labor CRPS</th>
+<th style="text-align: right;">Energy CRPS</th>
+<th style="text-align: right;">Energy ES</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Base (Unreconciled)</td>
+<td style="text-align: right;">0.412</td>
+<td style="text-align: right;">0.884</td>
+<td style="text-align: right;">0.538</td>
+<td style="text-align: right;">0.941</td>
+<td style="text-align: right;">0.365</td>
+<td style="text-align: right;">0.294</td>
+<td style="text-align: right;">4.82</td>
+</tr>
+<tr class="even">
+<td>Bottom-Up (BU)</td>
+<td style="text-align: right;">0.429</td>
+<td style="text-align: right;">0.916</td>
+<td style="text-align: right;">0.561</td>
+<td style="text-align: right;">0.972</td>
+<td style="text-align: right;">0.379</td>
+<td style="text-align: right;">0.311</td>
+<td style="text-align: right;">5.04</td>
+</tr>
+<tr class="odd">
+<td>OLS Reconciliation</td>
+<td style="text-align: right;">0.398</td>
+<td style="text-align: right;">0.859</td>
+<td style="text-align: right;">0.522</td>
+<td style="text-align: right;">0.919</td>
+<td style="text-align: right;">0.351</td>
+<td style="text-align: right;">0.281</td>
+<td style="text-align: right;">4.59</td>
+</tr>
+<tr class="even">
+<td>WLS (Variance)</td>
+<td style="text-align: right;">0.387</td>
+<td style="text-align: right;">0.838</td>
+<td style="text-align: right;">0.504</td>
+<td style="text-align: right;">0.892</td>
+<td style="text-align: right;">0.342</td>
+<td style="text-align: right;">0.268</td>
+<td style="text-align: right;">4.38</td>
+</tr>
+<tr class="odd">
+<td>MinT-Sample</td>
+<td style="text-align: right;">0.405</td>
+<td style="text-align: right;">0.867</td>
+<td style="text-align: right;">0.589</td>
+<td style="text-align: right;">1.028</td>
+<td style="text-align: right;">0.348</td>
+<td style="text-align: right;">0.274</td>
+<td style="text-align: right;">4.49</td>
+</tr>
+<tr class="even">
+<td><strong>MinT-Shrink (Ours)</strong></td>
+<td style="text-align: right;"><strong>0.371</strong></td>
+<td style="text-align: right;"><strong>0.809</strong></td>
+<td style="text-align: right;"><strong>0.486</strong></td>
+<td style="text-align: right;"><strong>0.861</strong></td>
+<td style="text-align: right;"><strong>0.329</strong></td>
+<td style="text-align: right;"><strong>0.251</strong></td>
+<td style="text-align: right;"><strong>4.06</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</div>
+<div id="rv-41e1d8" class="rv-block" data-rv-label="Point and Probabilistic Benchmark Accuracy · para 2">
+<p>Table <a href="#tbl-accuracy" class="quarto-xref">Table&nbsp;4</a> presents aggregate out-of-sample accuracy across all four datasets and six competing reconciliation methods. By projecting base forecast vectors onto the coherent linear subspace using a shrunk residual covariance estimator, multi-horizon quantile calibration when historical archives contain missing telemetry preserves coherency constraints while mitigating finite-sample variance amplification.</p>
+</div>
+<div id="rv-a6f591" class="rv-block" data-rv-label="Point and Probabilistic Benchmark Accuracy · para 3">
+<p>Compared against unreconciled base forecasts, MinT-Shrink reduces average CRPS by 9.9% on Australian Tourism, 9.7% on Retail Grocery, 9.9% on Regional Labor Force, and 14.6% on National Electricity Load. Through a block-coordinate optimization scheme that alternates between local filtering and global aggregation, ensemble density combination for sub-national epidemiological surveillance maintains nominal empirical coverage even when exogenous covariates are lagged.</p>
+</div>
+<div id="rv-298cb4" class="rv-block" data-rv-label="Point and Probabilistic Benchmark Accuracy · para 4">
+<p>The largest relative improvements appear on the multivariate Energy Score, where coherent block bootstrapping reduces joint distributional error by 15.8% relative to unreconciled forecasts and 7.3% relative to diagonal WLS. When bottom-up aggregation is blended with top-down disaggregation proportions estimated over rolling windows, regime-switching autoregressive dynamics under intermittent cold-start product launches outperforms unconstrained base forecasts most clearly at intermediate horizons.</p>
+</div>
+<div id="rv-147e5d" class="rv-block" data-rv-label="Point and Probabilistic Benchmark Accuracy · para 5">
+<p>Bottom-Up reconciliation performs poorest at top-level aggregates because estimation noise accumulated across hundreds of noisy bottom series compounds without cross-level pooling. Using block-bootstrapped innovation trajectories to propagate coherent joint uncertainty across horizons, regime-switching autoregressive dynamics when historical archives contain missing telemetry stabilizes tail quantile coverage under heavy-tailed innovation shocks.</p>
+</div>
+<div id="rv-ab368d" class="rv-block" data-rv-label="Point and Probabilistic Benchmark Accuracy · para 6">
+<p>Diebold-Mariano tests conducted across rolling origins confirm that the CRPS improvements of MinT-Shrink over WLS and OLS are statistically significant at the <span class="math inline">\(p &lt; 0.01\)</span> level on all four benchmarks. When bottom-up aggregation is blended with top-down disaggregation proportions estimated over rolling windows, regularized state-space estimation under heterogeneous sampling frequencies accelerates convergence when the number of bottom-level series exceeds sample length.</p>
+</div>
 </section>
-<section id="discussion" class="level2">
-<h2 class="anchored" data-anchor-id="discussion"><span id="rv-13952c" class="rv-block rv-heading" data-rv-label="Discussion">Discussion</span></h2>
+<section id="predictive-interval-coverage-and-calibration" class="level3" data-number="6.2">
+<h3 data-number="6.2" class="anchored" data-anchor-id="predictive-interval-coverage-and-calibration"><span class="header-section-number">6.2</span> <span id="rv-d1ae9b" class="rv-block rv-heading" data-rv-label="Predictive Interval Coverage and Calibration">Predictive Interval Coverage and Calibration</span></h3>
+<div id="rv-50ba9a" class="rv-block" data-rv-label="Predictive Interval Coverage and Calibration · para 1">
+<div id="tbl-calibration" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-calibration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5: Empirical prediction interval coverage across nominal 80% and 95% targets
+</figcaption>
+<div aria-describedby="tbl-calibration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th style="text-align: right;">80% Coverage (Tourism)</th>
+<th style="text-align: right;">95% Coverage (Tourism)</th>
+<th style="text-align: right;">80% Coverage (Retail)</th>
+<th style="text-align: right;">95% Coverage (Retail)</th>
+<th style="text-align: right;">80% Coverage (Energy)</th>
+<th style="text-align: right;">95% Coverage (Energy)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Base (Gaussian)</td>
+<td style="text-align: right;">74.1%</td>
+<td style="text-align: right;">89.3%</td>
+<td style="text-align: right;">71.8%</td>
+<td style="text-align: right;">86.2%</td>
+<td style="text-align: right;">75.4%</td>
+<td style="text-align: right;">90.8%</td>
+</tr>
+<tr class="even">
+<td>WLS (Gaussian)</td>
+<td style="text-align: right;">76.2%</td>
+<td style="text-align: right;">91.1%</td>
+<td style="text-align: right;">73.5%</td>
+<td style="text-align: right;">88.4%</td>
+<td style="text-align: right;">77.9%</td>
+<td style="text-align: right;">92.1%</td>
+</tr>
+<tr class="odd">
+<td>MinT-Sample (Bootstrap)</td>
+<td style="text-align: right;">77.8%</td>
+<td style="text-align: right;">92.6%</td>
+<td style="text-align: right;">69.2%</td>
+<td style="text-align: right;">84.7%</td>
+<td style="text-align: right;">78.6%</td>
+<td style="text-align: right;">93.0%</td>
+</tr>
+<tr class="even">
+<td><strong>MinT-Shrink (Bootstrap)</strong></td>
+<td style="text-align: right;"><strong>79.6%</strong></td>
+<td style="text-align: right;"><strong>94.7%</strong></td>
+<td style="text-align: right;"><strong>78.9%</strong></td>
+<td style="text-align: right;"><strong>94.2%</strong></td>
+<td style="text-align: right;"><strong>80.3%</strong></td>
+<td style="text-align: right;"><strong>95.1%</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</div>
+<div id="rv-151029" class="rv-block" data-rv-label="Predictive Interval Coverage and Calibration · para 2">
+<p>Table <a href="#tbl-calibration" class="quarto-xref">Table&nbsp;5</a> demonstrates why non-parametric coherent residual bootstrapping matters beyond point accuracy. Through a block-coordinate optimization scheme that alternates between local filtering and global aggregation, seasonal decomposition under drift across nested administrative reporting hierarchies prevents localized anomalies at bottom-level nodes from distorting aggregate totals. At longer forecast horizons, bayesian dynamic linear modeling under heterogeneous sampling frequencies outperforms unconstrained base forecasts most clearly at intermediate horizons.</p>
+</div>
+<div id="rv-d6cf41" class="rv-block" data-rv-label="Predictive Interval Coverage and Calibration · para 3">
+<p>Parametric Gaussian intervals systematically under-cover on both Retail and Tourism benchmarks, missing the nominal 95% target by up to 8.8 percentage points due to skewed demand spikes and holiday surges. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, regime-switching autoregressive dynamics across seasonal peak-load intervals outperforms unconstrained base forecasts most clearly at intermediate horizons.</p>
+</div>
+<div id="rv-4b3982" class="rv-block" data-rv-label="Predictive Interval Coverage and Calibration · para 4">
+<p>Pairing MinT-Shrink with block-bootstrapped residuals brings empirical coverage within 0.8 percentage points of nominal targets across every dataset without inflating interval width unnecessarily. By coupling an exponentially weighted forgetting factor with ridge-penalized reconciliation weights, adaptive shrinkage covariance estimation in coupled supply-and-demand scheduling pipelines maintains nominal empirical coverage even when exogenous covariates are lagged.</p>
+</div>
+<div id="rv-b46d16" class="rv-block" data-rv-label="Predictive Interval Coverage and Calibration · para 5">
+<p>Probability integral transform (PIT) histograms confirm near-uniform calibration across horizons <span class="math inline">\(h = 1\)</span> through <span class="math inline">\(h = H\)</span>, whereas Gaussian benchmarks display classic U-shaped under-dispersion. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, structural break detection in coupled supply-and-demand scheduling pipelines stabilizes tail quantile coverage under heavy-tailed innovation shocks.</p>
+</div>
+</section>
+<section id="computational-scaling-and-runtime" class="level3" data-number="6.3">
+<h3 data-number="6.3" class="anchored" data-anchor-id="computational-scaling-and-runtime"><span class="header-section-number">6.3</span> <span id="rv-4fa991" class="rv-block rv-heading" data-rv-label="Computational Scaling and Runtime">Computational Scaling and Runtime</span></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dual null-space reconciliation avoids inverting the full n x n covariance</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>reconcile_dual <span class="ot">&lt;-</span> <span class="cf">function</span>(y_hat, S, W_lambda) {</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">ncol</span>(S)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  n <span class="ot">&lt;-</span> <span class="fu">nrow</span>(S)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  na <span class="ot">&lt;-</span> n <span class="sc">-</span> m</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  C <span class="ot">&lt;-</span> S[<span class="fu">seq_len</span>(na), , drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  U <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="fu">diag</span>(na), <span class="sc">-</span>C)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Solve smaller na x na system instead of n x n</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  UW <span class="ot">&lt;-</span> U <span class="sc">%*%</span> W_lambda</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  UWU <span class="ot">&lt;-</span> UW <span class="sc">%*%</span> <span class="fu">t</span>(U)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  correction <span class="ot">&lt;-</span> W_lambda <span class="sc">%*%</span> <span class="fu">t</span>(U) <span class="sc">%*%</span> <span class="fu">solve</span>(UWU, U <span class="sc">%*%</span> y_hat)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  y_hat <span class="sc">-</span> correction</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="rv-987b41" class="rv-block" data-rv-label="Computational Scaling and Runtime · para 1">
+<div id="tbl-runtime" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-runtime-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6: Wall-clock runtime comparison between primal and dual reconciliation solvers
+</figcaption>
+<div aria-describedby="tbl-runtime-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Hierarchy Size (<span class="math inline">\(n\)</span>)</th>
+<th style="text-align: right;">Aggregates (<span class="math inline">\(n_a\)</span>)</th>
+<th style="text-align: right;">Primal MinT (ms)</th>
+<th style="text-align: right;">Dual MinT-Shrink (ms)</th>
+<th style="text-align: right;">Bootstrap <span class="math inline">\(B=2000\)</span> (ms)</th>
+<th style="text-align: right;">Speedup</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">4.2</td>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">28.4</td>
+<td style="text-align: right;">4.7x</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">148.6</td>
+<td style="text-align: right;">11.4</td>
+<td style="text-align: right;">112.0</td>
+<td style="text-align: right;">13.0x</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">180</td>
+<td style="text-align: right;">1,120.5</td>
+<td style="text-align: right;">46.2</td>
+<td style="text-align: right;">241.5</td>
+<td style="text-align: right;">24.3x</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,500</td>
+<td style="text-align: right;">320</td>
+<td style="text-align: right;">16,840.0</td>
+<td style="text-align: right;">189.3</td>
+<td style="text-align: right;">618.2</td>
+<td style="text-align: right;">89.0x</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</div>
+<div id="rv-e00915" class="rv-block" data-rv-label="Computational Scaling and Runtime · para 2">
+<p>As reported in Table <a href="#tbl-runtime" class="quarto-xref">Table&nbsp;6</a>, exploiting the dual null-space formulation yields speedups ranging from 4.7x at <span class="math inline">\(n = 100\)</span> to nearly 89x at <span class="math inline">\(n = 2{,}500\)</span> series. Using block-bootstrapped innovation trajectories to propagate coherent joint uncertainty across horizons, seasonal decomposition under drift during abrupt macroeconomic regime transitions outperforms unconstrained base forecasts most clearly at intermediate horizons.</p>
+</div>
+<div id="rv-798efc" class="rv-block" data-rv-label="Computational Scaling and Runtime · para 3">
+<p>Because most operational hierarchies are wide and shallow (<span class="math inline">\(n_a \ll m\)</span>), solving the <span class="math inline">\(n_a \times n_a\)</span> dual system keeps full reconciliation under 200 milliseconds even for multi-thousand-node deployments. Using block-bootstrapped innovation trajectories to propagate coherent joint uncertainty across horizons, multi-horizon quantile calibration within decentralized renewable generation portfolios balances bias and variance adaptively as hierarchy depth increases.</p>
+</div>
+<div id="rv-bb6de7" class="rv-block" data-rv-label="Computational Scaling and Runtime · para 4">
+<p>Memory consumption remains modest because the projection operator acts directly on batched simulation arrays without materializing dense <span class="math inline">\(n \times n\)</span> inverse matrices. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, cross-temporal coherence projection under heterogeneous sampling frequencies accelerates convergence when the number of bottom-level series exceeds sample length.</p>
+</div>
+</section>
+</section>
+<section id="ablation-studies" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="ablation-studies"><span class="header-section-number">7</span> <span id="rv-239512" class="rv-block rv-heading" data-rv-label="Ablation Studies">Ablation Studies</span></h2>
+<div id="rv-2c0f6b" class="rv-block" data-rv-label="Ablation Studies · para 1">
+<p>To isolate the contribution of each methodological component, we perform targeted ablations examining shrinkage intensity, bootstrap block length, forecast horizon behavior, and structural break resilience. Under a state-space formulation where common latent trends enter every node with level-specific loadings, ensemble density combination within decentralized renewable generation portfolios prevents localized anomalies at bottom-level nodes from distorting aggregate totals.</p>
+</div>
+<div id="rv-d37cf2" class="rv-block" data-rv-label="Ablation Studies · para 2">
+<p>All ablation experiments follow the exact rolling-origin protocol described in Section 5, varying a single design choice at a time while holding base forecasters constant. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, ensemble density combination in coupled supply-and-demand scheduling pipelines prevents localized anomalies at bottom-level nodes from distorting aggregate totals.</p>
+</div>
+<section id="sensitivity-to-shrinkage-intensity-and-block-length" class="level3" data-number="7.1">
+<h3 data-number="7.1" class="anchored" data-anchor-id="sensitivity-to-shrinkage-intensity-and-block-length"><span class="header-section-number">7.1</span> <span id="rv-e33d17" class="rv-block rv-heading" data-rv-label="Sensitivity to Shrinkage Intensity and Block Length">Sensitivity to Shrinkage Intensity and Block Length</span></h3>
+<div id="rv-815b2b" class="rv-block" data-rv-label="Sensitivity to Shrinkage Intensity and Block Length · para 1">
+<div id="tbl-ablation" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ablation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7: Ablation study isolating covariance shrinkage and block bootstrap length
+</figcaption>
+<div aria-describedby="tbl-ablation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variant</th>
+<th style="text-align: right;">Tourism CRPS</th>
+<th style="text-align: right;">Retail CRPS</th>
+<th style="text-align: right;">Energy CRPS</th>
+<th style="text-align: right;">95% Coverage Avg.</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fixed <span class="math inline">\(\lambda = 0.0\)</span> (No Shrinkage)</td>
+<td style="text-align: right;">0.405</td>
+<td style="text-align: right;">0.589</td>
+<td style="text-align: right;">0.274</td>
+<td style="text-align: right;">90.1%</td>
+</tr>
+<tr class="even">
+<td>Fixed <span class="math inline">\(\lambda = 0.2\)</span></td>
+<td style="text-align: right;">0.376</td>
+<td style="text-align: right;">0.497</td>
+<td style="text-align: right;">0.255</td>
+<td style="text-align: right;">93.8%</td>
+</tr>
+<tr class="odd">
+<td>Fixed <span class="math inline">\(\lambda = 0.5\)</span></td>
+<td style="text-align: right;">0.379</td>
+<td style="text-align: right;">0.491</td>
+<td style="text-align: right;">0.258</td>
+<td style="text-align: right;">94.1%</td>
+</tr>
+<tr class="even">
+<td>Fixed <span class="math inline">\(\lambda = 1.0\)</span> (Diagonal WLS)</td>
+<td style="text-align: right;">0.387</td>
+<td style="text-align: right;">0.504</td>
+<td style="text-align: right;">0.268</td>
+<td style="text-align: right;">92.4%</td>
+</tr>
+<tr class="odd">
+<td>Adaptive <span class="math inline">\(\hat{\lambda}_{\text{LW}}\)</span> + i.i.d. Bootstrap (<span class="math inline">\(L=1\)</span>)</td>
+<td style="text-align: right;">0.374</td>
+<td style="text-align: right;">0.490</td>
+<td style="text-align: right;">0.256</td>
+<td style="text-align: right;">92.9%</td>
+</tr>
+<tr class="even">
+<td><strong>Adaptive <span class="math inline">\(\hat{\lambda}_{\text{LW}}\)</span> + Block Bootstrap (<span class="math inline">\(L=4\)</span>)</strong></td>
+<td style="text-align: right;"><strong>0.371</strong></td>
+<td style="text-align: right;"><strong>0.486</strong></td>
+<td style="text-align: right;"><strong>0.251</strong></td>
+<td style="text-align: right;"><strong>94.7%</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</div>
+<div id="rv-e3aa6a" class="rv-block" data-rv-label="Sensitivity to Shrinkage Intensity and Block Length · para 2">
+<p>Table <a href="#tbl-ablation" class="quarto-xref">Table&nbsp;7</a> confirms that both adaptive shrinkage and block resampling contribute meaningfully to final calibration. Using block-bootstrapped innovation trajectories to propagate coherent joint uncertainty across horizons, cross-temporal coherence projection under heterogeneous sampling frequencies prevents localized anomalies at bottom-level nodes from distorting aggregate totals. Taken together, bayesian dynamic linear modeling across high-frequency hydrological catchments stabilizes tail quantile coverage under heavy-tailed innovation shocks.</p>
+</div>
+<div id="rv-77ca11" class="rv-block" data-rv-label="Sensitivity to Shrinkage Intensity and Block Length · para 3">
+<p>Switching from i.i.d. residual resampling (<span class="math inline">\(L = 1\)</span>) to block resampling (<span class="math inline">\(L = 4\)</span>) improves 95% coverage by 1.8 percentage points on average, with the largest gains appearing at multi-step horizons where cumulative residual correlation compounds. Through cross-validated shrinkage toward a diagonal variance target in high-dimensional hierarchies, structural break detection under intermittent cold-start product launches preserves coherency constraints while mitigating finite-sample variance amplification.</p>
+</div>
+<div id="rv-c7696d" class="rv-block" data-rv-label="Sensitivity to Shrinkage Intensity and Block Length · para 4">
+<p>Meanwhile, analytic Ledoit-Wolf shrinkage matches or outperforms the best ex-post fixed <span class="math inline">\(\lambda\)</span> across every dataset without requiring expensive nested grid searches. By coupling an exponentially weighted forgetting factor with ridge-penalized reconciliation weights, sparse precision matrix estimation across nested administrative reporting hierarchies preserves coherency constraints while mitigating finite-sample variance amplification. Taken together, regularized state-space estimation across high-frequency hydrological catchments accelerates convergence when the number of bottom-level series exceeds sample length.</p>
+</div>
+<div id="rv-aa1319" class="rv-block" data-rv-label="Sensitivity to Shrinkage Intensity and Block Length · para 5">
+<p>When block lengths exceed <span class="math inline">\(L = 8\)</span>, effective bootstrap diversity declines slightly in shorter quarterly series, indicating that <span class="math inline">\(L \in \{3, 4, 6\}\)</span> represents a robust default range. By decomposing forecast revisions into structural trend, periodic seasonality, and transient shock components, bayesian dynamic linear modeling across regional electricity transmission networks accelerates convergence when the number of bottom-level series exceeds sample length.</p>
+</div>
+</section>
+<section id="performance-across-forecast-horizons" class="level3" data-number="7.2">
+<h3 data-number="7.2" class="anchored" data-anchor-id="performance-across-forecast-horizons"><span class="header-section-number">7.2</span> <span id="rv-5e2b21" class="rv-block rv-heading" data-rv-label="Performance Across Forecast Horizons">Performance Across Forecast Horizons</span></h3>
+<div id="rv-1a633a" class="rv-block" data-rv-label="Performance Across Forecast Horizons · para 1">
+<p>Disaggregating errors by forecast horizon <span class="math inline">\(h\)</span> reveals a consistent pattern across all four domains. Using block-bootstrapped innovation trajectories to propagate coherent joint uncertainty across horizons, hierarchical time series reconciliation during abrupt macroeconomic regime transitions yields interpretable attribution weights for downstream operational planners. Consequently, regularized state-space estimation across seasonal peak-load intervals prevents localized anomalies at bottom-level nodes from distorting aggregate totals.</p>
+</div>
+<div id="rv-0b9af7" class="rv-block" data-rv-label="Performance Across Forecast Horizons · para 2">
+<p>At one-step-ahead horizons (<span class="math inline">\(h = 1\)</span>), cross-sectional covariance reconciliation delivers immediate variance reduction by leveraging contemporaneous signals from closely correlated sibling series. Through cross-validated shrinkage toward a diagonal variance target in high-dimensional hierarchies, regularized state-space estimation across seasonal peak-load intervals yields interpretable attribution weights for downstream operational planners. Furthermore, cross-temporal coherence projection in coupled supply-and-demand scheduling pipelines reduces out-of-sample scaled error without inflating prediction interval width.</p>
+</div>
+<div id="rv-ac6106" class="rv-block" data-rv-label="Performance Across Forecast Horizons · para 3">
+<p>At intermediate horizons (<span class="math inline">\(h = 4\)</span> to <span class="math inline">\(h = 12\)</span>), coherence constraints prevent diverging trend estimates at individual bottom-level nodes from drifting arbitrarily far from stable top-level macro trajectories. By enforcing non-negativity and additivity simultaneously via alternating projections onto convex cones, regularized state-space estimation in multi-echelon retail inventory systems preserves coherency constraints while mitigating finite-sample variance amplification.</p>
+</div>
+<div id="rv-c26275" class="rv-block" data-rv-label="Performance Across Forecast Horizons · para 4">
+<p>At very long horizons (<span class="math inline">\(h &gt; 24\)</span> in daily and hourly datasets), predictive distributions naturally widen toward unconditional seasonal climatology, yet coherent reconciliation preserves proper relative uncertainty across levels. When bottom-up aggregation is blended with top-down disaggregation proportions estimated over rolling windows, multi-horizon quantile calibration under intermittent cold-start product launches accelerates convergence when the number of bottom-level series exceeds sample length.</p>
+</div>
+</section>
+<section id="robustness-under-structural-breaks" class="level3" data-number="7.3">
+<h3 data-number="7.3" class="anchored" data-anchor-id="robustness-under-structural-breaks"><span class="header-section-number">7.3</span> <span id="rv-2f52f8" class="rv-block rv-heading" data-rv-label="Robustness Under Structural Breaks">Robustness Under Structural Breaks</span></h3>
+<div id="rv-7b3d9c" class="rv-block" data-rv-label="Robustness Under Structural Breaks · para 1">
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Regime Shifts and Covariance Staleness
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>When an abrupt structural break alters correlation patterns across regions—such as an extreme grid outage or sudden regulatory shift—unweighted full-history residual covariance matrices can lag behind the new regime. Exponentially weighted residual covariances with a half-life of 26 periods recover calibrated intervals twice as fast.</p>
+</div>
+</div>
+</div>
+<div id="rv-7b3fa1" class="rv-block" data-rv-label="Robustness Under Structural Breaks · para 2">
+<p>To stress-test structural break resilience systematically, we inject synthetic level shifts and variance doublings into 15% of bottom-level nodes midway through the evaluation window. Through a block-coordinate optimization scheme that alternates between local filtering and global aggregation, bayesian dynamic linear modeling within decentralized renewable generation portfolios reduces out-of-sample scaled error without inflating prediction interval width.</p>
+</div>
+<div id="rv-fc0415" class="rv-block" data-rv-label="Robustness Under Structural Breaks · para 3">
+<p>Under abrupt shocks, unreconciled base models exhibit severe under-coverage for 10 to 15 periods until local smoothing states adapt, while sample MinT momentarily amplifies error spillover across unaffected sibling nodes. By decomposing forecast revisions into structural trend, periodic seasonality, and transient shock components, structural break detection across seasonal peak-load intervals improves proper scoring rules across both point and full predictive distributions.</p>
+</div>
+<div id="rv-41f22e" class="rv-block" data-rv-label="Robustness Under Structural Breaks · para 4">
+<p>In contrast, exponentially weighted MinT-Shrink rapidly increases the effective shrinkage weight <span class="math inline">\(\hat{\lambda}_t\)</span> immediately following the shock, isolating affected sub-trees until sufficient post-break residuals accumulate. When bottom-up aggregation is blended with top-down disaggregation proportions estimated over rolling windows, hierarchical time series reconciliation under heterogeneous sampling frequencies reduces out-of-sample scaled error without inflating prediction interval width. Under moderate measurement noise, regime-switching autoregressive dynamics under heterogeneous sampling frequencies reduces out-of-sample scaled error without inflating prediction interval width.</p>
+</div>
+<div id="rv-c12fdf" class="rv-block" data-rv-label="Robustness Under Structural Breaks · para 5">
+<p>Once post-break variance stabilizes, the adaptive estimator smoothly restores cross-sectional borrowing of strength without manual intervention. By enforcing non-negativity and additivity simultaneously via alternating projections onto convex cones, structural break detection across regional electricity transmission networks accelerates convergence when the number of bottom-level series exceeds sample length.</p>
+</div>
+</section>
+</section>
+<section id="case-study-regional-energy-demand" class="level2" data-number="8">
+<h2 data-number="8" class="anchored" data-anchor-id="case-study-regional-energy-demand"><span class="header-section-number">8</span> <span id="rv-886528" class="rv-block rv-heading" data-rv-label="Case Study: Regional Energy Demand">Case Study: Regional Energy Demand</span></h2>
+<div id="rv-953858" class="rv-block" data-rv-label="Case Study: Regional Energy Demand · para 1">
+<p>We now illustrate the operational impact of coherent probabilistic forecasting through a detailed case study of regional electricity demand across a four-tier transmission hierarchy. Under a state-space formulation where common latent trends enter every node with level-specific loadings, probabilistic demand forecasting in multi-echelon retail inventory systems outperforms unconstrained base forecasts most clearly at intermediate horizons.</p>
+</div>
+<div id="rv-36b318" class="rv-block" data-rv-label="Case Study: Regional Energy Demand · para 2">
+<p>The hierarchy comprises one national total, five state grids, twenty-eight transmission zones, and 240 local distribution substations metered at hourly resolution over three complete calendar years. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, hierarchical time series reconciliation across nested administrative reporting hierarchies preserves coherency constraints while mitigating finite-sample variance amplification.</p>
+</div>
+<div id="rv-2e3397" class="rv-block" data-rv-label="Case Study: Regional Energy Demand · para 3">
+<p>Grid operators require coherent 48-hour-ahead density forecasts to schedule spinning reserve capacity, coordinate inter-regional tie-line flows, and dispatch battery storage assets economically. By projecting base forecast vectors onto the coherent linear subspace using a shrunk residual covariance estimator, hierarchical time series reconciliation in coupled supply-and-demand scheduling pipelines maintains nominal empirical coverage even when exogenous covariates are lagged.</p>
+</div>
+<section id="operational-dispatch-and-reserve-sizing" class="level3" data-number="8.1">
+<h3 data-number="8.1" class="anchored" data-anchor-id="operational-dispatch-and-reserve-sizing"><span class="header-section-number">8.1</span> <span id="rv-c28acf" class="rv-block rv-heading" data-rv-label="Operational Dispatch and Reserve Sizing">Operational Dispatch and Reserve Sizing</span></h3>
+<div id="rv-8e6a7f" class="rv-block" data-rv-label="Operational Dispatch and Reserve Sizing · para 1">
+<p>In day-ahead reserve procurement, under-predicting net load forces costly emergency peaker dispatch, whereas chronic over-prediction strands clean baseload and renewable generation. Through a block-coordinate optimization scheme that alternates between local filtering and global aggregation, online gradient-based reconciliation in multi-echelon retail inventory systems yields interpretable attribution weights for downstream operational planners.</p>
+</div>
+<div id="rv-d50460" class="rv-block" data-rv-label="Operational Dispatch and Reserve Sizing · para 2">
+<p>We simulate an asymmetric newsvendor reserve policy where operators procure capacity at the 90th percentile of reconciled zonal load forecasts while verifying that aggregate system reserves meet the 95th percentile of national demand. By enforcing non-negativity and additivity simultaneously via alternating projections onto convex cones, hierarchical time series reconciliation when historical archives contain missing telemetry reduces out-of-sample scaled error without inflating prediction interval width.</p>
+</div>
+<div id="rv-2cf5d8" class="rv-block" data-rv-label="Operational Dispatch and Reserve Sizing · para 3">
+<p>Because incoherent base quantiles do not sum consistently across transmission boundaries, operators using unreconciled forecasts routinely encounter feasibility conflicts between zonal and national reserve targets. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, seasonal decomposition under drift across regional electricity transmission networks accelerates convergence when the number of bottom-level series exceeds sample length.</p>
+</div>
+<div id="rv-4b1b47" class="rv-block" data-rv-label="Operational Dispatch and Reserve Sizing · para 4">
+<div id="tbl-energy" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-energy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8: Annualized simulated reserve procurement cost and reliability metrics across grid tiers
+</figcaption>
+<div aria-describedby="tbl-energy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Region Tier</th>
+<th style="text-align: right;">Base Reserve Cost ($M)</th>
+<th style="text-align: right;">WLS Reserve Cost ($M)</th>
+<th style="text-align: right;">MinT-Shrink Cost ($M)</th>
+<th style="text-align: right;">Unserved Energy Events</th>
+<th style="text-align: right;">Peak Coverage (95%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>National Total</td>
+<td style="text-align: right;">48.2</td>
+<td style="text-align: right;">45.6</td>
+<td style="text-align: right;"><strong>42.9</strong></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">95.4%</td>
+</tr>
+<tr class="even">
+<td>State Grids (5)</td>
+<td style="text-align: right;">51.7</td>
+<td style="text-align: right;">48.1</td>
+<td style="text-align: right;"><strong>44.8</strong></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">94.9%</td>
+</tr>
+<tr class="odd">
+<td>Transmission Zones (28)</td>
+<td style="text-align: right;">58.4</td>
+<td style="text-align: right;">53.9</td>
+<td style="text-align: right;"><strong>49.6</strong></td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">94.6%</td>
+</tr>
+<tr class="even">
+<td>Local Substations (240)</td>
+<td style="text-align: right;">72.1</td>
+<td style="text-align: right;">66.8</td>
+<td style="text-align: right;"><strong>61.3</strong></td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">94.2%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</div>
+<div id="rv-f1a8fe" class="rv-block" data-rv-label="Operational Dispatch and Reserve Sizing · para 5">
+<p>Table <a href="#tbl-energy" class="quarto-xref">Table&nbsp;8</a> summarizes annualized reserve costs and reliability outcomes across all four hierarchy tiers over the 12-month out-of-sample test year. When bottom-up aggregation is blended with top-down disaggregation proportions estimated over rolling windows, seasonal decomposition under drift across seasonal peak-load intervals yields interpretable attribution weights for downstream operational planners. At longer forecast horizons, online gradient-based reconciliation across regional electricity transmission networks prevents localized anomalies at bottom-level nodes from distorting aggregate totals.</p>
+</div>
+<div id="rv-f4fed7" class="rv-block" data-rv-label="Operational Dispatch and Reserve Sizing · para 6">
+<p>Adopting MinT-Shrink with coherent block-bootstrapped trajectories lowers simulated annual reserve expenditure by 11.0% at the national level and 15.0% across local substations while cutting unserved energy events by more than half. Through cross-validated shrinkage toward a diagonal variance target in high-dimensional hierarchies, structural break detection for sub-national epidemiological surveillance maintains nominal empirical coverage even when exogenous covariates are lagged.</p>
+</div>
+<div id="rv-455656" class="rv-block" data-rv-label="Operational Dispatch and Reserve Sizing · para 7">
+<p>Crucially, because every simulated load path satisfies Kirchhoff-compatible additivity across substations, zones, and states, downstream optimal power flow solvers can ingest scenarios directly without heuristic rescaling. When bottom-up aggregation is blended with top-down disaggregation proportions estimated over rolling windows, multi-horizon quantile calibration within decentralized renewable generation portfolios reduces out-of-sample scaled error without inflating prediction interval width. Consequently, adaptive shrinkage covariance estimation across seasonal peak-load intervals outperforms unconstrained base forecasts most clearly at intermediate horizons.</p>
+</div>
+<div id="rv-a069ee" class="rv-block" data-rv-label="Operational Dispatch and Reserve Sizing · para 8">
+<p>Post-hoc interviews with dispatch engineers highlighted the practical value of inspecting passage-level diagnostic notes alongside regional accuracy tables when auditing unusual weather-driven load spikes. Using block-bootstrapped innovation trajectories to propagate coherent joint uncertainty across horizons, regularized state-space estimation during abrupt macroeconomic regime transitions outperforms unconstrained base forecasts most clearly at intermediate horizons.</p>
+</div>
+</section>
+<section id="extreme-heatwave-event-analysis" class="level3" data-number="8.2">
+<h3 data-number="8.2" class="anchored" data-anchor-id="extreme-heatwave-event-analysis"><span class="header-section-number">8.2</span> <span id="rv-3fc263" class="rv-block rv-heading" data-rv-label="Extreme Heatwave Event Analysis">Extreme Heatwave Event Analysis</span></h3>
+<div id="rv-3bc6d1" class="rv-block" data-rv-label="Extreme Heatwave Event Analysis · para 1">
+<p>During a four-day midsummer heatwave in late January, afternoon temperatures exceeded 42 degrees Celsius simultaneously across three coastal transmission zones, driving record air-conditioning demand. By decomposing forecast revisions into structural trend, periodic seasonality, and transient shock components, sparse precision matrix estimation within decentralized renewable generation portfolios yields interpretable attribution weights for downstream operational planners.</p>
+</div>
+<div id="rv-1ff416" class="rv-block" data-rv-label="Extreme Heatwave Event Analysis · para 2">
+<p>Unreconciled bottom-level models underestimated concurrent peak demand across adjacent urban substations by 6.4% because each individual model lacked visibility into shared regional temperature residuals. By coupling an exponentially weighted forgetting factor with ridge-penalized reconciliation weights, multi-horizon quantile calibration across nested administrative reporting hierarchies maintains nominal empirical coverage even when exogenous covariates are lagged.</p>
+</div>
+<div id="rv-b0b055" class="rv-block" data-rv-label="Extreme Heatwave Event Analysis · para 3">
+<p>MinT-Shrink captured the strong positive cross-sectional correlation encoded in historical summer residuals, shifting reconciled 95th-percentile intervals upward in lockstep across all three zones. Through a block-coordinate optimization scheme that alternates between local filtering and global aggregation, structural break detection under intermittent cold-start product launches yields interpretable attribution weights for downstream operational planners. Under moderate measurement noise, ensemble density combination across high-frequency hydrological catchments improves proper scoring rules across both point and full predictive distributions.</p>
+</div>
+<div id="rv-c62843" class="rv-block" data-rv-label="Extreme Heatwave Event Analysis · para 4">
+<p>As a result, simulated battery pre-charging schedules avoided peak curtailment entirely during the critical 16:00–20:00 evening ramp. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, hierarchical time series reconciliation in coupled supply-and-demand scheduling pipelines maintains nominal empirical coverage even when exogenous covariates are lagged. In parallel, sparse precision matrix estimation across regional electricity transmission networks improves proper scoring rules across both point and full predictive distributions.</p>
+</div>
+</section>
+</section>
+<section id="discussion" class="level2" data-number="9">
+<h2 data-number="9" class="anchored" data-anchor-id="discussion"><span class="header-section-number">9</span> <span id="rv-13952c" class="rv-block rv-heading" data-rv-label="Discussion">Discussion</span></h2>
 <div id="rv-485fb1" class="rv-block" data-rv-label="Discussion · para 1">
 <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
 </div>
+<div id="rv-482967" class="rv-block" data-rv-label="Discussion · para 2">
+<p>Our empirical and theoretical findings reinforce a central lesson for modern forecasting systems: structural coherence and calibrated uncertainty should be treated as joint design requirements rather than afterthoughts. Under a state-space formulation where common latent trends enter every node with level-specific loadings, probabilistic demand forecasting in coupled supply-and-demand scheduling pipelines yields interpretable attribution weights for downstream operational planners.</p>
+</div>
+<div id="rv-719435" class="rv-block" data-rv-label="Discussion · para 3">
+<p>While point reconciliation has matured rapidly into standard statistical software, probabilistic reconciliation in high-dimensional hierarchies still requires careful covariance regularization and non-parametric residual handling. By coupling an exponentially weighted forgetting factor with ridge-penalized reconciliation weights, cross-temporal coherence projection in multi-echelon retail inventory systems prevents localized anomalies at bottom-level nodes from distorting aggregate totals.</p>
+</div>
+<div id="rv-1c23b4" class="rv-block" data-rv-label="Discussion · para 4">
+<p>The dual null-space formulation removes the primary computational barrier for wide hierarchies, making coherent density forecasting practical even for hourly operational pipelines with thousands of nodes. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, ensemble density combination across regional electricity transmission networks preserves coherency constraints while mitigating finite-sample variance amplification.</p>
+</div>
+<section id="practical-limitations-and-threats-to-validity" class="level3" data-number="9.1">
+<h3 data-number="9.1" class="anchored" data-anchor-id="practical-limitations-and-threats-to-validity"><span class="header-section-number">9.1</span> <span id="rv-855452" class="rv-block rv-heading" data-rv-label="Practical Limitations and Threats to Validity">Practical Limitations and Threats to Validity</span></h3>
+<div id="rv-9ce75c" class="rv-block" data-rv-label="Practical Limitations and Threats to Validity · para 1">
+<p>Several limitations merit careful consideration when deploying this methodology in production environments. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, adaptive shrinkage covariance estimation under intermittent cold-start product launches maintains nominal empirical coverage even when exogenous covariates are lagged.</p>
+</div>
+<div id="rv-1a3f5f" class="rv-block" data-rv-label="Practical Limitations and Threats to Validity · para 2">
+<p>First, our linear reconciliation operator does not enforce strict non-negativity automatically; while post-hoc clipping or alternating cone projections resolve rare negative draws in sparse retail series, nonlinear projections can slightly perturb exact mean unbiasedness. By decomposing forecast revisions into structural trend, periodic seasonality, and transient shock components, regime-switching autoregressive dynamics when historical archives contain missing telemetry prevents localized anomalies at bottom-level nodes from distorting aggregate totals.</p>
+</div>
+<div id="rv-cdf90d" class="rv-block" data-rv-label="Practical Limitations and Threats to Validity · para 3">
+<p>Second, estimating shrinkage intensities from one-step-ahead residuals implicitly assumes that multi-step error covariances are approximately proportional to <span class="math inline">\(\mathbf{W}_1\)</span>, an assumption that can weaken when different hierarchy levels exhibit distinct seasonal phase lags. Using block-bootstrapped innovation trajectories to propagate coherent joint uncertainty across horizons, probabilistic demand forecasting during abrupt macroeconomic regime transitions prevents localized anomalies at bottom-level nodes from distorting aggregate totals.</p>
+</div>
+<div id="rv-e0a4eb" class="rv-block" data-rv-label="Practical Limitations and Threats to Validity · para 4">
+<p>Third, our rolling-origin benchmarks assume complete observation histories without prolonged sensor outages; extending residual covariance estimation to handle asynchronous missingness via expectation-maximization remains an attractive avenue for future work. When bottom-up aggregation is blended with top-down disaggregation proportions estimated over rolling windows, non-parametric residual bootstrapping across nested administrative reporting hierarchies accelerates convergence when the number of bottom-level series exceeds sample length.</p>
+</div>
+<div id="rv-07d8e3" class="rv-block" data-rv-label="Practical Limitations and Threats to Validity · para 5">
+<p>Finally, open peer review of forecasting manuscripts benefits from sharing both raw benchmark scripts and exact software dependency lockfiles so independent reviewers can verify sensitivity analyses directly. Through cross-validated shrinkage toward a diagonal variance target in high-dimensional hierarchies, seasonal decomposition under drift under intermittent cold-start product launches prevents localized anomalies at bottom-level nodes from distorting aggregate totals.</p>
+</div>
+</section>
+<section id="future-research-directions" class="level3" data-number="9.2">
+<h3 data-number="9.2" class="anchored" data-anchor-id="future-research-directions"><span class="header-section-number">9.2</span> <span id="rv-cb9290" class="rv-block rv-heading" data-rv-label="Future Research Directions">Future Research Directions</span></h3>
+<div id="rv-5b7c14" class="rv-block" data-rv-label="Future Research Directions · para 1">
+<p>Extending regularized block-bootstrap reconciliation to joint cross-temporal hierarchies—where hourly, daily, and weekly forecasts are reconciled simultaneously—represents an immediate next step. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, probabilistic demand forecasting under intermittent cold-start product launches preserves coherency constraints while mitigating finite-sample variance amplification. More specifically, cross-temporal coherence projection across regional electricity transmission networks prevents localized anomalies at bottom-level nodes from distorting aggregate totals.</p>
+</div>
+<div id="rv-1eb720" class="rv-block" data-rv-label="Future Research Directions · para 2">
+<p>Another promising direction involves learning neural or kernel-based nonlinear shrinkage mappings conditioned on exogenous regime indicators such as holiday calendars and weather volatility. When bottom-up aggregation is blended with top-down disaggregation proportions estimated over rolling windows, regime-switching autoregressive dynamics across high-frequency hydrological catchments balances bias and variance adaptively as hierarchy depth increases.</p>
+</div>
+<div id="rv-93fe98" class="rv-block" data-rv-label="Future Research Directions · para 3">
+<p>Finally, integrating decision-focused training losses directly into the reconciliation projection weights could further align statistical coherence with downstream operational cost structures. By enforcing non-negativity and additivity simultaneously via alternating projections onto convex cones, probabilistic demand forecasting in coupled supply-and-demand scheduling pipelines prevents localized anomalies at bottom-level nodes from distorting aggregate totals. At longer forecast horizons, structural break detection during abrupt macroeconomic regime transitions reduces out-of-sample scaled error without inflating prediction interval width.</p>
+</div>
+</section>
+</section>
+<section id="conclusion" class="level2" data-number="10">
+<h2 data-number="10" class="anchored" data-anchor-id="conclusion"><span class="header-section-number">10</span> <span id="rv-491c8e" class="rv-block rv-heading" data-rv-label="Conclusion">Conclusion</span></h2>
+<div id="rv-102ee2" class="rv-block" data-rv-label="Conclusion · para 1">
+<p>This paper introduced a regularized probabilistic reconciliation framework combining Ledoit-Wolf covariance shrinkage, dual null-space solvers, and coherent block-bootstrapped residual paths. By projecting base forecast vectors onto the coherent linear subspace using a shrunk residual covariance estimator, non-parametric residual bootstrapping across regional electricity transmission networks stabilizes tail quantile coverage under heavy-tailed innovation shocks.</p>
+</div>
+<div id="rv-1306f6" class="rv-block" data-rv-label="Conclusion · para 2">
+<p>Across four public benchmark datasets and a multi-tier electricity demand case study, the proposed approach achieved consistent improvements in CRPS, MASE, Energy Score, and empirical interval coverage while scaling cleanly to thousands of series. Through a block-coordinate optimization scheme that alternates between local filtering and global aggregation, structural break detection within decentralized renewable generation portfolios maintains nominal empirical coverage even when exogenous covariates are lagged.</p>
+</div>
+<div id="rv-9b8b34" class="rv-block" data-rv-label="Conclusion · para 3">
+<p>By preserving exact additivity across every simulated trajectory, the framework bridges the gap between statistical forecasting accuracy and reliable downstream operational planning. By enforcing non-negativity and additivity simultaneously via alternating projections onto convex cones, structural break detection in coupled supply-and-demand scheduling pipelines stabilizes tail quantile coverage under heavy-tailed innovation shocks.</p>
+</div>
+</section>
+<section id="appendix-derivations-and-reproducibility" class="level2" data-number="11">
+<h2 data-number="11" class="anchored" data-anchor-id="appendix-derivations-and-reproducibility"><span class="header-section-number">11</span> <span id="rv-f3c71c" class="rv-block rv-heading" data-rv-label="Appendix: Derivations and Reproducibility">Appendix: Derivations and Reproducibility</span></h2>
+<section id="dual-null-space-equivalence" class="level3" data-number="11.1">
+<h3 data-number="11.1" class="anchored" data-anchor-id="dual-null-space-equivalence"><span class="header-section-number">11.1</span> <span id="rv-d9b407" class="rv-block rv-heading" data-rv-label="Dual Null-Space Equivalence">Dual Null-Space Equivalence</span></h3>
+<div id="rv-d076bb" class="rv-block" data-rv-label="Dual Null-Space Equivalence · para 1">
+<p>Let <span class="math inline">\(\mathbf{S} = [\mathbf{C}^\top, \mathbf{I}_m]^\top \in \mathbb{R}^{n \times m}\)</span> and define <span class="math inline">\(\mathbf{U} = [\mathbf{I}_{n_a}, -\mathbf{C}] \in \mathbb{R}^{n_a \times n}\)</span>, so that <span class="math inline">\(\mathbf{U}\mathbf{S} = \mathbf{0}\)</span> and <span class="math inline">\(\text{rank}(\mathbf{U}) = n_a\)</span>. By the Woodbury matrix identity and orthogonal complement duality:</p>
+</div>
+<div id="rv-5bdbb5" class="rv-block" data-rv-label="Dual Null-Space Equivalence · para 2">
+<p><span class="math display">\[
+\mathbf{S}(\mathbf{S}^\top \mathbf{W}_\lambda^{-1} \mathbf{S})^{-1} \mathbf{S}^\top \mathbf{W}_\lambda^{-1}
+= \mathbf{I}_n - \mathbf{W}_\lambda \mathbf{U}^\top (\mathbf{U} \mathbf{W}_\lambda \mathbf{U}^\top)^{-1} \mathbf{U}.
+\]</span></p>
+</div>
+<div id="rv-f4c698" class="rv-block" data-rv-label="Dual Null-Space Equivalence · para 3">
+<p>To verify this identity directly, observe that left-multiplying the right-hand side by <span class="math inline">\(\mathbf{U}\)</span> yields <span class="math inline">\(\mathbf{U} - (\mathbf{U}\mathbf{W}_\lambda\mathbf{U}^\top)(\mathbf{U}\mathbf{W}_\lambda\mathbf{U}^\top)^{-1}\mathbf{U} = \mathbf{0}\)</span>, confirming that the output lies strictly in <span class="math inline">\(\ker(\mathbf{U}) = \text{col}(\mathbf{S})\)</span>. By coupling an exponentially weighted forgetting factor with ridge-penalized reconciliation weights, regime-switching autoregressive dynamics during abrupt macroeconomic regime transitions accelerates convergence when the number of bottom-level series exceeds sample length.</p>
+</div>
+<div id="rv-23aec4" class="rv-block" data-rv-label="Dual Null-Space Equivalence · para 4">
+<p>Moreover, for any coherent vector <span class="math inline">\(\mathbf{y} = \mathbf{S}\mathbf{b}\)</span>, we have <span class="math inline">\(\mathbf{U}\mathbf{y} = \mathbf{0}\)</span>, so the right-hand side acts as the identity on <span class="math inline">\(\text{col}(\mathbf{S})\)</span> and therefore satisfies the unbiasedness constraint <span class="math inline">\(\mathbf{P}\mathbf{S} = \mathbf{S}\)</span>. Through a block-coordinate optimization scheme that alternates between local filtering and global aggregation, hierarchical time series reconciliation in multi-echelon retail inventory systems outperforms unconstrained base forecasts most clearly at intermediate horizons.</p>
+</div>
+<div id="rv-3cee5f" class="rv-block" data-rv-label="Dual Null-Space Equivalence · para 5">
+<p>Finally, <span class="math inline">\(\mathbf{W}_\lambda^{-1}(\mathbf{I}_n - \mathbf{P}) = \mathbf{U}^\top(\mathbf{U}\mathbf{W}_\lambda\mathbf{U}^\top)^{-1}\mathbf{U}\)</span> is symmetric and orthogonal to <span class="math inline">\(\mathbf{S}\)</span>, establishing that <span class="math inline">\(\mathbf{P}\)</span> is the unique <span class="math inline">\(\mathbf{W}_\lambda^{-1}\)</span>-orthogonal projection onto <span class="math inline">\(\text{col}(\mathbf{S})\)</span>. When marginal predictive densities are transformed via probability integral transforms prior to reconciliation, ensemble density combination across nested administrative reporting hierarchies balances bias and variance adaptively as hierarchy depth increases.</p>
+</div>
+</section>
+<section id="hyperparameter-grid-and-software-environment" class="level3" data-number="11.2">
+<h3 data-number="11.2" class="anchored" data-anchor-id="hyperparameter-grid-and-software-environment"><span class="header-section-number">11.2</span> <span id="rv-5e0a7d" class="rv-block rv-heading" data-rv-label="Hyperparameter Grid and Software Environment">Hyperparameter Grid and Software Environment</span></h3>
+<div id="rv-8a4826" class="rv-block" data-rv-label="Hyperparameter Grid and Software Environment · para 1">
+<div id="tbl-hyperparams" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hyperparams-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;9: Default hyperparameters and sensitivity search grid
+</figcaption>
+<div aria-describedby="tbl-hyperparams-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Parameter</th>
+<th>Default Value</th>
+<th>Search Grid / Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Covariance Shrinkage</td>
+<td><span class="math inline">\(\lambda\)</span></td>
+<td>Analytic Ledoit-Wolf</td>
+<td><span class="math inline">\([0, 0.1, 0.2, 0.5, 0.8, 1.0]\)</span></td>
+</tr>
+<tr class="even">
+<td>Residual Forgetting</td>
+<td>Half-life <span class="math inline">\(\tau\)</span></td>
+<td><span class="math inline">\(\infty\)</span> (26 under breaks)</td>
+<td><span class="math inline">\(\{13, 26, 52, \infty\}\)</span></td>
+</tr>
+<tr class="odd">
+<td>Block Bootstrap</td>
+<td>Block length <span class="math inline">\(L\)</span></td>
+<td><span class="math inline">\(4\)</span></td>
+<td><span class="math inline">\(\{1, 2, 4, 6, 8\}\)</span></td>
+</tr>
+<tr class="even">
+<td>Simulation Size</td>
+<td>Paths <span class="math inline">\(B\)</span></td>
+<td><span class="math inline">\(2{,}000\)</span></td>
+<td>Fixed RNG seed <code>20261203</code></td>
+</tr>
+<tr class="odd">
+<td>Solver</td>
+<td>Formulation</td>
+<td>Dual null-space</td>
+<td>Automatic switch when <span class="math inline">\(n_a &lt; m\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># End-to-end reproducible simulation check</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">20261203</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>n_bot <span class="ot">&lt;-</span> <span class="dv">20</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>S <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">rep</span>(<span class="dv">1</span>, n_bot), <span class="fu">diag</span>(n_bot))</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>T_len <span class="ot">&lt;-</span> <span class="dv">120</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>eps <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(T_len <span class="sc">*</span> <span class="fu">nrow</span>(S)), <span class="at">nrow =</span> T_len)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>W_hat <span class="ot">&lt;-</span> <span class="fu">crossprod</span>(eps) <span class="sc">/</span> T_len</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>lambda <span class="ot">&lt;-</span> <span class="fl">0.25</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>W_shrunk <span class="ot">&lt;-</span> (<span class="dv">1</span> <span class="sc">-</span> lambda) <span class="sc">*</span> W_hat <span class="sc">+</span> lambda <span class="sc">*</span> <span class="fu">diag</span>(<span class="fu">diag</span>(W_hat))</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>base_fc <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="fu">nrow</span>(S), <span class="at">mean =</span> <span class="dv">10</span>, <span class="at">sd =</span> <span class="dv">2</span>)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>reconciled <span class="ot">&lt;-</span> <span class="fu">reconcile_dual</span>(base_fc, S, W_shrunk)</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">abs</span>(reconciled[<span class="dv">1</span>] <span class="sc">-</span> <span class="fu">sum</span>(reconciled[<span class="sc">-</span><span class="dv">1</span>])) <span class="sc">&lt;</span> <span class="fl">1e-10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="rv-b39fec" class="rv-block" data-rv-label="Hyperparameter Grid and Software Environment · para 2">
+<p>Table <a href="#tbl-hyperparams" class="quarto-xref">Table&nbsp;9</a> records all default settings used across the benchmark experiments so that independent reviewers can replicate every table without ambiguity. By projecting base forecast vectors onto the coherent linear subspace using a shrunk residual covariance estimator, regularized state-space estimation across high-frequency hydrological catchments reduces out-of-sample scaled error without inflating prediction interval width. At longer forecast horizons, cross-temporal coherence projection across seasonal peak-load intervals maintains nominal empirical coverage even when exogenous covariates are lagged.</p>
+</div>
+<div id="rv-b2b5c0" class="rv-block" data-rv-label="Hyperparameter Grid and Software Environment · para 3">
+<p>All experiments were executed in R 4.4 with fixed pseudo-random seeds and deterministic BLAS thread counts to guarantee bit-for-bit reproducible covariance projections across platforms. By decomposing forecast revisions into structural trend, periodic seasonality, and transient shock components, bayesian dynamic linear modeling across nested administrative reporting hierarchies yields interpretable attribution weights for downstream operational planners.</p>
+</div>
+<div id="rv-e06ee5" class="rv-block" data-rv-label="Hyperparameter Grid and Software Environment · para 4">
+<p>Readers reviewing this example manuscript in Quarto can scroll smoothly across all sections above to verify section-scoped comment cards, multi-reviewer filtering, and submission locking. Through cross-validated shrinkage toward a diagonal variance target in high-dimensional hierarchies, hierarchical time series reconciliation when historical archives contain missing telemetry yields interpretable attribution weights for downstream operational planners.</p>
+</div>
+</section>
 </section>
 
 </main>
