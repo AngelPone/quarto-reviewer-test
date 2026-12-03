@@ -423,6 +423,7 @@
   var reviews = null;
   var reviewsLoading = false;
   var bodiesFetchedFromGh = false;
+  var reviewsFromGitHub = false;
 
   // Extracts `[¶ Label](...#rv-id)` blockquotes from legacy single-editor reviews for View mode.
   function parseLegacyViewComments(raw) {
@@ -520,7 +521,10 @@
       setReviewsData(config.reviews, config.reviews.length);
       return;
     }
-    if (!config.service || !window.fetch) return;
+    if (!config.service || !window.fetch) {
+      maybeHydrateBodiesFromGitHub();
+      return;
+    }
     reviewsLoading = true;
     if (isView()) renderViewPanel();
     var q = "?repo=" + encodeURIComponent(repoName()) + "&file=" + encodeURIComponent(paper().file || "")
@@ -529,26 +533,34 @@
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (j) {
         reviewsLoading = false;
-        setReviewsData(j.reviewers || [], Number(j.count) || 0);
+        if (!reviewsFromGitHub) {
+          setReviewsData(j.reviewers || [], Number(j.count) || 0);
+        }
         maybeHydrateBodiesFromGitHub();
       })
       .catch(function (e) {
         reviewsLoading = false;
-        if (isView()) renderViewPanel();
         if (window.console) console.info("quarto-opr: no review index", e);
+        if (!maybeHydrateBodiesFromGitHub() && isView()) renderViewPanel();
       });
   }
 
-  // If the deployed worker hasn't been updated to include `body` yet and the user
-  // is signed in, hydrate full review bodies directly via GitHub GraphQL.
+  // When signed in, fetch all paper reviews directly from GitHub Discussions if the
+  // worker index failed, returned 0 reviews (stale cache / unconfigured worker), or
+  // omitted full review bodies.
   var QUERY_ALL_DISCUSSIONS = "query($o:String!,$n:String!){repository(owner:$o,name:$n){discussionCategories(first:50){nodes{id name slug}}}}";
   var QUERY_CAT_DISCUSSIONS = "query($o:String!,$n:String!,$c:ID!){repository(owner:$o,name:$n){discussions(first:100,categoryId:$c,orderBy:{field:UPDATED_AT,direction:DESC}){nodes{number url createdAt updatedAt body comments{totalCount} author{login avatarUrl}}}}}";
 
   function maybeHydrateBodiesFromGitHub() {
-    if (bodiesFetchedFromGh || !signedIn() || !reviews || !reviews.reviewers.length) return;
-    var needsBody = reviews.reviewers.some(function (r) { return !r.hasBody; });
-    if (!needsBody) return;
+    if (bodiesFetchedFromGh || !signedIn()) return false;
+    var empty = !reviews || !reviews.reviewers.length;
+    var needsBody = !empty && reviews.reviewers.some(function (r) { return !r.hasBody; });
+    if (!empty && !needsBody) return false;
     bodiesFetchedFromGh = true;
+    if (empty) {
+      reviewsLoading = true;
+      if (isView()) renderViewPanel();
+    }
     var parts = repoName().split("/");
     var want = category().toLowerCase();
     gql(QUERY_ALL_DISCUSSIONS, { o: parts[0], n: parts[1] })
@@ -559,7 +571,11 @@
         return gql(QUERY_CAT_DISCUSSIONS, { o: parts[0], n: parts[1], c: cat.id });
       })
       .then(function (res) {
-        if (!res || !res.repository || !res.repository.discussions) return;
+        reviewsLoading = false;
+        if (!res || !res.repository || !res.repository.discussions) {
+          if (isView()) renderViewPanel();
+          return;
+        }
         var seen = {};
         var hydrated = [];
         (res.repository.discussions.nodes || []).forEach(function (n) {
@@ -583,9 +599,19 @@
             body: n.body || "",
           });
         });
-        if (hydrated.length) setReviewsData(hydrated, hydrated.length);
+        if (hydrated.length) {
+          reviewsFromGitHub = true;
+          setReviewsData(hydrated, hydrated.length);
+        } else if (isView()) {
+          renderViewPanel();
+        }
       })
-      .catch(function () { /* keep summary cards from worker */ });
+      .catch(function (e) {
+        reviewsLoading = false;
+        if (e && e.signin) return lostAuth();
+        if (isView()) renderViewPanel();
+      });
+    return true;
   }
 
   function addMyReview(disc, values) {
@@ -613,6 +639,11 @@
     else list.unshift(entry);
     reviews = { count: list.length, reviewers: list };
     showReviews();
+    if (isView()) {
+      detachBlocks();
+      attachViewBlocks();
+      renderViewPanel();
+    }
     updateModeCounts();
     updateEdgeToggle();
   }
@@ -1488,6 +1519,7 @@
         viewUI = buildViewUI();
         panelChrome.viewHost.appendChild(viewUI.shell);
       }
+      maybeHydrateBodiesFromGitHub();
       renderViewPanel();
     } else if (isWrite()) {
       if (!form) {
@@ -2929,7 +2961,7 @@
     searching = true;
     updateStatus();
     var want = category().toLowerCase();
-    gql(QUERY_SEARCH, { q: "repo:" + repoName() + " author:" + login + " in:body quarto-opr" })
+    gql(QUERY_SEARCH, { q: "repo:" + repoName() + " author:" + login })
       .then(function (res) {
         var remembered = myDiscussion();
         var found = ((res.search && res.search.nodes) || []).filter(function (n) {
@@ -2970,6 +3002,7 @@
     var values = valuesEmpty(local) ? posted : local;
     writeDraft(values, { discussion: disc, posted: posted });
     reviewLocked = sameValues(values, posted);
+    addMyReview(disc, posted);
     if (form && !submitting) fillForm(readDraft());
   }
 
@@ -3196,7 +3229,7 @@
     ensureEdgeToggle();
     fetchReviews();
     signingIn.then(function (fresh) {
-      if (fresh) maybeHydrateBodiesFromGitHub();
+      if (signedIn()) maybeHydrateBodiesFromGitHub();
       var startMode = initialMode(fresh || !!signInError);
       if (startMode !== "hidden") setMode(startMode, fresh || !!signInError);
     });
