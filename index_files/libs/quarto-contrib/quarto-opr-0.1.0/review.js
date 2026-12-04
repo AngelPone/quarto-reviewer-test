@@ -46,16 +46,6 @@
     viewContinueCta: "Continue your draft",
     viewPassageTitle: "View {n} review comment on “{label}”||View {n} review comments on “{label}”",
     viewPassageHelp: "Press Enter to open the review comments for this passage in the sidebar.",
-    scopeInView: "This section",
-    scopeAll: "All",
-    scopeShowing: "{section} · {visible} of {total}",
-    scopeShowingAll: "All sections · {total}",
-    cueAbove: "↑ {n} in earlier sections",
-    cueBelow: "↓ {n} in later sections",
-    inViewEmptyTitle: "No comments in “{section}”",
-    inViewEmptyBody: "Scroll to another section or switch to All to see every comment.",
-    inViewShowAll: "Show all comments",
-    sectionFallback: "Document",
     tabComments: "Comments",
     tabSummary: "Summary",
     tabPreview: "Preview",
@@ -85,6 +75,9 @@
     coiCheck: "I have competing interests to declare",
     coiLabel: "Competing interests",
     coiHint: "Describe any financial, professional or personal relationship relevant to this paper.",
+    anonCheck: "Submit anonymously",
+    anonHint: "Posted via the OPR bot with a non-decryptable anonymous ID. Sign in again on any device to edit.",
+    anonLockedHint: "Submitted anonymously as #{n}. Updates remain anonymous.",
     reviewLabel: "Overall summary",
     write: "Write",
     preview: "Preview",
@@ -101,6 +94,8 @@
     previewLocalNote: "Local preview. Sign in to preview with GitHub Markdown rendering.",
     previewNoRec: "Not selected",
     previewNoCoi: "None declared",
+    previewIdentity: "Identity",
+    previewAnon: "Anonymous (non-decryptable ID)",
     errRec: "Choose a recommendation.",
     errCoi: "Describe your competing interests, or untick the box.",
     errShort: "Your review is too short: write at least {min} characters across your summary and comments ({n} so far).",
@@ -108,12 +103,16 @@
     update: "Update review #{n}",
     submitting: "Posting…",
     submitNote: "Posted publicly under your GitHub account in {repo}. Draft saved in this browser.",
+    submitNoteAnon: "Posted anonymously via the OPR bot in {repo}. Draft saved in this browser.",
     discard: "Discard draft",
     discardConfirm: "Discard your draft review and all comment cards? This cannot be undone.",
     discardChanges: "Discard changes",
     discardChangesConfirm: "Discard your unsaved changes and go back to review #{n}?",
     submitted: "Review posted",
-    editReview: "Edit",
+    submittedAnon: "Anonymous review posted",
+    submittedThanks: "Thanks {login}",
+    submittedBody: "Your review is {discussion} on GitHub.",
+    updatedBody: "Your review {discussion} is updated.",
     viewOnGitHub: "View on GitHub",
     done: "Done",
     signIn: "Sign in with GitHub",
@@ -135,6 +134,11 @@
     errNoCategory: "{repo} has no “{category}” discussion category (available: {available}).",
     errNone: "none",
     errGone: "Your earlier review #{n} was not found on GitHub. Submit again to post a new one.",
+    errAnonNoService: "Anonymous reviews require a configured review service worker.",
+    errAnonPass: "Could not obtain an anonymous review pass from sign-in. Sign in again or ask the site maintainer to enable anonymous passes.",
+    errAnonDisabled: "Anonymous reviews are turned off for {repo}.",
+    errAnonStale: "Your anonymous review was updated elsewhere. Reload the page to edit the latest version.",
+    errAnonConflict: "Your previous anonymous review discussion is locked or no longer editable on GitHub.",
     errFailed: "Your review could not be posted: {message}",
   };
 
@@ -209,8 +213,7 @@
   var ICON_COMMENT = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
   var ICON_DOC = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="m9 15 2 2 4-4"/></svg>';
   var ICON_EXTERNAL = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
-  var ICON_MERGE = '<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"/></svg>';
-  var ICON_EDIT = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>';
+  var ICON_ANON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path d="m3 3 18 18"/></svg>';
 
   function icon(svg) {
     var s = document.createElement("span");
@@ -274,7 +277,6 @@
 
     document.body.classList.toggle("rv-sidebar-open", isSidebarOpen());
     document.body.classList.toggle("rv-review-on", isWrite());
-    document.body.classList.toggle("rv-write-locked", isWrite() && reviewLocked);
     document.body.classList.toggle("rv-view-on", isView());
 
     detachBlocks();
@@ -419,11 +421,26 @@
     return el("img", { class: cls, src: "https://github.com/" + encodeURIComponent(login) + ".png?size=" + size * 2, alt: "", width: String(size), height: String(size) });
   }
 
+  function avatarForReviewer(cls, size, r) {
+    if (r && r.anonymous) {
+      var badge = el("span", { class: (cls ? cls + " " : "") + "rv-anon-avatar", "aria-hidden": "true" }, [icon(ICON_ANON)]);
+      badge.style.width = size + "px";
+      badge.style.height = size + "px";
+      return badge;
+    }
+    return avatar(cls, size, r && r.login, r && r.avatar);
+  }
+
+  function reviewerDisplayName(r) {
+    if (!r) return "";
+    if (r.anonymous) return r.login || "Anonymous";
+    return "@" + r.login;
+  }
+
   // ---- Submitted Reviews Index & Multi-User Normalization ---------------------
   var reviews = null;
   var reviewsLoading = false;
   var bodiesFetchedFromGh = false;
-  var reviewsFromGitHub = false;
 
   // Extracts `[¶ Label](...#rv-id)` blockquotes from legacy single-editor reviews for View mode.
   function parseLegacyViewComments(raw) {
@@ -471,6 +488,12 @@
     var hasBody = typeof r.body === "string" && r.body.trim().length > 0;
     var parsed = hasBody ? parseBody(r.body) : { meta: null, text: "", comments: [] };
     var meta = parsed.meta || {};
+    var anonymous = !!r.anonymous || !!(meta && meta.anonymous);
+    var anonTag = r.anonTag || (meta && typeof meta.anonId === "string" ? meta.anonId.slice(0, 8) : "");
+    var login = String(r.login || (anonymous ? ("Anonymous" + (anonTag ? " (" + anonTag + ")" : "")) : ""));
+    var reviewerKey = String(r.reviewerKey || (anonymous
+      ? "anon:" + ((meta && meta.anonId) || anonTag || login)
+      : "user:" + login.toLowerCase()));
     var rec = RECS.indexOf(r.recommendation) !== -1
       ? r.recommendation
       : (RECS.indexOf(meta.recommendation) !== -1 ? meta.recommendation : "");
@@ -481,8 +504,11 @@
       ? parsed.comments
       : (hasBody ? parseLegacyViewComments(parsed.text) : []);
     return {
-      login: String(r.login || ""),
-      avatar: r.avatar || "",
+      login: login,
+      anonymous: anonymous,
+      anonTag: anonTag,
+      reviewerKey: reviewerKey,
+      avatar: anonymous ? "" : (r.avatar || ""),
       url: r.url || "",
       number: Number(r.number) || null,
       recommendation: rec,
@@ -500,7 +526,7 @@
 
   function setReviewsData(list, count) {
     var normalized = (Array.isArray(list) ? list : [])
-      .filter(function (r) { return r && r.login; })
+      .filter(function (r) { return r && (r.login || r.anonymous); })
       .map(normalizeSubmittedReview);
     reviews = {
       count: typeof count === "number" ? Math.max(count, normalized.length) : normalized.length,
@@ -521,10 +547,7 @@
       setReviewsData(config.reviews, config.reviews.length);
       return;
     }
-    if (!config.service || !window.fetch) {
-      maybeHydrateBodiesFromGitHub();
-      return;
-    }
+    if (!config.service || !window.fetch) return;
     reviewsLoading = true;
     if (isView()) renderViewPanel();
     var q = "?repo=" + encodeURIComponent(repoName()) + "&file=" + encodeURIComponent(paper().file || "")
@@ -533,34 +556,26 @@
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (j) {
         reviewsLoading = false;
-        if (!reviewsFromGitHub) {
-          setReviewsData(j.reviewers || [], Number(j.count) || 0);
-        }
+        setReviewsData(j.reviewers || [], Number(j.count) || 0);
         maybeHydrateBodiesFromGitHub();
       })
       .catch(function (e) {
         reviewsLoading = false;
+        if (isView()) renderViewPanel();
         if (window.console) console.info("quarto-opr: no review index", e);
-        if (!maybeHydrateBodiesFromGitHub() && isView()) renderViewPanel();
       });
   }
 
-  // When signed in, fetch all paper reviews directly from GitHub Discussions if the
-  // worker index failed, returned 0 reviews (stale cache / unconfigured worker), or
-  // omitted full review bodies.
+  // If the deployed worker hasn't been updated to include `body` yet and the user
+  // is signed in, hydrate full review bodies directly via GitHub GraphQL.
   var QUERY_ALL_DISCUSSIONS = "query($o:String!,$n:String!){repository(owner:$o,name:$n){discussionCategories(first:50){nodes{id name slug}}}}";
   var QUERY_CAT_DISCUSSIONS = "query($o:String!,$n:String!,$c:ID!){repository(owner:$o,name:$n){discussions(first:100,categoryId:$c,orderBy:{field:UPDATED_AT,direction:DESC}){nodes{number url createdAt updatedAt body comments{totalCount} author{login avatarUrl}}}}}";
 
   function maybeHydrateBodiesFromGitHub() {
-    if (bodiesFetchedFromGh || !signedIn()) return false;
-    var empty = !reviews || !reviews.reviewers.length;
-    var needsBody = !empty && reviews.reviewers.some(function (r) { return !r.hasBody; });
-    if (!empty && !needsBody) return false;
+    if (bodiesFetchedFromGh || !signedIn() || !reviews || !reviews.reviewers.length) return;
+    var needsBody = reviews.reviewers.some(function (r) { return !r.anonymous && !r.hasBody; });
+    if (!needsBody) return;
     bodiesFetchedFromGh = true;
-    if (empty) {
-      reviewsLoading = true;
-      if (isView()) renderViewPanel();
-    }
     var parts = repoName().split("/");
     var want = category().toLowerCase();
     gql(QUERY_ALL_DISCUSSIONS, { o: parts[0], n: parts[1] })
@@ -571,23 +586,22 @@
         return gql(QUERY_CAT_DISCUSSIONS, { o: parts[0], n: parts[1], c: cat.id });
       })
       .then(function (res) {
-        reviewsLoading = false;
-        if (!res || !res.repository || !res.repository.discussions) {
-          if (isView()) renderViewPanel();
-          return;
-        }
+        if (!res || !res.repository || !res.repository.discussions) return;
+        var existingAnons = (reviews && reviews.reviewers ? reviews.reviewers : []).filter(function (r) { return r.anonymous; });
         var seen = {};
         var hydrated = [];
         (res.repository.discussions.nodes || []).forEach(function (n) {
           if (!n || !n.author || !n.author.login) return;
           var parsed = parseBody(n.body);
-          if (!isThisPaper(parsed.meta)) return;
+          if (!isThisPaper(parsed.meta) || (parsed.meta && parsed.meta.anonymous)) return;
           var key = n.author.login.toLowerCase();
           if (seen[key]) return;
           seen[key] = true;
           hydrated.push({
             login: n.author.login,
             avatar: n.author.avatarUrl,
+            anonymous: false,
+            reviewerKey: "user:" + key,
             url: n.url,
             number: n.number,
             recommendation: parsed.meta.recommendation || null,
@@ -599,41 +613,39 @@
             body: n.body || "",
           });
         });
-        if (hydrated.length) {
-          reviewsFromGitHub = true;
-          setReviewsData(hydrated, hydrated.length);
-        } else if (isView()) {
-          renderViewPanel();
-        }
+        var merged = hydrated.concat(existingAnons);
+        if (merged.length) setReviewsData(merged, merged.length);
       })
-      .catch(function (e) {
-        reviewsLoading = false;
-        if (e && e.signin) return lostAuth();
-        if (isView()) renderViewPanel();
-      });
-    return true;
+      .catch(function () { /* keep summary cards from worker */ });
   }
 
-  function addMyReview(disc, values) {
-    var a = getAuth();
-    if (!a || !a.login) return;
+  function addMyReview(disc, values, workerReview) {
     var list = reviews ? reviews.reviewers.slice() : [];
-    var entry = normalizeSubmittedReview({
-      login: a.login,
-      avatar: "https://github.com/" + encodeURIComponent(a.login) + ".png?size=64",
-      url: disc.url,
-      number: disc.number,
-      recommendation: values ? values.rec : "",
-      coi: values ? !!values.coi : false,
-      coiText: values ? values.coiText : "",
-      version: paper().version || "",
-      updated: new Date().toISOString(),
-      replies: 0,
-      body: values ? discussionBody(values) : "",
-    });
+    var entry;
+    if (workerReview) {
+      entry = normalizeSubmittedReview(workerReview);
+    } else {
+      var a = getAuth();
+      if (!a || !a.login) return;
+      entry = normalizeSubmittedReview({
+        login: a.login,
+        avatar: "https://github.com/" + encodeURIComponent(a.login) + ".png?size=64",
+        anonymous: false,
+        reviewerKey: "user:" + a.login.toLowerCase(),
+        url: disc.url,
+        number: disc.number,
+        recommendation: values ? values.rec : "",
+        coi: values ? !!values.coi : false,
+        coiText: values ? values.coiText : "",
+        version: paper().version || "",
+        updated: new Date().toISOString(),
+        replies: 0,
+        body: values ? discussionBody(values) : "",
+      });
+    }
     var idx = -1;
     for (var i = 0; i < list.length; i++) {
-      if (list[i].login.toLowerCase() === a.login.toLowerCase()) { idx = i; break; }
+      if (list[i].reviewerKey === entry.reviewerKey) { idx = i; break; }
     }
     if (idx !== -1) list[idx] = entry;
     else list.unshift(entry);
@@ -656,13 +668,14 @@
     var names = [];
     shown.forEach(function (r, i) {
       if (i > 0) names.push(i === shown.length - 1 && !others ? " " + S.and + " " : ", ");
-      names.push(r.url ? el("a", { href: r.url }, ["@" + r.login]) : "@" + r.login);
+      var label = reviewerDisplayName(r);
+      names.push(r.url ? el("a", { href: r.url }, [label]) : label);
     });
     if (others) names.push(" " + S.and + " " + fill(S.andOthers, { n: others }));
     var parts = String(S.reviewedBy).split("{names}");
     var text = [parts[0]].concat(names, parts.length > 1 ? [parts[1]] : []);
     var faces = list.slice(0, 5).map(function (r) {
-      return avatar("", 30, r.login, r.avatar);
+      return avatarForReviewer("", 30, r);
     });
     if (reviews.count > faces.length) faces.push(el("span", { class: "rv-banner-more" }, ["+" + (reviews.count - faces.length)]));
     document.querySelectorAll(".rv-banner").forEach(function (b) {
@@ -824,11 +837,16 @@
         });
       })
       .then(function (u) {
-        save(authKey(), {
+        var authData = {
           token: t.access_token,
           expires: Date.now() + (Number(t.expires_in) || 8 * 3600) * 1000,
           login: (u && u.login) || "",
-        });
+        };
+        if (typeof t.anon_pass === "string" && t.anon_pass) {
+          authData.anonPass = t.anon_pass;
+          authData.anonPassExpires = Number(t.anon_pass_expires) || authData.expires;
+        }
+        save(authKey(), authData);
         authLost = false;
         return true;
       })
@@ -837,13 +855,11 @@
 
   function signOut() {
     save(authKey(), null);
-    reviewLocked = false;
     setMode("hidden");
   }
 
   function lostAuth() {
     save(authKey(), null);
-    reviewLocked = false;
     authLost = true;
     updateBanner();
     if (isSidebarOpen()) renderPanel();
@@ -852,6 +868,38 @@
   function ensureToken() {
     var a = getAuth();
     return a ? Promise.resolve(a.token) : Promise.reject({ signin: true });
+  }
+
+  // Obtains a signed `anon_pass` from the trusted `signin:` service so `service:`
+  // never receives the reviewer's GitHub OAuth token, user ID, or login.
+  function ensureAnonPass() {
+    var a = getAuth();
+    if (!a) return Promise.reject({ signin: true });
+    if (a.anonPass && (!a.anonPassExpires || a.anonPassExpires - Date.now() > EXPIRY_MARGIN)) {
+      return Promise.resolve(a.anonPass);
+    }
+    if (!config.signin || !config.repoId) {
+      return Promise.reject({ kind: "anonPass" });
+    }
+    return fetch(signinUrl("/anon/pass"), {
+      method: "POST",
+      headers: { Authorization: "Bearer " + a.token, "Content-Type": "application/json" },
+      body: JSON.stringify({ repo: repoName(), repoId: config.repoId }),
+    })
+      .catch(function () { throw { network: true }; })
+      .then(function (r) {
+        if (r.status === 401) throw { signin: true };
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          if (!r.ok || !j.anon_pass) {
+            if (j && j.error === "anonymous_not_allowed") throw { kind: "anonDisabled" };
+            throw { kind: "anonPass", message: j && j.message };
+          }
+          a.anonPass = String(j.anon_pass);
+          a.anonPassExpires = Number(j.expires) || a.expires;
+          save(authKey(), a);
+          return a.anonPass;
+        });
+      });
   }
 
   function github(url, body) {
@@ -909,7 +957,8 @@
   function draftKey() { return "draft:" + repoName() + ":" + (paper().file || window.location.pathname); }
   function readDraft() {
     var d = load(draftKey(), null);
-    if (!d || typeof d !== "object") return { rec: "", coi: false, coiText: "", text: "", comments: [] };
+    if (!d || typeof d !== "object") return { rec: "", coi: false, coiText: "", anonymous: false, text: "", comments: [] };
+    d.anonymous = !!d.anonymous;
     d.comments = normalizeComments(d.comments);
     return d;
   }
@@ -944,20 +993,47 @@
     return disc;
   }
 
+  function myAnonDiscussion(d) {
+    d = d || readDraft();
+    var disc = d.anonDiscussion;
+    if (!disc || !disc.id) return null;
+    if (disc.login && myLogin() && disc.login.toLowerCase() !== myLogin().toLowerCase()) return null;
+    return disc;
+  }
+
+  function activeDiscussion(d, isAnon) {
+    d = d || readDraft();
+    var anon = typeof isAnon === "boolean" ? isAnon : !!d.anonymous;
+    return anon ? myAnonDiscussion(d) : myDiscussion(d);
+  }
+
+  function activePosted(d, isAnon) {
+    d = d || readDraft();
+    var anon = typeof isAnon === "boolean" ? isAnon : !!d.anonymous;
+    return anon ? (d.anonPosted || null) : (d.posted || null);
+  }
+
   function writeDraft(values, meta) {
     var old = readDraft();
-    meta = meta || { discussion: old.discussion || null, posted: old.posted || null };
+    meta = meta || {};
+    var disc = "discussion" in meta ? meta.discussion : (old.discussion || null);
+    var posted = "posted" in meta ? meta.posted : (old.posted || null);
+    var anonDisc = "anonDiscussion" in meta ? meta.anonDiscussion : (old.anonDiscussion || null);
+    var anonPosted = "anonPosted" in meta ? meta.anonPosted : (old.anonPosted || null);
     var d = {
       rec: values.rec || "",
       coi: !!values.coi,
       coiText: values.coiText || "",
+      anonymous: !!values.anonymous,
       text: values.text || "",
       comments: normalizeComments(values.comments),
-      discussion: meta.discussion || null,
-      posted: meta.posted || null,
+      discussion: disc,
+      posted: posted,
+      anonDiscussion: anonDisc,
+      anonPosted: anonPosted,
     };
     var hasAnyCard = d.comments.length > 0;
-    var ok = save(draftKey(), valuesEmpty(d) && !hasAnyCard && !d.discussion ? null : d);
+    var ok = save(draftKey(), valuesEmpty(d) && !hasAnyCard && !d.discussion && !d.anonDiscussion ? null : d);
     if (form) form.storage.hidden = ok;
   }
 
@@ -1067,10 +1143,10 @@
     });
   }
 
-  function groupedPassages(filterLogin) {
+  function groupedPassages(filterKey) {
     var list = (reviews && reviews.reviewers) || [];
-    var filtered = filterLogin
-      ? list.filter(function (r) { return r.login.toLowerCase() === filterLogin.toLowerCase(); })
+    var filtered = filterKey
+      ? list.filter(function (r) { return r.reviewerKey === filterKey; })
       : list;
     var byBlock = {};
     var groups = [];
@@ -1084,6 +1160,8 @@
         if (!byBlock[c.blockId].quote && c.quote) byBlock[c.blockId].quote = c.quote;
         byBlock[c.blockId].items.push({
           login: r.login,
+          anonymous: r.anonymous,
+          reviewerKey: r.reviewerKey,
           avatar: r.avatar,
           url: r.url,
           recommendation: r.recommendation,
@@ -1133,257 +1211,16 @@
   var panelChrome = null;
   var viewUI = null;
   var viewSubTab = "all"; // "all" | "passages"
-  var viewSubTabChosen = false;
   var viewFilter = null;  // null (all reviewers) | login
-  var sectionOnly = true;
-  var pinnedSectionKey = null;
-  var pinnedSectionTimer = null;
-  var sectionRaf = 0;
   var form = null;
   var panelTab = "comments"; // "comments" | "summary" | "preview"
   var writeLoginRendered = null;
   var commentsState = [];
   var lastRemoved = null;
-  var reviewLocked = false;
+  var resultBox = null;
   var submitting = false;
   var searching = false;
   var searchedFor = null;
-
-  // ---- Current-Section Sync (show reviews belonging to the current section) ---
-  function documentSections() {
-    var out = [];
-    var seen = {};
-    var topBlocks = [];
-    document.querySelectorAll(BLOCKS).forEach(function (b) {
-      if (b.closest(".rv-panel, .rv-banner")) return;
-      var sec = b.closest("section[id]");
-      if (!sec) {
-        topBlocks.push(b);
-        return;
-      }
-      if (seen[sec.id]) return;
-      seen[sec.id] = true;
-      var heading = sec.querySelector(":scope > h1, :scope > h2, :scope > h3, :scope > h4, :scope > h5, :scope > h6");
-      var title = heading ? blockText(heading) : sec.id;
-      out.push({ key: sec.id, title: title, el: sec });
-    });
-    if (topBlocks.length) {
-      out.unshift({ key: "__top__", title: S.sectionFallback, el: topBlocks[0] });
-    }
-    return out;
-  }
-
-  function sectionKeyForBlock(blockId) {
-    var node = document.getElementById(blockId);
-    if (!node) return null;
-    var sec = node.closest("section[id]");
-    return sec ? sec.id : "__top__";
-  }
-
-  function pinSectionForBlock(blockId) {
-    var key = sectionKeyForBlock(blockId);
-    if (!key) return;
-    pinnedSectionKey = key;
-    clearTimeout(pinnedSectionTimer);
-    // Keep pinned across programmatic smooth-scroll until manual scroll clears it.
-    pinnedSectionTimer = setTimeout(function () { pinnedSectionTimer = null; }, 900);
-  }
-
-  function getActiveSection() {
-    var sections = documentSections();
-    if (!sections.length) return { key: "__top__", title: S.sectionFallback, index: 0, order: {} };
-    var order = {};
-    sections.forEach(function (s, idx) { order[s.key] = idx; });
-
-    if (pinnedSectionKey && pinnedSectionKey in order) {
-      var pi = order[pinnedSectionKey];
-      return { key: sections[pi].key, title: sections[pi].title, index: pi, order: order };
-    }
-
-    var vh = window.innerHeight || document.documentElement.clientHeight;
-    var visibleH = (isSheet() && isSidebarOpen() && panel && !panel.hidden)
-      ? Math.max(120, vh - panel.offsetHeight)
-      : vh;
-    var scrollY = window.scrollY || window.pageYOffset || 0;
-    var docH = document.documentElement.scrollHeight || 0;
-
-    // At the top of the document, select the first section; at the bottom, the last.
-    if (scrollY <= 10) {
-      return { key: sections[0].key, title: sections[0].title, index: 0, order: order };
-    }
-    if (scrollY + vh >= docH - 10) {
-      var last = sections.length - 1;
-      return { key: sections[last].key, title: sections[last].title, index: last, order: order };
-    }
-
-    var focalY = Math.min(200, Math.round(visibleH * 0.3));
-    var chosen = 0;
-    for (var i = 0; i < sections.length; i++) {
-      var r = sections[i].el.getBoundingClientRect();
-      if (r.top <= focalY) chosen = i;
-      else break;
-    }
-    return { key: sections[chosen].key, title: sections[chosen].title, index: chosen, order: order };
-  }
-
-  function setSectionOnly(on) {
-    sectionOnly = !!on;
-    syncSectionVisibility();
-  }
-
-  function buildScopeBar() {
-    var countEl = el("span", { class: "rv-scope-count" });
-    var btnSection = el("button", {
-      type: "button",
-      class: "rv-scope-btn",
-      "aria-pressed": "true",
-      onclick: function () { setSectionOnly(true); },
-    }, [S.scopeInView]);
-    var btnAll = el("button", {
-      type: "button",
-      class: "rv-scope-btn",
-      "aria-pressed": "false",
-      onclick: function () { setSectionOnly(false); },
-    }, [S.scopeAll]);
-    var bar = el("div", { class: "rv-scope-bar", hidden: "" }, [
-      countEl,
-      el("div", { class: "rv-scope-toggle", role: "group", "aria-label": S.scopeInView }, [btnSection, btnAll]),
-    ]);
-    bar.countEl = countEl;
-    bar.btnSection = btnSection;
-    bar.btnAll = btnAll;
-    return bar;
-  }
-
-  function buildJumpCue(dir) {
-    var btn = el("button", {
-      type: "button",
-      class: "rv-jump-cue rv-jump-cue-" + dir,
-      hidden: "",
-      onclick: function () {
-        if (!btn.dataset.blockId) return;
-        pinSectionForBlock(btn.dataset.blockId);
-        jumpToBlock(btn.dataset.blockId);
-        syncSectionVisibility();
-      },
-    });
-    return btn;
-  }
-
-  function buildInViewEmpty() {
-    var titleEl = el("p", { class: "rv-empty-title" }, [fill(S.inViewEmptyTitle, { section: S.sectionFallback })]);
-    var box = el("div", { class: "rv-empty rv-empty-inview", hidden: "" }, [
-      titleEl,
-      el("p", { class: "rv-empty-body" }, [S.inViewEmptyBody]),
-      el("button", {
-        type: "button",
-        class: "rv-empty-link",
-        onclick: function () { setSectionOnly(false); },
-      }, [S.inViewShowAll]),
-    ]);
-    box.titleEl = titleEl;
-    return box;
-  }
-
-  function applySectionFilter(cards, activeSec, scopeBar, aboveBtn, belowBtn, emptyInSec) {
-    var total = cards.length;
-    if (!total) {
-      if (scopeBar) scopeBar.hidden = true;
-      if (aboveBtn) aboveBtn.hidden = true;
-      if (belowBtn) belowBtn.hidden = true;
-      if (emptyInSec) emptyInSec.hidden = true;
-      return;
-    }
-
-    var visible = 0;
-    var aboveIds = [];
-    var belowIds = [];
-    var activeEl = document.activeElement;
-
-    for (var i = 0; i < total; i++) {
-      var card = cards[i];
-      var blockId = card.getAttribute("data-rv-block-id");
-      if (!sectionOnly) {
-        card.hidden = false;
-        visible++;
-        continue;
-      }
-      var keepFocused = activeEl && card.contains(activeEl);
-      var bKey = sectionKeyForBlock(blockId);
-      if (bKey === activeSec.key || keepFocused) {
-        card.hidden = false;
-        visible++;
-      } else {
-        card.hidden = true;
-        var bIdx = bKey && (bKey in activeSec.order) ? activeSec.order[bKey] : 1e9;
-        if (bIdx < activeSec.index) aboveIds.push(blockId);
-        else belowIds.push(blockId);
-      }
-    }
-
-    if (scopeBar) {
-      scopeBar.hidden = false;
-      scopeBar.btnSection.setAttribute("aria-pressed", sectionOnly ? "true" : "false");
-      scopeBar.btnAll.setAttribute("aria-pressed", sectionOnly ? "false" : "true");
-      setText(scopeBar.countEl, sectionOnly
-        ? fill(S.scopeShowing, { section: activeSec.title, visible: visible, total: total })
-        : fill(S.scopeShowingAll, { total: total }));
-    }
-    if (aboveBtn) {
-      aboveBtn.hidden = !sectionOnly || !aboveIds.length;
-      if (aboveIds.length) {
-        setText(aboveBtn, fill(S.cueAbove, { n: aboveIds.length }));
-        aboveBtn.dataset.blockId = aboveIds[aboveIds.length - 1];
-      }
-    }
-    if (belowBtn) {
-      belowBtn.hidden = !sectionOnly || !belowIds.length;
-      if (belowIds.length) {
-        setText(belowBtn, fill(S.cueBelow, { n: belowIds.length }));
-        belowBtn.dataset.blockId = belowIds[0];
-      }
-    }
-    if (emptyInSec) {
-      if (emptyInSec.titleEl) setText(emptyInSec.titleEl, fill(S.inViewEmptyTitle, { section: activeSec.title }));
-      emptyInSec.hidden = !sectionOnly || visible > 0;
-    }
-  }
-
-  function syncSectionVisibility() {
-    sectionRaf = 0;
-    if (!isSidebarOpen()) return;
-    var activeSec = getActiveSection();
-    if (isWrite() && form) {
-      var writeCards = form.cards.querySelectorAll(".rv-card[data-rv-block-id]");
-      applySectionFilter(writeCards, activeSec, form.scopeBar, form.aboveCue, form.belowCue, form.inViewEmpty);
-    } else if (isView() && viewUI) {
-      var threadCards = viewUI.passagesCards
-        ? viewUI.passagesCards.querySelectorAll(".rv-thread-card[data-rv-block-id]")
-        : [];
-      applySectionFilter(threadCards, activeSec, viewUI.passagesScopeBar, viewUI.passagesAbove, viewUI.passagesBelow, viewUI.passagesInViewEmpty);
-
-      // In All reviews tab, also sync each reviewer's inline passage notes to the current section.
-      var allNotes = viewUI.allPane.querySelectorAll(".rv-review-note[data-rv-block-id]");
-      if (viewUI.allScopeBar) {
-        applySectionFilter(allNotes, activeSec, viewUI.allScopeBar, null, null, null);
-        viewUI.allPane.querySelectorAll(".rv-review-notes").forEach(function (group) {
-          var anyVisible = Array.prototype.some.call(group.querySelectorAll(".rv-review-note"), function (n) { return !n.hidden; });
-          group.hidden = !anyVisible;
-        });
-      }
-    }
-  }
-
-  function scheduleSectionSync() {
-    if (sectionRaf || !isSidebarOpen()) return;
-    sectionRaf = window.requestAnimationFrame(syncSectionVisibility);
-  }
-
-  window.addEventListener("scroll", function () {
-    if (!pinnedSectionTimer) pinnedSectionKey = null;
-    scheduleSectionSync();
-  }, { passive: true });
-  window.addEventListener("resize", scheduleSectionSync, { passive: true });
 
   function isSheet() { return window.matchMedia(SHEET).matches; }
 
@@ -1470,7 +1307,6 @@
       px = Math.round(Math.max(sheet ? 160 : 320, Math.min(max, px)));
       root.style.setProperty(sheet ? "--rv-sheet-h" : "--rv-panel-w", px + "px");
       h.setAttribute("aria-valuenow", String(px));
-      scheduleSectionSync();
       return px;
     }
     function keep() {
@@ -1519,7 +1355,6 @@
         viewUI = buildViewUI();
         panelChrome.viewHost.appendChild(viewUI.shell);
       }
-      maybeHydrateBodiesFromGitHub();
       renderViewPanel();
     } else if (isWrite()) {
       if (!form) {
@@ -1533,11 +1368,10 @@
         fillForm(readDraft());
       }
       updateAuthNotice();
+      showResultBox();
       if (signedIn()) findExisting();
-      applyLockState();
       updateStatus();
       updateWriteBlockMarkers();
-      syncSectionVisibility();
     }
     updateModeCounts();
   }
@@ -1583,13 +1417,13 @@
     v.tabAll = el("button", {
       type: "button", role: "tab", class: "rv-nav-tab", id: id("vtab"),
       "aria-selected": "true", "aria-controls": allId,
-      onclick: function () { viewSubTabChosen = true; showViewSubTab("all"); },
+      onclick: function () { showViewSubTab("all"); },
     }, [el("span", {}, [S.viewTabAll])]);
 
     v.tabPassages = el("button", {
       type: "button", role: "tab", class: "rv-nav-tab", id: id("vtab"),
       "aria-selected": "false", "aria-controls": passId, tabindex: "-1",
-      onclick: function () { viewSubTabChosen = true; showViewSubTab("passages"); },
+      onclick: function () { showViewSubTab("passages"); },
     }, [el("span", {}, [S.viewTabPassages]), v.passagesCount]);
 
     var tabs = el("div", { class: "rv-tabs rv-panel-tabs rv-panel-tabs-2", role: "tablist", "aria-label": S.modeView }, [v.tabAll, v.tabPassages]);
@@ -1597,7 +1431,6 @@
       if (["ArrowLeft", "ArrowRight", "Home", "End"].indexOf(ev.key) === -1) return;
       ev.preventDefault();
       var next = (ev.key === "ArrowRight" || ev.key === "End") ? "passages" : "all";
-      viewSubTabChosen = true;
       showViewSubTab(next);
       (next === "passages" ? v.tabPassages : v.tabAll).focus();
     });
@@ -1605,27 +1438,8 @@
     v.nav = el("div", { class: "rv-panel-nav" }, [tabs]);
     v.filterBar = el("div", { class: "rv-filter-bar", hidden: "" });
 
-    v.allScopeBar = buildScopeBar();
-    v.allList = el("div", { class: "rv-all-list-host" });
-    v.allPane = el("div", { id: allId, role: "tabpanel", class: "rv-view", "aria-labelledby": v.tabAll.id }, [
-      v.allScopeBar,
-      v.allList,
-    ]);
-
-    v.passagesScopeBar = buildScopeBar();
-    v.passagesAbove = buildJumpCue("above");
-    v.passagesCards = el("div", { class: "rv-cards" });
-    v.passagesInViewEmpty = buildInViewEmpty();
-    v.passagesBelow = buildJumpCue("below");
-    v.passagesEmpty = el("div", { class: "rv-passages-empty-host" });
-    v.passagesPane = el("div", { id: passId, role: "tabpanel", class: "rv-view", "aria-labelledby": v.tabPassages.id, hidden: "" }, [
-      v.passagesScopeBar,
-      v.passagesAbove,
-      v.passagesEmpty,
-      v.passagesInViewEmpty,
-      v.passagesCards,
-      v.passagesBelow,
-    ]);
+    v.allPane = el("div", { id: allId, role: "tabpanel", class: "rv-view", "aria-labelledby": v.tabAll.id });
+    v.passagesPane = el("div", { id: passId, role: "tabpanel", class: "rv-view", "aria-labelledby": v.tabPassages.id, hidden: "" });
 
     v.body = el("div", { class: "rv-panel-body" }, [
       v.allPane,
@@ -1682,7 +1496,6 @@
     viewUI.tabPassages.tabIndex = isPass ? 0 : -1;
     viewUI.allPane.hidden = isPass;
     viewUI.passagesPane.hidden = !isPass;
-    syncSectionVisibility();
   }
 
   function renderFilterBar(list) {
@@ -1705,19 +1518,19 @@
     viewUI.filterBar.appendChild(allBtn);
 
     list.forEach(function (r) {
-      var active = viewFilter && viewFilter.toLowerCase() === r.login.toLowerCase();
+      var active = viewFilter && viewFilter === r.reviewerKey;
       var pill = el("button", {
         type: "button",
         class: "rv-filter-pill",
         "aria-pressed": active ? "true" : "false",
         onclick: function () {
-          viewFilter = active ? null : r.login;
+          viewFilter = active ? null : r.reviewerKey;
           renderViewPanel();
           if (isView()) { detachBlocks(); attachViewBlocks(); }
         },
       }, [
-        avatar("rv-filter-avatar", 18, r.login, r.avatar),
-        el("span", {}, ["@" + r.login]),
+        avatarForReviewer("rv-filter-avatar", 18, r),
+        el("span", {}, [reviewerDisplayName(r)]),
       ]);
       viewUI.filterBar.appendChild(pill);
     });
@@ -1733,12 +1546,13 @@
     var dt = formatDate(r.updated);
     if (dt) metaBits.push(dt);
 
+    var authorLabel = reviewerDisplayName(r);
     var authorNode = r.url
-      ? el("a", { class: "rv-review-author", href: r.url, target: "_blank", rel: "noopener" }, ["@" + r.login])
-      : el("span", { class: "rv-review-author" }, ["@" + r.login]);
+      ? el("a", { class: "rv-review-author", href: r.url, target: "_blank", rel: "noopener" }, [authorLabel])
+      : el("span", { class: "rv-review-author" }, [authorLabel]);
 
     var head = el("div", { class: "rv-review-card-head" }, [
-      avatar("rv-review-avatar", 30, r.login, r.avatar),
+      avatarForReviewer("rv-review-avatar", 30, r),
       el("div", { class: "rv-review-who" }, [
         authorNode,
         metaBits.length ? el("span", { class: "rv-review-date" }, [metaBits.join(" · ")]) : null,
@@ -1829,15 +1643,16 @@
     var itemsList = el("div", { class: "rv-thread-list" }, g.items.map(function (it) {
       var body = el("div", { class: "rv-note-body markdown-body" });
       renderLocalMarkdown(body, it.body, "");
+      var authorLabel = reviewerDisplayName(it);
       var author = it.url
-        ? el("a", { class: "rv-thread-author", href: it.url, target: "_blank", rel: "noopener" }, ["@" + it.login])
-        : el("span", { class: "rv-thread-author" }, ["@" + it.login]);
+        ? el("a", { class: "rv-thread-author", href: it.url, target: "_blank", rel: "noopener" }, [authorLabel])
+        : el("span", { class: "rv-thread-author" }, [authorLabel]);
       var recTag = it.recommendation
         ? el("span", { class: "rv-rec-pill rv-rec-pill-sm", "data-rec": it.recommendation }, [S["rec_" + it.recommendation] || it.recommendation])
         : null;
       return el("div", { class: "rv-thread-item" }, [
         el("div", { class: "rv-thread-item-head" }, [
-          avatar("rv-thread-avatar", 20, it.login, it.avatar),
+          avatarForReviewer("rv-thread-avatar", 20, it),
           author,
           recTag,
         ]),
@@ -1858,30 +1673,27 @@
   function renderViewPanel() {
     if (!viewUI) return;
     var list = (reviews && reviews.reviewers) || [];
-    if (viewFilter && !list.some(function (r) { return r.login.toLowerCase() === viewFilter.toLowerCase(); })) {
+    if (viewFilter && !list.some(function (r) { return r.reviewerKey === viewFilter; })) {
       viewFilter = null;
     }
     renderFilterBar(list);
 
     var filtered = viewFilter
-      ? list.filter(function (r) { return r.login.toLowerCase() === viewFilter.toLowerCase(); })
+      ? list.filter(function (r) { return r.reviewerKey === viewFilter; })
       : list;
     var passages = groupedPassages(viewFilter);
 
     setText(viewUI.passagesCount, passages.length ? String(passages.length) : "");
     viewUI.passagesCount.hidden = !passages.length;
-    if (!viewSubTabChosen) {
-      showViewSubTab(passages.length ? "passages" : "all");
-    }
 
     // Pane 1: All reviews
-    viewUI.allList.textContent = "";
+    viewUI.allPane.textContent = "";
     if (reviewsLoading && !list.length) {
-      viewUI.allList.appendChild(el("div", { class: "rv-empty" }, [
+      viewUI.allPane.appendChild(el("div", { class: "rv-empty" }, [
         el("p", { class: "rv-empty-body" }, [S.viewLoading]),
       ]));
     } else if (!filtered.length) {
-      viewUI.allList.appendChild(el("div", { class: "rv-empty" }, [
+      viewUI.allPane.appendChild(el("div", { class: "rv-empty" }, [
         el("div", { class: "rv-empty-icon", "aria-hidden": "true" }, [icon(ICON_DOC)]),
         el("p", { class: "rv-empty-title" }, [S.viewEmptyTitle]),
         el("p", { class: "rv-empty-body" }, [S.viewEmptyBody]),
@@ -1894,25 +1706,26 @@
     } else {
       var listWrap = el("div", { class: "rv-review-list" });
       filtered.forEach(function (r) { listWrap.appendChild(renderReviewCard(r)); });
-      viewUI.allList.appendChild(listWrap);
+      viewUI.allPane.appendChild(listWrap);
     }
 
     // Pane 2: Grouped by passage
-    viewUI.passagesEmpty.textContent = "";
-    viewUI.passagesCards.textContent = "";
+    viewUI.passagesPane.textContent = "";
     if (!passages.length) {
-      viewUI.passagesEmpty.appendChild(el("div", { class: "rv-empty" }, [
+      viewUI.passagesPane.appendChild(el("div", { class: "rv-empty" }, [
         el("div", { class: "rv-empty-icon", "aria-hidden": "true" }, [icon(ICON_COMMENT)]),
         el("p", { class: "rv-empty-title" }, [S.viewPassagesEmptyTitle]),
         el("p", { class: "rv-empty-body" }, [S.viewPassagesEmptyBody]),
         list.length ? el("button", {
           type: "button",
           class: "rv-empty-link",
-          onclick: function () { viewSubTabChosen = true; showViewSubTab("all"); },
+          onclick: function () { showViewSubTab("all"); },
         }, [S.viewPassagesEmptyAction]) : null,
       ]));
     } else {
-      passages.forEach(function (g) { viewUI.passagesCards.appendChild(renderPassageThreadCard(g)); });
+      var cardsWrap = el("div", { class: "rv-cards" });
+      passages.forEach(function (g) { cardsWrap.appendChild(renderPassageThreadCard(g)); });
+      viewUI.passagesPane.appendChild(cardsWrap);
     }
 
     // Footer breakdown
@@ -1931,21 +1744,17 @@
       var hasDraft = !valuesEmpty(d) || commentsState.length > 0;
       setText(viewUI.footCta, hasDraft ? S.viewContinueCta : S.viewWriteCta);
     }
-    syncSectionVisibility();
   }
 
   function focusPassageThread(blockId) {
     if (!viewUI) return;
-    pinSectionForBlock(blockId);
-    viewSubTabChosen = true;
     showViewSubTab("passages");
-    var card = viewUI.passagesCards.querySelector('.rv-thread-card[data-rv-block-id="' + blockId + '"]');
+    var card = viewUI.passagesPane.querySelector('.rv-thread-card[data-rv-block-id="' + blockId + '"]');
     if (!card && viewFilter) {
       viewFilter = null;
       renderViewPanel();
-      card = viewUI.passagesCards.querySelector('.rv-thread-card[data-rv-block-id="' + blockId + '"]');
+      card = viewUI.passagesPane.querySelector('.rv-thread-card[data-rv-block-id="' + blockId + '"]');
     }
-    syncSectionVisibility();
     if (card) {
       card.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "nearest" });
       card.classList.remove("rv-card-pulse");
@@ -1965,30 +1774,6 @@
     ta.style.height = Math.min(260, Math.max(72, ta.scrollHeight)) + "px";
   }
 
-  function applyLockState() {
-    if (!form) return;
-    var locked = !!reviewLocked;
-    form.form.classList.toggle("rv-form-locked", locked);
-    document.body.classList.toggle("rv-write-locked", isWrite() && locked);
-    if (!submitting) {
-      form.rec.disabled = locked;
-      form.coi.disabled = locked;
-      form.coiText.disabled = locked;
-      form.text.disabled = locked;
-      form.cards.querySelectorAll("textarea.rv-card-input").forEach(function (ta) {
-        ta.disabled = locked;
-      });
-      form.cards.querySelectorAll("button.rv-card-remove").forEach(function (btn) {
-        btn.hidden = locked;
-        btn.disabled = locked;
-      });
-    }
-    if (locked && form.undoBar) {
-      lastRemoved = null;
-      form.undoBar.hidden = true;
-    }
-  }
-
   function renderWriteSubhead() {
     if (!form) return;
     form.subhead.textContent = "";
@@ -1997,9 +1782,7 @@
       ? avatar("rv-write-avatar", 24)
       : el("span", { class: "rv-write-avatar-icon", "aria-hidden": "true" }, [icon(ICON_DOC)]);
     form.subhead.appendChild(lead);
-    form.subhead.appendChild(form.mergeBadge);
     form.subhead.appendChild(form.statusEl);
-    form.subhead.appendChild(form.editBtn);
     if (a) {
       form.subhead.appendChild(el("button", {
         type: "button",
@@ -2012,26 +1795,8 @@
   function buildForm() {
     var f = {};
 
-    // Compact write-mode status strip (avatar + merge badge + status + Edit + Sign out)
-    f.mergeBadge = el("span", { class: "rv-merge-badge", "aria-hidden": "true", hidden: "" }, [icon(ICON_MERGE)]);
+    // Compact write-mode status strip
     f.statusEl = el("span", { class: "rv-panel-status", "aria-live": "polite" });
-    f.editBtn = el("button", {
-      type: "button",
-      class: "rv-write-edit",
-      hidden: "",
-      onclick: function () {
-        reviewLocked = false;
-        applyLockState();
-        updateStatus();
-        if (panelTab === "comments") {
-          var firstTa = form.cards.querySelector(".rv-card:not([hidden]) textarea.rv-card-input")
-            || form.cards.querySelector("textarea.rv-card-input");
-          if (firstTa) firstTa.focus({ preventScroll: true });
-        } else if (panelTab === "summary") {
-          form.text.focus({ preventScroll: true });
-        }
-      },
-    }, [icon(ICON_EDIT), el("span", {}, [S.editReview])]);
     f.subhead = el("div", { class: "rv-write-subhead" });
 
     // Top view switcher (segmented tabs)
@@ -2079,9 +1844,7 @@
       navTabs[next].focus();
     });
 
-    // View 1: Per-paragraph comment cards (scoped to current section by default)
-    f.scopeBar = buildScopeBar();
-    f.aboveCue = buildJumpCue("above");
+    // View 1: Per-paragraph comment cards
     f.undoBar = el("div", { class: "rv-undo", role: "status", hidden: "" });
     f.emptyState = el("div", { class: "rv-empty" }, [
       el("div", { class: "rv-empty-icon", "aria-hidden": "true" }, [icon(ICON_COMMENT)]),
@@ -2093,13 +1856,11 @@
         onclick: function () { showView("summary"); form.rec.focus(); },
       }, [S.commentsEmptyAction]),
     ]);
-    f.inViewEmpty = buildInViewEmpty();
     f.cards = el("div", { class: "rv-cards" });
-    f.belowCue = buildJumpCue("below");
     f.commentsPanel = el("div", {
       id: commentsPaneId, role: "tabpanel", class: "rv-view",
       "aria-labelledby": f.tabComments.id,
-    }, [f.scopeBar, f.aboveCue, f.undoBar, f.emptyState, f.inViewEmpty, f.cards, f.belowCue]);
+    }, [f.undoBar, f.emptyState, f.cards]);
 
     // View 2: Overall summary, recommendation & competing interests
     var recId = id("rec");
@@ -2125,6 +1886,14 @@
       f.coiWrap,
     ]);
 
+    var anonId = id("anon"), anonHintId = id("anon-hint");
+    f.anon = el("input", { type: "checkbox", id: anonId, "aria-describedby": anonHintId });
+    f.anonHint = el("p", { id: anonHintId, class: "rv-field-hint rv-anon-hint" }, [S.anonHint]);
+    var anonField = el("div", { class: "rv-field rv-anon", hidden: !config.service ? "" : null }, [
+      el("label", { for: anonId, class: "rv-check" }, [f.anon, el("span", {}, [S.anonCheck])]),
+      f.anonHint,
+    ]);
+
     var textId = id("text"), hintId = id("hint");
     f.text = el("textarea", {
       id: textId, class: "form-control rv-text", rows: "8",
@@ -2141,7 +1910,7 @@
     f.summaryPanel = el("div", {
       id: summaryPaneId, role: "tabpanel", class: "rv-view",
       "aria-labelledby": f.tabSummary.id, hidden: "",
-    }, [recField, coiField, summaryField]);
+    }, [recField, coiField, anonField, summaryField]);
 
     // View 3: Full compiled preview
     f.previewMeta = el("div", { class: "rv-preview-meta" });
@@ -2166,9 +1935,11 @@
       "aria-labelledby": f.tabPreview.id, tabindex: "0", hidden: "",
     }, [f.previewMeta, f.preview]);
 
+    f.result = el("div", { class: "rv-panel-result" });
     f.authAlert = el("p", { class: "rv-error", role: "alert", hidden: "" });
     f.announce = el("p", { class: "rv-sr-only", "aria-live": "polite" });
     f.body = el("div", { class: "rv-panel-body" }, [
+      f.result,
       f.authAlert,
       f.commentsPanel,
       f.summaryPanel,
@@ -2188,27 +1959,15 @@
       hidden: "",
       onclick: signIn,
     }, [icon(ICON_GITHUB), el("span", {}, [S.signInSubmit])]);
-    f.viewGhBtn = el("a", {
-      class: "rv-tray-submit rv-foot-view-gh",
-      href: "#",
-      target: "_blank",
-      rel: "noopener",
-    }, [icon(ICON_GITHUB), el("span", {}, [S.viewOnGitHub])]);
-    f.doneBtn = el("button", {
-      type: "button",
-      class: "rv-tray-quiet rv-foot-done",
-      onclick: function () { setMode("hidden"); },
-    }, [S.done]);
-    f.submittedActions = el("div", { class: "rv-foot-actions-row", hidden: "" }, [f.viewGhBtn, f.doneBtn]);
     f.discard = el("button", { type: "button", class: "rv-tray-link", onclick: discardDraft }, [S.discard]);
 
+    f.submitNoteEl = el("span", {}, [fill(S.submitNote, { repo: repoName() })]);
     var foot = el("div", { class: "rv-tray-foot rv-panel-foot" }, [
       el("div", { class: "rv-foot-stats" }, [f.count]),
       f.error,
       f.submit,
       f.signInBtn,
-      f.submittedActions,
-      el("div", { class: "rv-tray-note" }, [el("span", {}, [fill(S.submitNote, { repo: repoName() })]), f.discard]),
+      el("div", { class: "rv-tray-note" }, [f.submitNoteEl, f.discard]),
       f.storage,
     ]);
 
@@ -2253,8 +2012,10 @@
   function updateStatus() {
     if (!form) return;
     var d = readDraft();
-    var disc = myDiscussion(d);
     var v = formValues();
+    var isAnon = !!v.anonymous;
+    var disc = activeDiscussion(d, isAnon);
+    var posted = activePosted(d, isAnon);
     var isAuthed = signedIn();
     var commentCount = commentsState.length;
     var filledComments = nonEmptyComments(v).length;
@@ -2265,11 +2026,16 @@
     } else if (searching && !disc) {
       s = S.statusSearching;
     } else if (disc) {
-      s = fill(sameValues(v, d.posted) ? S.statusSubmitted : S.statusUnsaved, { n: disc.number });
+      s = fill(sameValues(v, posted) ? S.statusSubmitted : S.statusUnsaved, { n: disc.number });
     } else {
       s = valuesEmpty(v) && !commentCount ? S.statusNew : S.statusDraft;
     }
     setText(form.statusEl, s);
+    setText(form.submitNoteEl, fill(isAnon ? S.submitNoteAnon : S.submitNote, { repo: repoName() }));
+    if (form.anonHint) {
+      var anonDisc = myAnonDiscussion(d);
+      setText(form.anonHint, isAnon && anonDisc ? fill(S.anonLockedHint, { n: anonDisc.number }) : S.anonHint);
+    }
 
     setText(form.tabCommentsCount, commentCount ? String(commentCount) : "");
     form.tabCommentsCount.hidden = !commentCount;
@@ -2285,30 +2051,20 @@
     form.count.classList.toggle("rv-count-short", chars < min);
 
     if (!submitting) {
-      var showLockedActions = isAuthed && reviewLocked && !!disc;
-      form.mergeBadge.hidden = !showLockedActions;
-      form.editBtn.hidden = !showLockedActions;
-      if (showLockedActions) {
-        form.submit.hidden = true;
-        form.signInBtn.hidden = true;
-        form.submittedActions.hidden = false;
-        form.viewGhBtn.setAttribute("href", disc.url || categoryUrl());
-      } else if (isAuthed) {
-        form.submittedActions.hidden = true;
+      if (isAuthed) {
         form.submit.hidden = false;
         form.signInBtn.hidden = true;
         setText(form.submit.lastChild, disc ? fill(S.update, { n: disc.number }) : S.submit);
         form.submit.disabled = searching && !disc;
       } else {
-        form.submittedActions.hidden = true;
         form.submit.hidden = true;
         form.signInBtn.hidden = !canSignIn();
       }
     }
 
-    var revert = isAuthed && disc && d.posted;
+    var revert = isAuthed && disc && posted;
     setText(form.discard, revert ? S.discardChanges : S.discard);
-    form.discard.hidden = reviewLocked || (revert ? sameValues(v, d.posted) : (valuesEmpty(v) && commentCount === 0));
+    form.discard.hidden = revert ? sameValues(v, posted) : (valuesEmpty(v) && commentCount === 0);
     updateModeCounts();
     updateEdgeToggle();
   }
@@ -2329,7 +2085,6 @@
     });
     if (view === "preview") renderPreview();
     if (view === "comments") {
-      syncSectionVisibility();
       form.cards.querySelectorAll("textarea.rv-card-input").forEach(autoSize);
     }
   }
@@ -2424,7 +2179,6 @@
       if (!card.contains(ev.relatedTarget)) {
         card.classList.remove("rv-card-focused");
         setActiveBlock(null);
-        scheduleSectionSync();
       }
     });
     return card;
@@ -2443,12 +2197,9 @@
       autoSize(ta);
       if (focusCommentId && c.id === focusCommentId) focusTa = ta;
     });
-    syncSectionVisibility();
-    applyLockState();
-    if (focusTa && !reviewLocked) {
+    if (focusTa) {
       var focusCard = focusTa.closest(".rv-card");
       if (focusCard) {
-        focusCard.hidden = false;
         focusCard.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "nearest" });
         focusCard.classList.add("rv-card-pulse");
         setTimeout(function () { focusCard.classList.remove("rv-card-pulse"); }, 900);
@@ -2477,29 +2228,23 @@
     var label = b.getAttribute("data-rv-label") || blockId;
     var existing = commentsState.filter(function (c) { return c.blockId === blockId; })[0];
     lastRemoved = null;
-    pinSectionForBlock(blockId);
     showView("comments");
 
     if (existing) {
       if (!existing.quote) existing.quote = blockText(b);
-      syncSectionVisibility();
       var card = form.cards.querySelector('.rv-card[data-rv-comment-id="' + existing.id + '"]');
       if (card) {
-        card.hidden = false;
         card.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "nearest" });
         card.classList.remove("rv-card-pulse");
         void card.offsetWidth;
         card.classList.add("rv-card-pulse");
         setTimeout(function () { card.classList.remove("rv-card-pulse"); }, 900);
-        if (!reviewLocked) {
-          var ta = card.querySelector("textarea");
-          if (ta) ta.focus({ preventScroll: true });
-        }
+        var ta = card.querySelector("textarea");
+        if (ta) ta.focus({ preventScroll: true });
       } else {
         renderCards(existing.id);
       }
     } else {
-      if (reviewLocked) return;
       var item = {
         id: newCommentId(),
         blockId: blockId,
@@ -2529,6 +2274,7 @@
       rec: form.rec.value,
       coi: form.coi.checked,
       coiText: form.coiText.value,
+      anonymous: !!(form.anon && form.anon.checked),
       text: form.text.value,
       comments: commentsState.map(function (c) {
         return { id: c.id, blockId: c.blockId, label: c.label, quote: c.quote, body: c.body };
@@ -2544,14 +2290,12 @@
     setValue(form.rec, RECS.indexOf(d.rec) === -1 ? "" : d.rec);
     form.coi.checked = !!d.coi;
     setValue(form.coiText, d.coiText || "");
+    if (form.anon) form.anon.checked = !!d.anonymous;
     setValue(form.text, d.text || "");
     commentsState = sortCommentsByDocument(normalizeComments(d.comments));
     lastRemoved = null;
-    var disc = myDiscussion(d);
-    reviewLocked = !!(signedIn() && disc && d.posted && sameValues(d, d.posted));
     updateCoi();
     renderCards();
-    applyLockState();
     if (isWrite()) updateWriteBlockMarkers();
     if (panelTab === "preview") renderPreview();
   }
@@ -2726,6 +2470,12 @@
       el("span", { class: "rv-preview-meta-k" }, [S.coiLabel]),
       el("span", { class: "rv-preview-meta-v" }, [coiSummary]),
     ]));
+    if (v.anonymous || myLogin()) {
+      form.previewMeta.appendChild(el("div", { class: "rv-preview-meta-row" }, [
+        el("span", { class: "rv-preview-meta-k" }, [S.previewIdentity]),
+        el("span", { class: "rv-preview-meta-v" }, [v.anonymous ? S.previewAnon : "@" + myLogin()]),
+      ]));
+    }
 
     var md = compileReviewMarkdown(v);
     var box = form.preview;
@@ -2771,15 +2521,22 @@
   // ---- Discard, Validation & Busy State ---------------------------------------
   function discardDraft() {
     var d = readDraft();
-    var disc = myDiscussion(d);
-    var revert = signedIn() && disc && d.posted;
+    var isAnon = !!(form && form.anon && form.anon.checked);
+    var disc = activeDiscussion(d, isAnon);
+    var posted = activePosted(d, isAnon);
+    var revert = signedIn() && disc && posted;
     if (!window.confirm(revert ? fill(S.discardChangesConfirm, { n: disc.number }) : S.discardConfirm)) return;
     clearTimeout(saveTimer);
-    var values = revert ? d.posted : { rec: "", coi: false, coiText: "", text: "", comments: [] };
-    writeDraft(values, revert ? { discussion: disc, posted: d.posted } : { discussion: null, posted: null });
+    var values = revert
+      ? { rec: posted.rec, coi: posted.coi, coiText: posted.coiText, anonymous: isAnon, text: posted.text, comments: posted.comments || [] }
+      : { rec: "", coi: false, coiText: "", anonymous: isAnon, text: "", comments: [] };
+    var meta = revert
+      ? (isAnon ? { anonDiscussion: disc, anonPosted: posted } : { discussion: disc, posted: posted })
+      : (isAnon ? { anonDiscussion: null, anonPosted: null } : { discussion: null, posted: null });
+    writeDraft(values, meta);
     [form.rec, form.coiText, form.text].forEach(clearFieldError);
     form.error.hidden = true;
-    fillForm(readDraft());
+    fillForm(values);
     showView("comments");
     updateStatus();
   }
@@ -2954,6 +2711,28 @@
     return paper().file ? meta.file === paper().file : meta.url === paperUrl();
   }
 
+  function findExistingAnonymous(login) {
+    if (!config.service || !paper().file) return Promise.resolve(null);
+    return ensureAnonPass()
+      .then(function (pass) {
+        var q = "?repo=" + encodeURIComponent(repoName())
+          + "&file=" + encodeURIComponent(paper().file || "")
+          + "&category=" + encodeURIComponent(category());
+        return fetch(service("/reviews/anonymous/mine") + q, {
+          headers: { Authorization: "Bearer " + pass },
+        });
+      })
+      .then(function (r) {
+        if (!r.ok) return null;
+        return r.json().catch(function () { return null; });
+      })
+      .then(function (j) {
+        if (!j || !j.discussion || !j.discussion.id) return null;
+        return { discussion: j.discussion, anonTag: j.anonTag || "", login: login };
+      })
+      .catch(function () { return null; });
+  }
+
   function findExisting() {
     var login = myLogin();
     if (!login || searchedFor === login || searching) return;
@@ -2961,10 +2740,10 @@
     searching = true;
     updateStatus();
     var want = category().toLowerCase();
-    gql(QUERY_SEARCH, { q: "repo:" + repoName() + " author:" + login })
+    var namedPromise = gql(QUERY_SEARCH, { q: "repo:" + repoName() + " author:" + login + " in:body quarto-opr" })
       .then(function (res) {
         var remembered = myDiscussion();
-        var found = ((res.search && res.search.nodes) || []).filter(function (n) {
+        return ((res.search && res.search.nodes) || []).filter(function (n) {
           if (!n || !n.id || !n.author || n.author.login.toLowerCase() !== login.toLowerCase()) return false;
           var c = n.category || {};
           if (String(c.name || "").toLowerCase() !== want && String(c.slug || "").toLowerCase() !== want) return false;
@@ -2972,9 +2751,17 @@
         }).sort(function (a, b) {
           if (remembered) return (b.id === remembered.id) - (a.id === remembered.id) || b.number - a.number;
           return b.number - a.number;
-        })[0];
+        })[0] || null;
+      });
+    var anonPromise = findExistingAnonymous(login);
+
+    Promise.all([namedPromise, anonPromise])
+      .then(function (results) {
+        var namedFound = results[0];
+        var anonFound = results[1];
         searching = false;
-        if (found) adopt(found);
+        if (namedFound) adopt(namedFound);
+        if (anonFound) adoptAnonymous(anonFound, !namedFound);
         updateStatus();
       })
       .catch(function (e) {
@@ -2992,6 +2779,7 @@
       rec: RECS.indexOf(meta.recommendation) === -1 ? "" : meta.recommendation,
       coi: !!meta.coi,
       coiText: meta.coiText || "",
+      anonymous: false,
       text: parsed.text,
       comments: parsed.comments || [],
     };
@@ -3001,9 +2789,36 @@
     var local = mine && mine.id !== n.id ? { comments: [] } : d;
     var values = valuesEmpty(local) ? posted : local;
     writeDraft(values, { discussion: disc, posted: posted });
-    reviewLocked = sameValues(values, posted);
-    addMyReview(disc, posted);
-    if (form && !submitting) fillForm(readDraft());
+    if (form && !submitting) fillForm(values);
+  }
+
+  function adoptAnonymous(res, activateIfEmpty) {
+    var n = res.discussion;
+    var parsed = parseBody(n.body);
+    var meta = parsed.meta || {};
+    var posted = {
+      rec: RECS.indexOf(meta.recommendation) === -1 ? "" : meta.recommendation,
+      coi: !!meta.coi,
+      coiText: meta.coiText || "",
+      anonymous: true,
+      text: parsed.text,
+      comments: parsed.comments || [],
+    };
+    var disc = {
+      id: n.id,
+      number: n.number,
+      url: n.url,
+      updatedAt: n.updatedAt || "",
+      anonTag: res.anonTag || "",
+      login: res.login,
+    };
+    var d = readDraft();
+    var mine = myAnonDiscussion(d);
+    var local = mine && mine.id !== n.id ? { comments: [] } : d;
+    var shouldLoad = (activateIfEmpty && valuesEmpty(local)) || (d.anonymous && valuesEmpty(local));
+    var values = shouldLoad ? posted : local;
+    writeDraft(values, { anonDiscussion: disc, anonPosted: posted });
+    if (shouldLoad && form && !submitting) fillForm(values);
   }
 
   // ---- Submit -----------------------------------------------------------------
@@ -3011,6 +2826,61 @@
   var CREATE = "mutation($input:CreateDiscussionInput!){createDiscussion(input:$input){discussion{id number url}}}";
   var UPDATE = "mutation($input:UpdateDiscussionInput!){updateDiscussion(input:$input){discussion{id number url}}}";
   var COMMENT = "mutation($input:AddDiscussionCommentInput!){addDiscussionComment(input:$input){comment{id}}}";
+
+  function submitAnonymous(values, existingDisc) {
+    if (!config.service) return Promise.reject({ kind: "anonNoService" });
+    return ensureAnonPass()
+      .then(function (pass) {
+        var p = paper();
+        return fetch(service("/reviews/anonymous"), {
+          method: "POST",
+          headers: { Authorization: "Bearer " + pass, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            repo: repoName(),
+            category: category(),
+            file: p.file || "",
+            paperTitle: paperTitle(),
+            paperUrl: paperUrl(),
+            version: p.version ? String(p.version) : null,
+            commit: p.commit || null,
+            date: p.date ? String(p.date) : null,
+            recommendation: values.rec,
+            coi: !!values.coi,
+            coiText: values.coi ? values.coiText.trim() : "",
+            summary: values.text,
+            comments: nonEmptyComments(values).map(function (c) {
+              return { blockId: c.blockId, label: c.label, quote: c.quote, body: c.body };
+            }),
+            expectedUpdatedAt: existingDisc && existingDisc.updatedAt ? existingDisc.updatedAt : null,
+          }),
+        }).catch(function () { throw { network: true }; });
+      })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          if (r.status === 401) {
+            // Clear cached anon_pass if invalid/expired so next attempt re-fetches or signs in
+            var a = getAuth();
+            if (a && a.anonPass) {
+              delete a.anonPass;
+              delete a.anonPassExpires;
+              save(authKey(), a);
+            }
+            if (j && j.error === "invalid_pass") throw { kind: "anonPass", message: j.message };
+            throw { signin: true };
+          }
+          if (!r.ok) {
+            if (j && j.error === "anonymous_not_allowed") throw { kind: "anonDisabled" };
+            if (j && j.error === "discussions_disabled") throw { kind: "disabled" };
+            if (j && j.error === "stale_review") throw { kind: "anonStale" };
+            if (j && j.error === "discussion_locked") {
+              throw { kind: "anonConflict", message: j.message };
+            }
+            throw { status: r.status, message: (j && (j.message || j.error)) || String(r.status) };
+          }
+          return j;
+        });
+      });
+  }
 
   function submitReview(ev) {
     ev.preventDefault();
@@ -3023,39 +2893,50 @@
     var a = getAuth();
     if (!a) return lostAuth();
     var d = readDraft();
-    var disc = myDiscussion(d);
+    var isAnon = !!values.anonymous;
+    var disc = activeDiscussion(d, isAnon);
     var login = a.login;
     setBusy(true);
-    var done = disc ? updateReview(disc, d.posted, values, login) : createReview(values, login);
+    var done = isAnon
+      ? submitAnonymous(values, disc)
+      : (disc ? updateReview(disc, d.posted, values, login) : createReview(values, login));
     done
       .then(function (posted) {
         var cleanedValues = {
           rec: values.rec,
           coi: values.coi,
           coiText: values.coiText,
+          anonymous: isAnon,
           text: values.text,
           comments: nonEmptyComments(values),
         };
-        var meta = { discussion: { id: posted.id, number: posted.number, url: posted.url, login: login }, posted: cleanedValues };
+        var meta = isAnon
+          ? {
+              anonDiscussion: {
+                id: posted.id,
+                number: posted.number,
+                url: posted.url,
+                updatedAt: posted.updatedAt || "",
+                anonTag: posted.anonTag || "",
+                login: login,
+              },
+              anonPosted: cleanedValues,
+            }
+          : { discussion: { id: posted.id, number: posted.number, url: posted.url, login: login }, posted: cleanedValues };
         writeDraft(cleanedValues, meta);
         commentsState = sortCommentsByDocument(cleanedValues.comments);
-        reviewLocked = true;
         renderCards();
         setBusy(false);
-        applyLockState();
-        updateStatus();
-        addMyReview(posted, cleanedValues);
-        celebrateSubmitted(posted);
+        addMyReview(posted, cleanedValues, isAnon ? posted.review : null);
+        showResult(posted, isAnon ? !!posted.updated : !!disc, isAnon);
       })
       .catch(function (e) {
         setBusy(false);
         if (e && e.signin) return lostAuth();
         var msg = friendly(e);
-        if (disc && e && (e.errors || []).some(function (x) { return x.type === "NOT_FOUND"; })) {
-          reviewLocked = false;
+        if (!isAnon && disc && e && (e.errors || []).some(function (x) { return x.type === "NOT_FOUND"; })) {
           writeDraft(values, { discussion: null, posted: null });
           msg = fill(S.errGone, { n: disc.number });
-          applyLockState();
           updateStatus();
         }
         form.error.textContent = msg + " " + S.kept;
@@ -3116,6 +2997,11 @@
     if (e.kind === "noRepo") return fill(S.errNoRepo, v);
     if (e.kind === "disabled") return fill(S.errDisabled, v);
     if (e.kind === "noCategory") { v.available = e.available || S.errNone; return fill(S.errNoCategory, v); }
+    if (e.kind === "anonNoService") return S.errAnonNoService;
+    if (e.kind === "anonPass") return S.errAnonPass;
+    if (e.kind === "anonDisabled") return fill(S.errAnonDisabled, v);
+    if (e.kind === "anonStale") return S.errAnonStale;
+    if (e.kind === "anonConflict") return e.message || S.errAnonConflict;
     var errs = e.errors || [];
     var types = errs.map(function (x) { return x.type; });
     var msg = errs.map(function (x) { return x.message; }).concat(e.message ? [e.message] : []).join("; ");
@@ -3168,46 +3054,42 @@
     return lines.join("\n") + "\n";
   }
 
-  // GitHub PR-merge-style celebration burst when a review is created or updated.
-  function celebrateSubmitted(disc) {
+  function showResult(disc, updated, isAnon) {
+    var a = getAuth();
+    var parts = String(updated ? S.updatedBody : S.submittedBody).split("{discussion}");
+    var body = [parts[0], el("a", { href: disc.url, target: "_blank", rel: "noopener" }, ["#" + disc.number])];
+    if (parts.length > 1) body.push(parts[1]);
+    var view = el("a", { class: "rv-tray-submit", href: disc.url, target: "_blank", rel: "noopener" }, [icon(ICON_GITHUB), el("span", {}, [S.viewOnGitHub])]);
+    var heading = isAnon
+      ? (disc.anonTag ? S.submittedAnon + " (" + disc.anonTag + ")" : S.submittedAnon)
+      : (a && a.login ? fill(S.submittedThanks, { login: "@" + a.login }) : S.submitted);
+    var headAvatar = isAnon ? avatarForReviewer("rv-tray-me", 32, { anonymous: true }) : avatar("rv-tray-me", 32);
+    resultBox = el("div", { class: "rv-result", role: "status" }, [
+      el("div", { class: "rv-tray-head" }, [
+        headAvatar,
+        el("div", { class: "rv-tray-who" }, [
+          el("strong", {}, [heading]),
+          el("span", {}, body),
+        ]),
+      ]),
+      el("div", { class: "rv-tray-foot rv-tray-foot-row" }, [
+        view,
+        el("button", { type: "button", class: "rv-tray-quiet", onclick: function () {
+          resultBox = null;
+          showResultBox();
+          focusPanel();
+        } }, [S.done]),
+      ]),
+    ]);
+    showResultBox();
+    form.body.scrollTop = 0;
+    view.focus({ preventScroll: true });
+  }
+
+  function showResultBox() {
     if (!form) return;
-    form.announce.textContent = fill(S.statusSubmitted, { n: disc.number });
-    form.subhead.classList.remove("rv-merge-celebrate");
-    form.mergeBadge.classList.remove("rv-merge-pop");
-    form.viewGhBtn.classList.remove("rv-merge-shimmer");
-    void form.subhead.offsetWidth;
-    form.subhead.classList.add("rv-merge-celebrate");
-    form.mergeBadge.classList.add("rv-merge-pop");
-    form.viewGhBtn.classList.add("rv-merge-shimmer");
-
-    if (!reducedMotion()) {
-      var burst = el("span", { class: "rv-confetti-burst", "aria-hidden": "true" });
-      var angles = [-150, -120, -85, -50, -20, 15, 45, 80, 120, 160];
-      var colors = ["#8250df", "#2da44e", "#2563eb", "#bf8700", "#a371f7"];
-      angles.forEach(function (deg, idx) {
-        var rad = (deg * Math.PI) / 180;
-        var dist = 22 + (idx % 3) * 9;
-        var dx = Math.round(Math.cos(rad) * dist);
-        var dy = Math.round(Math.sin(rad) * dist);
-        var dot = el("span", { class: "rv-confetti-dot" });
-        dot.style.setProperty("--rv-dx", dx + "px");
-        dot.style.setProperty("--rv-dy", dy + "px");
-        dot.style.setProperty("--rv-c", colors[idx % colors.length]);
-        dot.style.animationDelay = (idx % 3) * 35 + "ms";
-        burst.appendChild(dot);
-      });
-      form.mergeBadge.appendChild(burst);
-      setTimeout(function () { if (burst.parentNode) burst.parentNode.removeChild(burst); }, 1050);
-    }
-
-    setTimeout(function () {
-      if (!form) return;
-      form.subhead.classList.remove("rv-merge-celebrate");
-      form.mergeBadge.classList.remove("rv-merge-pop");
-      form.viewGhBtn.classList.remove("rv-merge-shimmer");
-    }, 1150);
-
-    form.viewGhBtn.focus({ preventScroll: true });
+    form.result.textContent = "";
+    if (resultBox) form.result.appendChild(resultBox);
   }
 
   // ---- Init -------------------------------------------------------------------
@@ -3229,7 +3111,7 @@
     ensureEdgeToggle();
     fetchReviews();
     signingIn.then(function (fresh) {
-      if (signedIn()) maybeHydrateBodiesFromGitHub();
+      if (fresh) maybeHydrateBodiesFromGitHub();
       var startMode = initialMode(fresh || !!signInError);
       if (startMode !== "hidden") setMode(startMode, fresh || !!signInError);
     });
