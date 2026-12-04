@@ -737,7 +737,7 @@
 
   function signinUrl(route) { return config.signin.replace(/\/$/, "") + route; }
   function canSignIn() {
-    return !!(config.signin && config.clientId && config.repoId && window.fetch
+    return !!(config.signin && config.repoId && window.fetch
       && window.crypto && window.crypto.subtle && window.TextEncoder && window.URL);
   }
 
@@ -782,13 +782,18 @@
       var state = b64u(new TextEncoder().encode(JSON.stringify({
         repo: repoName(), repo_id: config.repoId, return_to: back.toString(), nonce: nonce,
       })));
-      var u = new URL("https://github.com/login/oauth/authorize");
-      u.searchParams.set("client_id", config.clientId);
-      u.searchParams.set("redirect_uri", signinUrl("/callback"));
+      var u;
+      if (config.clientId) {
+        u = new URL("https://github.com/login/oauth/authorize");
+        u.searchParams.set("client_id", config.clientId);
+        u.searchParams.set("redirect_uri", signinUrl("/callback"));
+        u.searchParams.set("allow_signup", "true");
+      } else {
+        u = new URL(signinUrl("/login"));
+      }
       u.searchParams.set("state", state);
       u.searchParams.set("code_challenge", b64u(new Uint8Array(hash)));
       u.searchParams.set("code_challenge_method", "S256");
-      u.searchParams.set("allow_signup", "true");
       window.location.assign(u.toString());
     });
   }
